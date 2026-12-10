@@ -34,7 +34,7 @@ The following activities have been successfully completed:
 | products | olist_products_dataset.csv | Created | Completed |
 | sellers | olist_sellers_dataset.csv | Created | Completed |
 | order_payments | olist_order_payments_dataset.csv | Created | Completed |
-| order_reviews | olist_order_reviews_dataset.csv | Pending | Pending |
+| order_reviews | olist_order_reviews_dataset.csv | Created | Completed |
 | product_category_translation | product_category_name_translation.csv | Pending | Pending |
 
 ## 4. Database Architecture
@@ -89,8 +89,12 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Order payments collection created
 - [x] Order payments CSV file imported
 - [x] Order payments document count verified
-- [ ] Remaining collections created
-- [ ] Remaining CSV files imported
+- [x] Order reviews collection created
+- [x] Order reviews CSV file imported
+- [x] Order reviews document count verified
+- [ ] Product category translation collection created
+- [ ] Product category translation CSV file imported
+- [ ] Product category translation document count verified
 - [ ] Data types validated across all collections
 - [ ] Collection relationships validated
 - [ ] Data quality assessed
