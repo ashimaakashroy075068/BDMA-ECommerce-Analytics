@@ -23,7 +23,7 @@ This document maintains a record of the dataset import activities performed duri
 | orders | 99,441 | 99,441 | Completed |
 | customers | 99,441 | 99,441 | Completed |
 | order_items | 112,650 | 112,650 | Completed |
-| products | Pending verification | — | Pending |
+| products | 32,951 | 32,951 | Completed |
 | sellers | Pending verification | — | Pending |
 | order_payments | Pending verification | — | Pending |
 | order_reviews | Pending verification | — | Pending |
@@ -264,12 +264,116 @@ The collection will primarily support sales and product performance analysis, se
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 6. Import Status
+## 6. Import Log — Products Collection
+
+### 6.1 Import Details
+
+- Source File: `olist_products_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `products`
+- Import Method: MongoDB Compass CSV Import
+- Import Date: 10 December 2026
+- Expected Document Count: 32,951
+- Actual Document Count: 32,951
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+
+### 6.2 Field Data Type Configuration
+
+| Field Name | Recommended BSON Data Type |
+|---|---|
+| product_id | String |
+| product_category_name | String |
+| product_name_lenght | Int32 |
+| product_description_lenght | Int32 |
+| product_photos_qty | Int32 |
+| product_weight_g | Int32 |
+| product_length_cm | Int32 |
+| product_height_cm | Int32 |
+| product_width_cm | Int32 |
+
+Double is an acceptable alternative for numerical fields where the original CSV representation prevents direct Int32 import. The exact configured numerical types will be confirmed during data type validation.
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The original field names `product_name_lenght` and `product_description_lenght` have been preserved despite spelling inconsistencies in the source dataset.
+
+### 6.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `products` collection.
+4. Selected the CSV import option.
+5. Selected `olist_products_dataset.csv`.
+6. Configured appropriate data types for all nine source fields.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents and missing values.
+
+### 6.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Source field data types configured | Completed |
+| Original field names preserved | Passed |
+| Sample documents inspected | Completed |
+| Preliminary missing value inspection | Completed |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate product ID validation | Pending |
+| Missing value quantification | Pending |
+| Product weight and dimension validation | Pending |
+| Product category validation | Pending |
+| Collection relationship validation | Pending |
+
+### 6.5 Collection Relationships
+
+The `products` collection establishes logical relationships with the following collections:
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| order_items | product_id | One-to-many |
+| product_category_translation | product_category_name | Many-to-one for matched categories |
+
+A single product may appear in multiple order item records.
+
+The `product_id` field represents the expected unique business identifier for each product.
+
+The `product_category_name` field will be used to associate Portuguese product category names with their corresponding English translations.
+
+These relationships will be formally verified during the data validation phase.
+
+### 6.6 Analytical Considerations
+
+- Product categories will be used to analyse merchandise sales across different product segments.
+- Product categories will also support category-wise customer satisfaction analysis.
+- Product weight and dimensions may support exploratory analysis of logistics performance.
+- Missing product categories, weights and dimensions will not be arbitrarily replaced.
+- Missing numerical values must not be automatically interpreted as zero.
+- Original source field names will be preserved unless transformations are explicitly documented.
+- Category translations will be obtained from the product category translation collection.
+
+### 6.7 Observations
+
+The products dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 32,951.
+
+The collection provides product-level attributes required for category-wise sales analysis, customer satisfaction analysis and potential logistics-related investigations.
+
+The collection will primarily support BP01 — Sales and Product Performance, BP03 — Customer Satisfaction and Reviews, and BP05 — Integrated Marketplace Performance.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 7. Import Status
 
 - [x] Orders
 - [x] Customers
 - [x] Order Items
-- [ ] Products
+- [x] Products
 - [ ] Sellers
 - [ ] Order Payments
 - [ ] Order Reviews
