@@ -25,7 +25,7 @@ This document maintains a record of the dataset import activities performed duri
 | order_items | 112,650 | 112,650 | Completed |
 | products | 32,951 | 32,951 | Completed |
 | sellers | 3,095 | 3,095 | Completed |
-| order_payments | Pending verification | — | Pending |
+| order_payments | 103,886 | 103,886 | Completed |
 | order_reviews | Pending verification | — | Pending |
 | product_category_translation | Pending verification | — | Pending |
 
@@ -465,14 +465,124 @@ The collection will primarily support BP02 — Delivery and Operational Efficien
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 8. Import Status
+## 8. Import Log — Order Payments Collection
+
+### 8.1 Import Details
+
+- Source File: `olist_order_payments_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `order_payments`
+- Import Method: MongoDB Compass CSV Import
+- Import Date: 10 December 2026
+- Expected Document Count: 103,886
+- Actual Document Count: 103,886
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+
+### 8.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| order_id | String |
+| payment_sequential | Int32 |
+| payment_type | String |
+| payment_installments | Int32 |
+| payment_value | Decimal128 |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The `payment_value` field has been configured as Decimal128 to preserve monetary precision and maintain consistency with the `price` and `freight_value` fields in the order_items collection.
+
+The `payment_sequential` and `payment_installments` fields have been configured as Int32 because they represent whole-number values.
+
+### 8.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `order_payments` collection.
+4. Selected the CSV import option.
+5. Selected `olist_order_payments_dataset.csv`.
+6. Configured the appropriate BSON data types for all five source fields.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents and payment method values.
+
+### 8.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Source field data types configured | Completed |
+| payment_value configured as Decimal128 | Completed |
+| Integer fields configured as Int32 | Completed |
+| Sample documents inspected | Completed |
+| Preliminary payment method inspection | Completed |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate payment record validation | Pending |
+| Missing value assessment | Pending |
+| Payment method validation | Pending |
+| Payment instalment validation | Pending |
+| Payment value validation | Pending |
+| Relationship with orders collection | Pending validation |
+| Payment and merchandise value reconciliation | Pending |
+
+### 8.5 Collection Relationships
+
+The `order_payments` collection establishes a logical relationship with the `orders` collection through the common `order_id` field.
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| orders | order_id | Many-to-one |
+
+A single order may contain multiple payment records because customers may use more than one payment method to complete a purchase.
+
+Therefore, the `order_id` field is not expected to be unique within the order_payments collection.
+
+The combination of `order_id` and `payment_sequential` represents the expected unique business key for each payment record.
+
+The order_payments collection can also be associated with the order_items collection through the common order_id field for financial reconciliation.
+
+These relationships and uniqueness assumptions will be formally verified during the data validation phase.
+
+### 8.6 Analytical Considerations
+
+- The `payment_value` field represents recorded payment amounts in Brazilian Real (BRL).
+- Payment values must be distinguished from merchandise sales and freight charges.
+- Payment records must not be interpreted as unique orders.
+- The `payment_installments` field represents the number of instalments rather than the number of separate payment records.
+- Payment method preferences can be analysed using the `payment_type` field.
+- Merchandise and freight values can be compared with recorded payment values at the order level.
+- Item and payment records must be aggregated appropriately before financial reconciliation to avoid duplicate monetary totals.
+- Undefined payment methods, unusual instalment values and invalid payment amounts will be investigated during data validation.
+- Recorded payment values must not automatically be interpreted as Olist's corporate revenue or profit.
+
+### 8.7 Observations
+
+The order payments dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 103,886.
+
+Decimal128 was successfully configured for the payment_value field, ensuring consistency with the monetary data type configuration of the order_items collection.
+
+The payment_sequential and payment_installments fields were successfully configured as Int32.
+
+The collection provides payment-related information that can support transaction value analysis, payment method analysis, customer purchasing behaviour analysis and financial reconciliation.
+
+The collection will primarily support supplementary investigations under BP01 — Sales and Product Performance and BP05 — Integrated Marketplace Performance.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 9. Import Status
 
 - [x] Orders
 - [x] Customers
 - [x] Order Items
 - [x] Products
 - [x] Sellers
-- [ ] Order Payments
+- [x] Order Payments
 - [ ] Order Reviews
 - [ ] Product Category Translation
 
