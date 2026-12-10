@@ -24,35 +24,81 @@ The following activities have been successfully completed:
 - Database `olist_ecommerce` created.
 - Initial collection `orders` created.
 
-## 3. Proposed Collection Structure
+## 3. Implemented Collection Structure
 
-| Collection Name | Source CSV File | Creation Status | Import Status |
-|---|---|---|---|
-| orders | olist_orders_dataset.csv | Created | Completed |
-| customers | olist_customers_dataset.csv | Created | Completed |
-| order_items | olist_order_items_dataset.csv | Created | Completed |
-| products | olist_products_dataset.csv | Created | Completed |
-| sellers | olist_sellers_dataset.csv | Created | Completed |
-| order_payments | olist_order_payments_dataset.csv | Created | Completed |
-| order_reviews | olist_order_reviews_dataset.csv | Created | Completed |
-| product_category_translation | product_category_name_translation.csv | Pending | Pending |
+| Collection Name | Source CSV File | Creation Status | Import Status | Document Count |
+|---|---|---|---|---:|
+| orders | olist_orders_dataset.csv | Created | Completed | 99,441 |
+| customers | olist_customers_dataset.csv | Created | Completed | 99,441 |
+| order_items | olist_order_items_dataset.csv | Created | Completed | 112,650 |
+| products | olist_products_dataset.csv | Created | Completed | 32,951 |
+| sellers | olist_sellers_dataset.csv | Created | Completed | 3,095 |
+| order_payments | olist_order_payments_dataset.csv | Created | Completed | 103,886 |
+| order_reviews | olist_order_reviews_dataset.csv | Created | Completed | 99,224 |
+| product_category_translation | product_category_name_translation.csv | Created | Completed | 71 |
+| **Total** | **8 CSV Files** | **Completed** | **Completed** | **550,759** |
+
+All eight planned collections have been successfully created and populated in the `olist_ecommerce` database.
 
 ## 4. Database Architecture
 
-The project will follow a multi-collection document-based data model.
+### 4.1 Architectural Overview
 
-Each selected CSV file will be imported into a corresponding MongoDB collection.
+The project follows a multi-collection document-based database architecture implemented using MongoDB Atlas.
 
-Relationships between collections will be established using common identifier fields such as:
+Each selected CSV file from the Olist Brazilian E-Commerce Public Dataset has been imported into a corresponding MongoDB collection.
 
-- `order_id`
-- `customer_id`
-- `customer_unique_id`
-- `product_id`
-- `seller_id`
-- `product_category_name`
+The architecture preserves the logical separation of orders, customers, products, sellers, order items, payments, reviews and product category translations.
 
-MongoDB aggregation pipelines will be used to combine relevant information across collections wherever required.
+The orders collection serves as the central collection for order-level business analysis.
+
+### 4.2 Logical Collection Relationships
+
+| Source Collection | Related Collection | Linking Field | Expected Relationship |
+|---|---|---|---|
+| orders | customers | customer_id | One-to-one |
+| orders | order_items | order_id | One-to-many |
+| orders | order_payments | order_id | One-to-many |
+| orders | order_reviews | order_id | One-to-many |
+| order_items | products | product_id | Many-to-one |
+| order_items | sellers | seller_id | Many-to-one |
+| products | product_category_translation | product_category_name | Many-to-one for matched categories |
+
+These relationships represent the expected logical cardinalities of the source dataset and will be formally validated before business analysis.
+
+MongoDB does not automatically enforce these relationships as relational foreign-key constraints.
+
+### 4.3 Important Business Identifiers
+
+| Identifier | Purpose |
+|---|---|
+| order_id | Identifies an order |
+| customer_id | Identifies an order-associated customer record |
+| customer_unique_id | Identifies a customer across multiple purchases |
+| product_id | Identifies a product |
+| seller_id | Identifies a seller |
+| review_id | Identifies a review, subject to uniqueness validation |
+| product_category_name | Links products to category translations |
+| order_id and order_item_id | Expected composite business key for order items |
+| order_id and payment_sequential | Expected composite business key for payment records |
+
+### 4.4 Cross-Collection Analysis
+
+MongoDB aggregation pipelines will be used to combine information across collections.
+
+The `$lookup` aggregation stage will facilitate logical joins between related collections.
+
+Additional aggregation stages will be used to filter, group, transform and summarise the data according to the approved business problem statements.
+
+All aggregation pipelines will be developed and executed using MongoDB Compass.
+
+MongoDB Atlas Charts will be used to create business-oriented visualisations and dashboards.
+
+### 4.5 Analytical Integrity
+
+The architecture requires careful handling of one-to-many relationships to avoid duplicate order counts, inflated monetary values and misleading customer satisfaction metrics.
+
+Business key uniqueness, missing references and collection relationship cardinalities will be formally assessed during Phase 5 — Data Cleaning and Validation.
 
 ## 5. Naming Conventions
 
@@ -66,6 +112,8 @@ MongoDB aggregation pipelines will be used to combine relevant information acros
 MongoDB Atlas credentials, database passwords and connection strings will not be stored in the GitHub repository.
 
 ## 7. Current Implementation Status
+
+### Phase 4 — Dataset Import
 
 - [x] Dataset downloaded from Kaggle
 - [x] Dataset extracted
@@ -92,11 +140,30 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Order reviews collection created
 - [x] Order reviews CSV file imported
 - [x] Order reviews document count verified
-- [ ] Product category translation collection created
-- [ ] Product category translation CSV file imported
-- [ ] Product category translation document count verified
-- [ ] Data types validated across all collections
-- [ ] Collection relationships validated
-- [ ] Data quality assessed
+- [x] Product category translation collection created
+- [x] Product category translation CSV file imported
+- [x] Product category translation document count verified
+- [x] All eight selected collections populated
+- [x] Consolidated import document count verified
 
-This document will be updated as the database implementation progresses.
+**Phase 4 Status: Completed**
+
+### Phase 5 — Data Cleaning and Validation
+
+- [ ] Formal data dictionary prepared
+- [ ] Comprehensive BSON data type validation completed
+- [ ] Missing values assessed
+- [ ] Duplicate records assessed
+- [ ] Business key uniqueness validated
+- [ ] Numerical ranges validated
+- [ ] Timestamp consistency validated
+- [ ] Collection relationships validated
+- [ ] Product category translation coverage assessed
+- [ ] Financial reconciliation performed
+- [ ] Required data-cleaning decisions documented
+- [ ] Data validation log completed
+- [ ] Dataset approved for business analysis
+
+**Phase 5 Status: Pending**
+
+The database implementation is complete with respect to the planned dataset imports. Formal data-quality validation remains necessary before business analysis and dashboard development.
