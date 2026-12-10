@@ -26,7 +26,7 @@ This document maintains a record of the dataset import activities performed duri
 | products | 32,951 | 32,951 | Completed |
 | sellers | 3,095 | 3,095 | Completed |
 | order_payments | 103,886 | 103,886 | Completed |
-| order_reviews | Pending verification | — | Pending |
+| order_reviews | 99,224 | 99,224 | Completed |
 | product_category_translation | Pending verification | — | Pending |
 
 ## 3. Import Log — Orders Collection
@@ -575,7 +575,144 @@ The collection will primarily support supplementary investigations under BP01 �
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 9. Import Status
+## 9. Import Log — Order Reviews Collection
+
+### 9.1 Import Details
+
+- Source File: `olist_order_reviews_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `order_reviews`
+- Import Method: MongoDB Compass CSV Import
+- Expected Document Count: 99,224
+- Actual Document Count: 99,224
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+- Import Errors: None reported
+- Import Warnings: None reported
+
+### 9.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| review_id | String |
+| order_id | String |
+| review_score | Int32 |
+| review_comment_title | String |
+| review_comment_message | String |
+| review_creation_date | Date |
+| review_answer_timestamp | Date |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The `review_score` field has been configured as Int32 because customer ratings are represented by whole-number values ranging from 1 to 5.
+
+The `review_creation_date` and `review_answer_timestamp` fields have been configured as Date to facilitate chronological analysis and review response-time calculations.
+
+Missing review titles and comments have been preserved without arbitrary replacement or deletion of the associated review records.
+
+### 9.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `order_reviews` collection.
+4. Selected the CSV import option.
+5. Selected `olist_order_reviews_dataset.csv`.
+6. Configured the appropriate BSON data types for all seven source fields.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents and review score values.
+10. Confirmed that MongoDB Compass did not display any import errors or warnings.
+
+### 9.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Source field data types configured | Completed |
+| review_score configured as Int32 | Completed |
+| Review timestamp fields configured as Date | Completed |
+| Original field names preserved | Passed |
+| Sample documents inspected | Completed |
+| Missing review comments preserved | Completed |
+| Preliminary review score inspection | Completed |
+| Import errors and warnings | None reported |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate review record assessment | Pending |
+| Missing value quantification | Pending |
+| Review score range validation | Pending |
+| Review timestamp consistency validation | Pending |
+| Multiple reviews per order assessment | Pending |
+| Relationship with orders collection | Pending validation |
+
+### 9.5 Collection Relationships
+
+The `order_reviews` collection establishes a logical relationship with the `orders` collection through the common `order_id` field.
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| orders | order_id | Many-to-one |
+
+An order may have no associated review, one review or multiple review records.
+
+Therefore, the `order_id` field must not automatically be treated as unique within the order_reviews collection. The uniqueness of `review_id` must also be formally assessed before duplicate records are identified or removed.
+
+The order_reviews collection can be indirectly associated with the customers, order_items and products collections through the orders collection.
+
+These relationships and cardinality assumptions will be formally verified during the data validation phase.
+
+### 9.6 Customer Satisfaction Classification
+
+For the purpose of BP03 — Customer Satisfaction and Reviews, the following analytical classification will be adopted:
+
+| Review Score | Satisfaction Level | Review Category |
+|---|---|---|
+| 5 | Very satisfied | Positive |
+| 4 | Satisfied | Positive |
+| 3 | Neutral | Neutral |
+| 2 | Dissatisfied | Negative |
+| 1 | Very dissatisfied | Negative |
+
+This classification is an analytical convention adopted for the project and is not an additional field provided in the original dataset.
+
+### 9.7 Analytical Considerations
+
+- Review scores will be used to measure customer satisfaction.
+- Average review scores will be calculated using valid ratings.
+- Positive reviews will include ratings of 4 and 5.
+- Negative reviews will include ratings of 1 and 2.
+- Reviews with a rating of 3 will be classified as neutral.
+- Missing review comments do not necessarily indicate invalid reviews.
+- Original Portuguese review text will be preserved.
+- Review coverage will be calculated using distinct reviewed orders rather than the total number of review documents.
+- Multiple reviews associated with the same order must be handled consistently during order-level analysis.
+- Delivery performance and customer satisfaction can be investigated by combining order_reviews and orders.
+- Customer satisfaction across geographical regions can be investigated by combining order_reviews, orders and customers.
+- Product category satisfaction can be investigated by combining order_reviews, order_items and products.
+- Order-level review scores must not automatically be interpreted as individual product ratings.
+- Associations between delivery delays and customer satisfaction must not be interpreted as proof of causation.
+
+### 9.8 Observations
+
+The order reviews dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 99,224.
+
+The review_score field was successfully configured as Int32, while review_creation_date and review_answer_timestamp were successfully configured as Date.
+
+MongoDB Compass did not display any import errors or warnings.
+
+Missing review titles and messages have been preserved to avoid unnecessary loss of valid numerical ratings.
+
+The collection provides customer feedback and satisfaction information required for review distribution analysis, geographical satisfaction analysis and delivery performance investigations.
+
+The collection will primarily support BP03 — Customer Satisfaction and Reviews, while also contributing to BP02 — Delivery and Operational Efficiency and BP05 — Integrated Marketplace Performance.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 10. Import Status
 
 - [x] Orders
 - [x] Customers
@@ -583,7 +720,7 @@ Detailed data-quality and relationship validation will be performed during the d
 - [x] Products
 - [x] Sellers
 - [x] Order Payments
-- [ ] Order Reviews
+- [x] Order Reviews
 - [ ] Product Category Translation
 
 This document will be updated after each successful collection import.
