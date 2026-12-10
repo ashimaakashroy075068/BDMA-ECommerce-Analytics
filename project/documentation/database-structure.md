@@ -29,7 +29,7 @@ The following activities have been successfully completed:
 | Collection Name | Source CSV File | Creation Status | Import Status |
 |---|---|---|---|
 | orders | olist_orders_dataset.csv | Created | Completed |
-| customers | olist_customers_dataset.csv | Pending | Pending |
+| customers | olist_customers_dataset.csv | Created | Completed |
 | order_items | olist_order_items_dataset.csv | Pending | Pending |
 | products | olist_products_dataset.csv | Pending | Pending |
 | sellers | olist_sellers_dataset.csv | Pending | Pending |
@@ -71,15 +71,16 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Dataset extracted
 - [x] MongoDB Atlas connection established
 - [x] Database created
-- [x] Initial orders collection created
+- [x] Orders collection created
 - [x] Orders CSV file imported
 - [x] Orders document count verified
+- [x] Customers collection created
+- [x] Customers CSV file imported
+- [x] Customers document count verified
 - [ ] Remaining collections created
 - [ ] Remaining CSV files imported
 - [ ] Data types validated across all collections
 - [ ] Collection relationships validated
 - [ ] Data quality assessed
-
-This document will be updated as the database implementation progresses.
 
 This document will be updated as the database implementation progresses.
