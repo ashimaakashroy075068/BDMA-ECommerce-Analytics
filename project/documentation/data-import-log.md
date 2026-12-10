@@ -27,7 +27,12 @@ This document maintains a record of the dataset import activities performed duri
 | sellers | 3,095 | 3,095 | Completed |
 | order_payments | 103,886 | 103,886 | Completed |
 | order_reviews | 99,224 | 99,224 | Completed |
-| product_category_translation | Pending verification | — | Pending |
+| product_category_translation | 71 | 71 | Completed |
+| **Total** | **550,759** | **550,759** | **Completed** |
+
+All eight selected CSV files have been successfully imported into the `olist_ecommerce` database. The recorded document counts match the expected dataset counts for all eight collections.
+
+The overall import completeness by document count is 100%. Comprehensive data-quality validation will be performed in the next phase of the project.
 
 ## 3. Import Log — Orders Collection
 
@@ -712,7 +717,117 @@ The collection will primarily support BP03 — Customer Satisfaction and Reviews
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 10. Import Status
+## 10. Import Log — Product Category Translation Collection
+
+### 10.1 Import Details
+
+- Source File: `product_category_name_translation.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `product_category_translation`
+- Import Method: MongoDB Compass CSV Import
+- Expected Document Count: 71
+- Actual Document Count: 71
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+- Import Errors: None reported
+- Import Warnings: None reported
+
+### 10.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| product_category_name | String |
+| product_category_name_english | String |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+Both source fields have been configured as String because they represent textual product category identifiers and their corresponding English translations.
+
+The original Portuguese category names and English translations have been preserved without modification.
+
+### 10.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `product_category_translation` collection.
+4. Selected the CSV import option.
+5. Selected `product_category_name_translation.csv`.
+6. Configured both source fields as String.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample Portuguese category names and English translations.
+10. Confirmed that MongoDB Compass did not display any import errors or warnings.
+
+### 10.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Both source fields accounted for | Passed |
+| Both source fields configured as String | Completed |
+| Original field names preserved | Passed |
+| Sample Portuguese category names inspected | Completed |
+| Sample English translations inspected | Completed |
+| Import errors and warnings | None reported |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate category name assessment | Pending |
+| Missing value assessment | Pending |
+| Translation consistency validation | Pending |
+| Unmatched product category assessment | Pending |
+| Relationship with products collection | Pending validation |
+
+### 10.5 Collection Relationships
+
+The `product_category_translation` collection serves as a reference collection for translating Portuguese product category names into English.
+
+It establishes a logical relationship with the `products` collection through the common `product_category_name` field.
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| products | product_category_name | One-to-many for matched categories |
+
+Multiple products may belong to the same product category.
+
+The `product_category_name` field is expected to be unique within the product_category_translation collection but may appear multiple times within the products collection.
+
+The relationship can be implemented using the MongoDB `$lookup` aggregation stage.
+
+The uniqueness of category names, translation coverage and collection relationship will be formally verified during the data validation phase.
+
+### 10.6 Analytical Considerations
+
+- English category names will improve the readability of business reports and dashboards.
+- Product category translations will support category-wise merchandise sales analysis.
+- Translated category names will support category-wise customer satisfaction analysis.
+- Original Portuguese category identifiers will be preserved for reproducibility.
+- Products with missing category names must not automatically be excluded from marketplace-level analysis.
+- Product categories without matching English translations will be identified during data validation.
+- Appropriate fallback labels will be considered for missing or untranslated categories.
+- Duplicate translation records must be assessed to prevent inflated results during aggregation.
+- English category names will be used in MongoDB Atlas Charts wherever appropriate.
+
+### 10.7 Observations
+
+The product category translation dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 71.
+
+Both source fields were successfully configured as String.
+
+MongoDB Compass did not display any import errors or warnings.
+
+The collection provides Portuguese-to-English product category mappings required for understandable business analysis and dashboard visualisation.
+
+The collection will primarily support BP01 — Sales and Product Performance, BP03 — Customer Satisfaction and Reviews, and BP05 — Integrated Marketplace Performance.
+
+The successful import of this collection marks the completion of all eight selected dataset imports.
+
+Detailed data-quality and relationship validation will be performed during the next phase of the project.
+
+## 11. Import Status
 
 - [x] Orders
 - [x] Customers
@@ -721,6 +836,77 @@ Detailed data-quality and relationship validation will be performed during the d
 - [x] Sellers
 - [x] Order Payments
 - [x] Order Reviews
-- [ ] Product Category Translation
+- [x] Product Category Translation
 
-This document will be updated after each successful collection import.
+**Dataset Import Status: Completed**
+
+All eight selected CSV files have been successfully imported into the MongoDB Atlas database using MongoDB Compass.
+
+## 12. Consolidated Import Results
+
+### 12.1 Import Performance Summary
+
+| Metric | Result |
+|---|---|
+| Source Dataset | Olist Brazilian E-Commerce Public Dataset |
+| Database Name | olist_ecommerce |
+| Database Platform | MongoDB Atlas |
+| Import Tool | MongoDB Compass |
+| Selected CSV Files | 8 |
+| Successfully Imported CSV Files | 8 |
+| Populated Collections | 8 |
+| Expected Documents | 550,759 |
+| Imported Documents | 550,759 |
+| Document Count Difference | 0 |
+| Collection Import Completion | 100% |
+| Import Completeness by Document Count | 100% |
+| Overall Import Status | Completed |
+
+### 12.2 Data Type Configuration Strategy
+
+The BSON data types were selected according to the nature and analytical purpose of the source fields.
+
+| BSON Data Type | Application |
+|---|---|
+| String | Identifiers, geographical attributes, category names and textual information |
+| Int32 | Whole-number attributes, review scores, payment sequences and instalments |
+| Date | Order, shipping, delivery and review timestamps |
+| Decimal128 | Merchandise prices, freight charges and payment values |
+| ObjectId | Automatically generated MongoDB document identifiers |
+
+Numerical attributes in the products collection will be examined during comprehensive BSON data type validation to confirm their actual stored types.
+
+### 12.3 Dataset Scope
+
+The project uses eight selected CSV files from the Olist Brazilian E-Commerce Public Dataset.
+
+The geolocation dataset has been excluded from the current project scope because the approved business problem statements can initially be addressed using customer and seller city and state attributes.
+
+The original source field names have been retained wherever possible to maintain traceability and reproducibility.
+
+### 12.4 Import Limitations
+
+Successful dataset import and matching document counts do not independently establish that the dataset is free from data-quality issues.
+
+The following assessments remain pending:
+
+- Comprehensive BSON data type validation
+- Missing value assessment
+- Duplicate record detection
+- Business key uniqueness validation
+- Numerical range validation
+- Timestamp consistency validation
+- Collection relationship validation
+- Unmatched reference identification
+- Product category translation coverage
+- Order-level financial reconciliation
+
+### 12.5 Phase Completion
+
+Phase 4 — Dataset Import has been successfully completed.
+
+The `olist_ecommerce` database now contains eight populated collections with a combined total of 550,759 documents.
+
+The project will proceed to Phase 5 — Data Cleaning and Validation before implementing the approved business problem analyses and developing the MongoDB Atlas Charts dashboard.
+
+All database validation and cleaning operations will be performed using MongoDB Compass. Validation procedures, findings and corrective actions will be documented in the project GitHub repository.
