@@ -22,7 +22,7 @@ This document maintains a record of the dataset import activities performed duri
 |---|---:|---:|---|
 | orders | 99,441 | 99,441 | Completed |
 | customers | 99,441 | 99,441 | Completed |
-| order_items | Pending verification | — | Pending |
+| order_items | 112,650 | 112,650 | Completed |
 | products | Pending verification | — | Pending |
 | sellers | Pending verification | — | Pending |
 | order_payments | Pending verification | — | Pending |
@@ -167,11 +167,108 @@ The customers collection will support geographical sales analysis, delivery perf
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 5. Import Status
+## 5. Import Log — Order Items Collection
+
+### 5.1 Import Details
+
+- Source File: `olist_order_items_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `order_items`
+- Import Method: MongoDB Compass CSV Import
+- Import Date: 10 December 2026
+- Expected Document Count: 112,650
+- Actual Document Count: 112,650
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+
+### 5.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| order_id | String |
+| order_item_id | Int32 |
+| product_id | String |
+| seller_id | String |
+| shipping_limit_date | Date |
+| price | Decimal128 |
+| freight_value | Decimal128 |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The `price` and `freight_value` fields have been configured as Decimal128 to preserve decimal precision and minimise rounding errors during monetary calculations.
+
+### 5.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `order_items` collection.
+4. Selected the CSV import option.
+5. Selected `olist_order_items_dataset.csv`.
+6. Configured the appropriate BSON data types for all seven source fields.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents.
+
+### 5.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Source field data types configured | Completed |
+| Monetary fields configured as Decimal128 | Completed |
+| Sample documents inspected | Completed |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate order item validation | Pending |
+| Missing value assessment | Pending |
+| Price and freight value validation | Pending |
+| Shipping deadline validation | Pending |
+| Collection relationship validation | Pending |
+
+### 5.5 Collection Relationships
+
+The `order_items` collection establishes logical relationships with the following collections:
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| orders | order_id | Many-to-one |
+| products | product_id | Many-to-one |
+| sellers | seller_id | Many-to-one |
+
+A single order may contain multiple order items. Therefore, the `order_id` field is not expected to be unique within the `order_items` collection.
+
+The combination of `order_id` and `order_item_id` represents the expected unique business key for each order item.
+
+These relationships and uniqueness assumptions will be verified during the data validation phase.
+
+### 5.6 Analytical Considerations
+
+- The `price` field represents merchandise value in Brazilian Real (BRL).
+- The `freight_value` field represents freight charges allocated to individual order items.
+- Merchandise sales and freight charges will be analysed separately.
+- The number of order item documents must not be interpreted as the number of unique orders.
+- Order status will be considered when calculating completed sales.
+- Merchandise sales value must not be interpreted as Olist's corporate revenue or profit.
+
+### 5.7 Observations
+
+The order items dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 112,650.
+
+Decimal128 was selected for monetary fields to support precise financial calculations.
+
+The collection will primarily support sales and product performance analysis, seller-level analysis and the integrated marketplace performance investigation.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 6. Import Status
 
 - [x] Orders
 - [x] Customers
-- [ ] Order Items
+- [x] Order Items
 - [ ] Products
 - [ ] Sellers
 - [ ] Order Payments
