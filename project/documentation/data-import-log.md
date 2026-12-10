@@ -21,7 +21,7 @@ This document maintains a record of the dataset import activities performed duri
 | Collection | Expected Documents | Imported Documents | Status |
 |---|---:|---:|---|
 | orders | 99,441 | 99,441 | Completed |
-| customers | Pending verification | — | Pending |
+| customers | 99,441 | 99,441 | Completed |
 | order_items | Pending verification | — | Pending |
 | products | Pending verification | — | Pending |
 | sellers | Pending verification | — | Pending |
@@ -93,10 +93,84 @@ Timestamp fields were configured as BSON Date values to support time-based analy
 
 Detailed data-quality checks will be performed during the data validation and cleaning phase.
 
-## 4. Import Status
+## 4. Import Log — Customers Collection
+
+### 4.1 Import Details
+
+- Source File: `olist_customers_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `customers`
+- Import Method: MongoDB Compass CSV Import
+- Import Date: 10 December 2026
+- Expected Document Count: 99,441
+- Actual Document Count: 99,441
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+
+### 4.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| customer_id | String |
+| customer_unique_id | String |
+| customer_zip_code_prefix | String |
+| customer_city | String |
+| customer_state | String |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The `customer_zip_code_prefix` field has been configured as a String because it represents a geographical identifier rather than a numerical measurement.
+
+### 4.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `customers` collection.
+4. Selected the CSV import option.
+5. Selected `olist_customers_dataset.csv`.
+6. Configured all five source fields as String.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents.
+
+### 4.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| Source field data types configured | Completed |
+| Sample documents inspected | Completed |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate customer ID validation | Pending |
+| Missing value assessment | Pending |
+| Customer geographical data validation | Pending |
+| Relationship with orders collection | Pending validation |
+
+### 4.5 Collection Relationship
+
+The `customers` collection is logically related to the `orders` collection through the common `customer_id` field.
+
+The `customer_unique_id` field identifies individual customers across multiple order records and will be used to analyse repeat purchasing behaviour.
+
+The relationship between the two collections will be verified during the data validation phase.
+
+### 4.6 Observations
+
+The customers dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count.
+
+The customers collection will support geographical sales analysis, delivery performance analysis, customer satisfaction analysis and customer retention analysis.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 5. Import Status
 
 - [x] Orders
-- [ ] Customers
+- [x] Customers
 - [ ] Order Items
 - [ ] Products
 - [ ] Sellers
