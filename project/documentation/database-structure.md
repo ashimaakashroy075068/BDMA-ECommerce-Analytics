@@ -32,7 +32,7 @@ The following activities have been successfully completed:
 | customers | olist_customers_dataset.csv | Created | Completed |
 | order_items | olist_order_items_dataset.csv | Created | Completed |
 | products | olist_products_dataset.csv | Created | Completed |
-| sellers | olist_sellers_dataset.csv | Pending | Pending |
+| sellers | olist_sellers_dataset.csv | Created | Completed |
 | order_payments | olist_order_payments_dataset.csv | Pending | Pending |
 | order_reviews | olist_order_reviews_dataset.csv | Pending | Pending |
 | product_category_translation | product_category_name_translation.csv | Pending | Pending |
@@ -83,6 +83,9 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Products collection created
 - [x] Products CSV file imported
 - [x] Products document count verified
+- [x] Sellers collection created
+- [x] Sellers CSV file imported
+- [x] Sellers document count verified
 - [ ] Remaining collections created
 - [ ] Remaining CSV files imported
 - [ ] Data types validated across all collections
