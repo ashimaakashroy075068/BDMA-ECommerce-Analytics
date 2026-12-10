@@ -24,7 +24,7 @@ This document maintains a record of the dataset import activities performed duri
 | customers | 99,441 | 99,441 | Completed |
 | order_items | 112,650 | 112,650 | Completed |
 | products | 32,951 | 32,951 | Completed |
-| sellers | Pending verification | — | Pending |
+| sellers | 3,095 | 3,095 | Completed |
 | order_payments | Pending verification | — | Pending |
 | order_reviews | Pending verification | — | Pending |
 | product_category_translation | Pending verification | — | Pending |
@@ -368,13 +368,110 @@ The collection will primarily support BP01 — Sales and Product Performance, BP
 
 Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
 
-## 7. Import Status
+## 7. Import Log — Sellers Collection
+
+### 7.1 Import Details
+
+- Source File: `olist_sellers_dataset.csv`
+- Target Database: `olist_ecommerce`
+- Target Collection: `sellers`
+- Import Method: MongoDB Compass CSV Import
+- Import Date: 10 December 2026
+- Expected Document Count: 3,095
+- Actual Document Count: 3,095
+- Difference in Document Count: 0
+- Import Completeness by Count: 100%
+- Import Status: Successful
+
+### 7.2 Field Data Type Configuration
+
+| Field Name | Configured BSON Data Type |
+|---|---|
+| seller_id | String |
+| seller_zip_code_prefix | String |
+| seller_city | String |
+| seller_state | String |
+
+MongoDB automatically generates an `_id` field for each imported document when one is not provided.
+
+The `seller_zip_code_prefix` field has been configured as String because it represents a geographical identifier rather than a numerical measurement. This is consistent with the data type configuration of `customer_zip_code_prefix` in the customers collection.
+
+### 7.3 Import Procedure
+
+1. Connected MongoDB Compass to the MongoDB Atlas cluster.
+2. Selected the `olist_ecommerce` database.
+3. Created the `sellers` collection.
+4. Selected the CSV import option.
+5. Selected `olist_sellers_dataset.csv`.
+6. Configured all four source fields as String.
+7. Executed the import operation.
+8. Verified the imported document count against the expected count.
+9. Inspected sample documents and seller geographical attributes.
+
+### 7.4 Initial Validation Results
+
+| Validation Check | Result |
+|---|---|
+| Collection created successfully | Passed |
+| CSV import completed | Passed |
+| Expected document count matched | Passed |
+| All four source fields configured as String | Completed |
+| Original field names preserved | Passed |
+| Sample documents inspected | Completed |
+| Preliminary geographical data inspection | Completed |
+| Comprehensive BSON data type validation | Pending |
+| Duplicate seller ID validation | Pending |
+| Missing value assessment | Pending |
+| Seller city and state consistency validation | Pending |
+| Seller postal code validation | Pending |
+| Relationship with order_items collection | Pending validation |
+
+### 7.5 Collection Relationships
+
+The `sellers` collection establishes a logical relationship with the `order_items` collection through the common `seller_id` field.
+
+| Related Collection | Linking Field | Expected Relationship |
+|---|---|---|
+| order_items | seller_id | One-to-many |
+
+A single seller may fulfil multiple order items. Therefore, the `seller_id` field is expected to be unique within the sellers collection but may appear multiple times within the order_items collection.
+
+The sellers collection can also be indirectly associated with the orders and customers collections through the order_items collection.
+
+These relationships and uniqueness assumptions will be formally verified during the data validation phase.
+
+### 7.6 Analytical Considerations
+
+- Seller geographical information will support state-wise and city-wise marketplace analysis.
+- Seller-level merchandise sales can be calculated by combining sellers and order_items.
+- Seller-level delivery performance can be investigated by combining sellers, order_items and orders.
+- Customer and seller state information can support comparisons between interstate and intrastate deliveries.
+- A single order may contain items from multiple sellers.
+- Duplicate order counts must be avoided when calculating seller-level delivery metrics.
+- Order-level delivery delays cannot automatically be attributed to an individual seller.
+- Geographical inconsistencies and missing values will be addressed during the data validation phase.
+
+### 7.7 Observations
+
+The sellers dataset was successfully imported into MongoDB Atlas using MongoDB Compass.
+
+The actual document count matches the expected dataset count of 3,095.
+
+All four source fields were successfully configured as String.
+
+The collection provides seller-level identification and geographical information required for marketplace sales analysis and delivery performance investigations.
+
+The collection will primarily support BP02 — Delivery and Operational Efficiency, while also contributing to BP01 — Sales and Product Performance and BP05 — Integrated Marketplace Performance.
+
+Detailed data-quality and relationship validation will be performed during the data cleaning and validation phase.
+
+## 8. Import Status
 
 - [x] Orders
 - [x] Customers
 - [x] Order Items
 - [x] Products
-- [ ] Sellers
+- [x] Sellers
 - [ ] Order Payments
 - [ ] Order Reviews
 - [ ] Product Category Translation
