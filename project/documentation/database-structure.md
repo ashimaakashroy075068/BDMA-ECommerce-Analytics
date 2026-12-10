@@ -150,7 +150,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 ### Phase 5 — Data Cleaning and Validation
 
-- [ ] Formal data dictionary prepared
+- [x] Initial formal data dictionary prepared
 - [ ] Comprehensive BSON data type validation completed
 - [ ] Missing values assessed
 - [ ] Duplicate records assessed
@@ -164,6 +164,10 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [ ] Data validation log completed
 - [ ] Dataset approved for business analysis
 
-**Phase 5 Status: Pending**
+**Phase 5 Status: In Progress**
 
-The database implementation is complete with respect to the planned dataset imports. Formal data-quality validation remains necessary before business analysis and dashboard development.
+The initial formal data dictionary has been prepared for all eight collections, covering 47 original source fields, expected BSON data types, business identifiers, logical collection relationships and expected validation rules.
+
+The data dictionary will be revised as necessary based on the findings of comprehensive data validation.
+
+Refer to [Data Dictionary](data-dictionary.md) for detailed field-level documentation.
