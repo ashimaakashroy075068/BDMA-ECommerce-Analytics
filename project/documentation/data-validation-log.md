@@ -2132,3 +2132,58 @@ Referential integrity, review score validity and timestamp consistency remain su
 **Final Validation Status: Passed with documented identifier repetitions**
 
 **Milestone 5D.7: Completed**
+
+#### 5.3.8 Product Category Translation Collection
+
+**Validation Details**
+
+- Collection: `product_category_translation`
+- Business Key: `product_category_name`
+- Expected Document Count: 71
+- Validated Document Count: 71
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [product_category_translation.json](../validation/duplicates/product_category_translation.json)
+
+**Aggregation Results:** [product_category_translation-duplicate-validation-results.json](../validation/duplicates/product_category_translation-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 71 |
+| Distinct Portuguese category names | 71 |
+| Repeated Portuguese category names | 0 |
+| Excess duplicate documents | 0 |
+| Business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All Portuguese product category names are unique.
+- No repeated business keys were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that neither Portuguese nor English category names contain missing, null or blank values.
+- The product_category_name field satisfies the expected logical primary key requirements.
+
+**Business Implications**
+
+Unique Portuguese category names support accurate joins between the products and product_category_translation collections.
+
+Business key uniqueness prevents unintended record multiplication during category-wise sales and customer satisfaction analysis.
+
+The findings are particularly relevant to BP01, BP03 and BP05.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All 71 original translation documents have been preserved.
+
+**Validation Limitations**
+
+Portuguese category name uniqueness does not establish English category name uniqueness, translation accuracy or complete translation coverage across the products collection.
+
+Product category translation coverage will be assessed separately during Milestone 5H.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.8: Completed**
