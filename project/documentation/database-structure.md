@@ -155,7 +155,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Missing values assessed
 - [x] Duplicate records assessed
 - [x] Business key uniqueness validated
-- [ ] Numerical ranges validated
+- [x] Numerical ranges and categorical values validated
 - [ ] Timestamp consistency validated
 - [ ] Collection relationships validated
 - [ ] Product category translation coverage assessed
@@ -166,7 +166,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 **Phase 5 Status: In Progress**
 
-Comprehensive BSON data type validation, missing value assessment, duplicate detection and business key validation have been completed across all eight collections, covering 550,759 documents and 47 original source fields.
+Comprehensive BSON data type validation, missing value assessment, duplicate detection, business key validation, numerical range validation and categorical value validation have been completed across all eight collections.
 
 A total of 153,259 missing field occurrences and 29 optional blank string occurrences were identified. No explicit null values were detected.
 
@@ -174,8 +174,12 @@ All validated single-field and composite business keys are unique within their r
 
 The combination of review_id and order_id has been adopted as the logical composite business key of the order_reviews collection.
 
-Non-destructive missing value and duplicate treatment strategies have been approved. All original source documents have been preserved.
+Numerical range and categorical value validation covered 22 fields and 1,388,030 field value assessments, including 1,838 missing field occurrences previously identified during missing value assessment.
+
+All 1,386,192 populated values satisfy the specified numerical and categorical validation rules. A total of 18 anomaly occurrences were documented.
+
+Non-destructive treatment decisions have been approved. All 550,759 original source documents have been preserved.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5E — Numerical Range and Categorical Value Validation**
+**Next Milestone: 5F — Timestamp Consistency Validation**
