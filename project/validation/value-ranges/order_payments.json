@@ -1,0 +1,122 @@
+[
+  {
+    "$facet": {
+      "numerical_validation": [
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": 1 },
+
+            "min_payment_sequential": {
+              "$min": "$payment_sequential"
+            },
+            "max_payment_sequential": {
+              "$max": "$payment_sequential"
+            },
+            "invalid_payment_sequential": {
+              "$sum": {
+                "$cond": [
+                  { "$lte": ["$payment_sequential", 0] },
+                  1,
+                  0
+                ]
+              }
+            },
+
+            "min_payment_installments": {
+              "$min": "$payment_installments"
+            },
+            "max_payment_installments": {
+              "$max": "$payment_installments"
+            },
+            "avg_payment_installments": {
+              "$avg": "$payment_installments"
+            },
+            "invalid_payment_installments": {
+              "$sum": {
+                "$cond": [
+                  { "$lt": ["$payment_installments", 0] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "zero_payment_installments": {
+              "$sum": {
+                "$cond": [
+                  { "$eq": ["$payment_installments", 0] },
+                  1,
+                  0
+                ]
+              }
+            },
+
+            "min_payment_value": {
+              "$min": "$payment_value"
+            },
+            "max_payment_value": {
+              "$max": "$payment_value"
+            },
+            "avg_payment_value": {
+              "$avg": "$payment_value"
+            },
+            "invalid_payment_values": {
+              "$sum": {
+                "$cond": [
+                  { "$lt": ["$payment_value", 0] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "zero_payment_values": {
+              "$sum": {
+                "$cond": [
+                  { "$eq": ["$payment_value", 0] },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "categorical_validation": [
+        {
+          "$group": {
+            "_id": "$payment_type",
+            "total_payment_records": { "$sum": 1 }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "payment_type": "$_id",
+            "total_payment_records": 1,
+            "validation_status": {
+              "$cond": [
+                {
+                  "$in": [
+                    "$_id",
+                    [
+                      "credit_card",
+                      "debit_card",
+                      "boleto",
+                      "voucher",
+                      "not_defined"
+                    ]
+                  ]
+                },
+                "Valid",
+                "Invalid"
+              ]
+            }
+          }
+        },
+        {
+          "$sort": { "total_payment_records": -1 }
+        }
+      ]
+    }
+  }
+]
