@@ -1,0 +1,9 @@
+[{
+  "_id": {
+    "seller_id": "string",
+    "seller_zip_code_prefix": "string",
+    "seller_city": "string",
+    "seller_state": "string"
+  },
+  "document_count": 3095
+}]
