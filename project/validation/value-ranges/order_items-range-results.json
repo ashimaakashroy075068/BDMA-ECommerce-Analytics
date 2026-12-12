@@ -1,0 +1,28 @@
+[{
+  "_id": null,
+  "total_documents": 112650,
+  "min_order_item_id": 1,
+  "max_order_item_id": 21,
+  "invalid_order_item_ids": 0,
+  "min_price": {
+    "$numberDecimal": "0.85"
+  },
+  "max_price": {
+    "$numberDecimal": "6735.00"
+  },
+  "avg_price": {
+    "$numberDecimal": "120.6537390146471371504660452729694"
+  },
+  "invalid_prices": 0,
+  "min_freight_value": {
+    "$numberDecimal": "0.00"
+  },
+  "max_freight_value": {
+    "$numberDecimal": "409.68"
+  },
+  "avg_freight_value": {
+    "$numberDecimal": "19.99031992898357745228584110075455"
+  },
+  "invalid_freight_values": 0,
+  "zero_freight_values": 383
+}]
