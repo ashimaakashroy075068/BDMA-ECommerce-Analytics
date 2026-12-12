@@ -1060,3 +1060,83 @@ Missing values, empty strings, duplicate records, business key uniqueness, numer
 All eight collections, 550,759 documents and 47 original source fields have been assessed.
 
 The dataset is approved to proceed to the next data validation milestone, but is not yet approved for final business analysis.
+
+## 4. Missing Value Assessment
+
+### 4.1 Assessment Objectives
+
+The missing value assessment aims to identify absent fields, explicit null values, empty strings and whitespace-only strings across all eight collections.
+
+The assessment will evaluate their business implications and establish appropriate data treatment decisions.
+
+### 4.2 Assessment Methodology
+
+Existing BSON data type validation results will be reused to identify missing fields and explicit null values.
+
+Additional MongoDB aggregation pipelines will be executed to identify empty and whitespace-only strings.
+
+No source documents will be modified during the assessment.
+
+### 4.3 Existing Missing Field Findings
+
+#### 4.3.1 Collection-wise Summary
+
+| Collection | Total Documents | Documents with Missing Fields | Missing Percentage |
+|---|---:|---:|---:|
+| orders | 99,441 | 2,980 | 3.00% |
+| customers | 99,441 | 0 | 0.00% |
+| order_items | 112,650 | 0 | 0.00% |
+| products | 32,951 | 611 | 1.85% |
+| sellers | 3,095 | 0 | 0.00% |
+| order_payments | 103,886 | 0 | 0.00% |
+| order_reviews | 99,224 | 89,385 | 90.08% |
+| product_category_translation | 71 | 0 | 0.00% |
+| **Total** | **550,759** | **92,976** | **16.88%** |
+
+#### 4.3.2 Field-wise Missing Value Summary
+
+| Collection | Field Name | Missing Count |
+|---|---|---:|
+| orders | order_approved_at | 160 |
+| orders | order_delivered_carrier_date | 1,783 |
+| orders | order_delivered_customer_date | 2,965 |
+| products | product_category_name | 610 |
+| products | product_name_lenght | 610 |
+| products | product_description_lenght | 610 |
+| products | product_photos_qty | 610 |
+| products | product_weight_g | 2 |
+| products | product_length_cm | 2 |
+| products | product_height_cm | 2 |
+| products | product_width_cm | 2 |
+| order_reviews | review_comment_title | 87,656 |
+| order_reviews | review_comment_message | 58,247 |
+| **Total** | | **153,259** |
+
+#### 4.3.3 Consolidated Findings
+
+- Total collections assessed: 8
+- Collections containing missing fields: 3
+- Source fields affected: 13
+- Documents containing missing fields: 92,976
+- Total missing field occurrences: 153,259
+- Documents containing explicit null values: 0
+
+#### 4.3.4 Preliminary Observations
+
+Missing order timestamps may be associated with incomplete order lifecycle stages.
+
+Missing product attributes may affect category-level and product-level analysis.
+
+Missing review comments are optional and do not invalidate numerical review scores.
+
+Missing values will be preserved until business-specific treatment decisions are finalized.
+
+#### 4.3.5 Assessment Status
+
+**Milestone 5C.1: Completed**
+
+Existing missing field and explicit null value findings have been consolidated from the BSON validation results.
+
+Empty and whitespace-only string detection remains pending.
+
+**Next Stage: Milestone 5C.2 — Empty and Whitespace-only String Detection**
