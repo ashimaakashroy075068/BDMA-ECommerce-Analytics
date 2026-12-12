@@ -1,0 +1,107 @@
+[
+  {
+    "$facet": {
+      "category_format_validation": [
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": 1 },
+            "valid_portuguese_categories": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$product_category_name",
+                      "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                    }
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalid_portuguese_categories": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$product_category_name",
+                      "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                    }
+                  },
+                  0,
+                  1
+                ]
+              }
+            },
+            "valid_english_categories": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$product_category_name_english",
+                      "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                    }
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalid_english_categories": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$product_category_name_english",
+                      "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                    }
+                  },
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "invalid_category_details": [
+        {
+          "$match": {
+            "$expr": {
+              "$or": [
+                {
+                  "$not": [
+                    {
+                      "$regexMatch": {
+                        "input": "$product_category_name",
+                        "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "$not": [
+                    {
+                      "$regexMatch": {
+                        "input": "$product_category_name_english",
+                        "regex": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "product_category_name": 1,
+            "product_category_name_english": 1
+          }
+        }
+      ]
+    }
+  }
+]
