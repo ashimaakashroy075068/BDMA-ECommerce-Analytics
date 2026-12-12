@@ -1,0 +1,55 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": { "$sum": 1 },
+
+      "min_order_item_id": { "$min": "$order_item_id" },
+      "max_order_item_id": { "$max": "$order_item_id" },
+      "invalid_order_item_ids": {
+        "$sum": {
+          "$cond": [
+            { "$lte": ["$order_item_id", 0] },
+            1,
+            0
+          ]
+        }
+      },
+
+      "min_price": { "$min": "$price" },
+      "max_price": { "$max": "$price" },
+      "avg_price": { "$avg": "$price" },
+      "invalid_prices": {
+        "$sum": {
+          "$cond": [
+            { "$lte": ["$price", 0] },
+            1,
+            0
+          ]
+        }
+      },
+
+      "min_freight_value": { "$min": "$freight_value" },
+      "max_freight_value": { "$max": "$freight_value" },
+      "avg_freight_value": { "$avg": "$freight_value" },
+      "invalid_freight_values": {
+        "$sum": {
+          "$cond": [
+            { "$lt": ["$freight_value", 0] },
+            1,
+            0
+          ]
+        }
+      },
+      "zero_freight_values": {
+        "$sum": {
+          "$cond": [
+            { "$eq": ["$freight_value", 0] },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]
