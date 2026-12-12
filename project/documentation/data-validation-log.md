@@ -56,7 +56,7 @@ All validation pipelines are read-only and do not modify the original collection
 | orders | 99,441 | Passed with missing values |
 | customers | 99,441 | Passed |
 | order_items | 112,650 | Passed |
-| products | 32,951 | Pending |
+| products | 32,951 | Passed with missing values |
 | sellers | 3,095 | Pending |
 | order_payments | 103,886 | Pending |
 | order_reviews | 99,224 | Pending |
@@ -406,3 +406,138 @@ Numerical ranges, empty strings, duplicate records, timestamp consistency and cr
 **Milestone 5B.3: Completed**
 
 All 112,650 documents have been accounted for. All seven original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
+
+### 3.6 Products Collection
+
+#### 3.6.1 Validation Details
+
+- Collection: `products`
+- Expected Document Count: 32,951
+- Validated Document Count: 32,951
+- Validation Coverage: 100%
+- Source Fields Assessed: 9
+- Distinct BSON Type Combinations: 4
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed with missing values
+
+**Aggregation Pipeline:** [products.json](../validation/bson-types/products.json)
+
+**Aggregation Results:** [products-results.json](../validation/bson-types/products-results.json)
+
+#### 3.6.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all nine original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.6.3 BSON Data Type Combination Results
+
+| Group | Product ID | Category | Name, Description and Photos | Weight and Dimensions | Document Count |
+|---|---|---|---|---|---:|
+| 1 | string | string | int | int | 32,340 |
+| 2 | string | missing | missing | int | 609 |
+| 3 | string | string | int | missing | 1 |
+| 4 | string | missing | missing | missing | 1 |
+| **Total** | | | | | **32,951** |
+
+The aggregation document count matches the imported collection document count.
+
+#### 3.6.4 Field-wise Validation Results
+
+| Field Name | Confirmed BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| product_id | String | 32,951 | 0 | 0 |
+| product_category_name | String | 32,341 | 610 | 0 |
+| product_name_lenght | Int32 | 32,341 | 610 | 0 |
+| product_description_lenght | Int32 | 32,341 | 610 | 0 |
+| product_photos_qty | Int32 | 32,341 | 610 | 0 |
+| product_weight_g | Int32 | 32,949 | 2 | 0 |
+| product_length_cm | Int32 | 32,949 | 2 | 0 |
+| product_height_cm | Int32 | 32,949 | 2 | 0 |
+| product_width_cm | Int32 | 32,949 | 2 | 0 |
+
+#### 3.6.5 Missing Value Summary
+
+| Field Name | Missing Documents | Missing Percentage |
+|---|---:|---:|
+| product_category_name | 610 | 1.85% |
+| product_name_lenght | 610 | 1.85% |
+| product_description_lenght | 610 | 1.85% |
+| product_photos_qty | 610 | 1.85% |
+| product_weight_g | 2 | 0.006% |
+| product_length_cm | 2 | 0.006% |
+| product_height_cm | 2 | 0.006% |
+| product_width_cm | 2 | 0.006% |
+
+A total of 611 documents contain at least one missing source field. Missing field counts overlap because individual documents may contain multiple missing attributes.
+
+#### 3.6.6 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 32,951 |
+| Validated Documents | 32,951 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 9 |
+| Distinct BSON Type Combinations | 4 |
+| Fully Populated Documents | 32,340 |
+| Fully Populated Document Percentage | 98.15% |
+| Documents with Missing Fields | 611 |
+| Documents with Missing Fields Percentage | 1.85% |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.6.7 Data Quality Observations
+
+- All populated source fields contain their expected BSON data types.
+- All product identifiers are present and stored as strings.
+- All seven numerical fields are confirmed as Int32 wherever populated.
+- 610 products lack category, name length, description length and photo quantity information.
+- Two products lack weight and dimensional information.
+- One document contains only the product identifier among the nine original source fields.
+- No unexpected BSON types or explicit null values were identified.
+
+#### 3.6.8 Business Implications
+
+Missing product categories may affect category-level sales and customer satisfaction analysis.
+
+Products with missing category information should be retained and represented separately in category-based analysis to avoid silently excluding their associated merchandise sales.
+
+Missing weight and dimensional information may limit product-level logistics analysis.
+
+The findings are relevant to:
+
+- BP01 — Sales and Product Performance
+- BP02 — Delivery and Operational Efficiency
+- BP03 — Customer Satisfaction and Reviews
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.6.9 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted.
+
+The formal data dictionary will be updated to reflect the confirmed Int32 numerical data types.
+
+Missing product attributes will be investigated during subsequent validation milestones.
+
+#### 3.6.10 Validation Limitations
+
+Correct BSON data types do not establish product identifier uniqueness, numerical range validity or category translation coverage.
+
+Missing product attributes must not be replaced with arbitrary values or zero without appropriate justification.
+
+Business key uniqueness, numerical ranges and cross-collection relationships remain subject to further validation.
+
+#### 3.6.11 Final Validation Status
+
+**Status: Passed with missing values**
+
+**Milestone 5B.4: Completed**
+
+All 32,951 documents have been accounted for. No unexpected BSON data types were identified across the nine original source fields. All seven numerical fields are confirmed as Int32 wherever populated.
