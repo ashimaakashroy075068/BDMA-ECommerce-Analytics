@@ -2440,3 +2440,97 @@ Timestamp consistency will be assessed separately during Milestone 5F.
 **Final Validation Status: Passed**
 
 **Milestone 5E.1: Completed**
+
+#### 6.3.2 Customers Collection
+
+**Validation Details**
+
+- Collection: `customers`
+- Fields Validated: `customer_state`, `customer_zip_code_prefix`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [customers.json](../validation/value-ranges/customers.json)
+
+**Aggregation Results:** [customers-range-results.json](../validation/value-ranges/customers-range-results.json)
+
+**State-wise Distribution**
+
+| State | Customer Records | Validation Status |
+|---|---:|---|
+| SP | 41,746 | Valid |
+| RJ | 12,852 | Valid |
+| MG | 11,635 | Valid |
+| RS | 5,466 | Valid |
+| PR | 5,045 | Valid |
+| SC | 3,637 | Valid |
+| BA | 3,380 | Valid |
+| DF | 2,140 | Valid |
+| ES | 2,033 | Valid |
+| GO | 2,020 | Valid |
+| PE | 1,652 | Valid |
+| CE | 1,336 | Valid |
+| PA | 975 | Valid |
+| MT | 907 | Valid |
+| MA | 747 | Valid |
+| MS | 715 | Valid |
+| PB | 536 | Valid |
+| PI | 495 | Valid |
+| RN | 485 | Valid |
+| AL | 413 | Valid |
+| SE | 350 | Valid |
+| TO | 280 | Valid |
+| RO | 253 | Valid |
+| AM | 148 | Valid |
+| AC | 81 | Valid |
+| AP | 68 | Valid |
+| RR | 46 | Valid |
+| **Total** | **99,441** | **Valid** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Fields validated | 2 |
+| Expected state categories | 27 |
+| Observed state categories | 27 |
+| Valid state abbreviations | 99,441 |
+| Invalid state abbreviations | 0 |
+| Valid ZIP code prefixes | 99,441 |
+| Invalid ZIP code prefixes | 0 |
+| Total field value checks | 198,882 |
+| Invalid field values | 0 |
+| Validity against specified rules | 100% |
+
+**Data Quality Observations**
+
+- All 27 recognized Brazilian federative units are represented.
+- No unexpected state abbreviations were identified.
+- All ZIP code prefixes contain exactly five numeric characters.
+- The combined state-wise counts match the original collection document count.
+- São Paulo accounts for approximately 41.98% of customer records.
+- São Paulo, Rio de Janeiro and Minas Gerais collectively account for approximately 66.61% of customer records.
+
+**Business Implications**
+
+Validated geographical attributes support state-wise sales analysis, delivery performance assessment and customer purchasing behaviour analysis.
+
+The observed geographical concentration provides preliminary insights relevant to BP01, BP02, BP04 and BP05.
+
+**Corrective Actions**
+
+No categorical value treatment is required. All 99,441 original documents have been preserved.
+
+**Validation Limitations**
+
+- ZIP code format validity does not establish geographical accuracy.
+- Consistency between ZIP code prefixes, cities and states has not been independently verified.
+- Customer record counts do not necessarily represent distinct individual customers.
+- Distinct customer analysis must use customer_unique_id.
+
+**Final Validation Status: Passed**
+
+**Milestone 5E.2: Completed**
