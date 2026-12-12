@@ -1936,3 +1936,60 @@ Product category translation coverage and numerical attribute validity remain su
 **Final Validation Status: Passed**
 
 **Milestone 5D.4: Completed**
+
+#### 5.3.5 Sellers Collection
+
+**Validation Details**
+
+- Collection: `sellers`
+- Business Key: `seller_id`
+- Expected Document Count: 3,095
+- Validated Document Count: 3,095
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [sellers.json](../validation/duplicates/sellers.json)
+
+**Aggregation Results:** [sellers-duplicate-validation-results.json](../validation/duplicates/sellers-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 3,095 |
+| Distinct seller IDs | 3,095 |
+| Repeated seller IDs | 0 |
+| Excess duplicate documents | 0 |
+| Business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All seller IDs are unique.
+- No repeated business keys were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that no seller IDs are missing, null or blank.
+- The seller_id field satisfies the expected logical primary key requirements.
+
+**Business Implications**
+
+Unique seller identifiers support accurate joins between the sellers and order_items collections.
+
+Seller key uniqueness reduces the risk of unintended record multiplication during seller-level sales and delivery performance analysis.
+
+The findings are particularly relevant to BP01, BP02 and BP05.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Seller ID uniqueness does not establish referential integrity with the order_items collection.
+
+Seller-associated delivery delays cannot automatically be attributed to individual sellers.
+
+Cross-collection relationships remain subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.5: Completed**
