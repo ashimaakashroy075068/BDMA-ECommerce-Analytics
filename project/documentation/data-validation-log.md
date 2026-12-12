@@ -1588,3 +1588,93 @@ These conditions remain subject to further validation.
 **Final Validation Status: Passed**
 
 **Milestone 5C.2.8: Completed**
+
+### 4.6 Consolidated Missing Value Assessment
+
+#### 4.6.1 Collection-wise Assessment Results
+
+| Collection | Documents Assessed | Missing Field Occurrences | Explicit Null Values | Blank String Occurrences |
+|---|---:|---:|---:|---:|
+| orders | 99,441 | 4,908 | 0 | 0 |
+| customers | 99,441 | 0 | 0 | 0 |
+| order_items | 112,650 | 0 | 0 | 0 |
+| products | 32,951 | 2,448 | 0 | 0 |
+| sellers | 3,095 | 0 | 0 | 0 |
+| order_payments | 103,886 | 0 | 0 | 0 |
+| order_reviews | 99,224 | 145,903 | 0 | 29 |
+| product_category_translation | 71 | 0 | 0 | 0 |
+| **Total** | **550,759** | **153,259** | **0** | **29** |
+
+#### 4.6.2 Consolidated Assessment Metrics
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Documents assessed | 550,759 |
+| Original source fields assessed for missing values | 47 |
+| String fields assessed for blank values | 25 |
+| Collections containing missing fields | 3 |
+| Fields affected by missing values | 13 |
+| Documents containing at least one missing field | 92,976 |
+| Missing field occurrences | 153,259 |
+| Explicit null values | 0 |
+| Collections containing blank strings | 1 |
+| Fields containing blank strings | 2 |
+| Blank string occurrences | 29 |
+| Combined missing and blank field occurrences | 153,288 |
+| Source documents modified | 0 |
+| Source documents deleted | 0 |
+
+#### 4.6.3 Key Data Quality Findings
+
+- Missing fields were identified in the orders, products and order_reviews collections.
+- Approximately 95.20% of missing field occurrences belong to optional review comment fields.
+- All 29 blank string occurrences belong to optional review comment fields.
+- No missing or blank business identifiers were identified.
+- No explicit null values were detected.
+- Five collections contain neither missing fields nor blank strings.
+
+#### 4.6.4 Approved Treatment Strategy
+
+The project adopts retention with analytical filtering as its missing value treatment strategy.
+
+- Missing timestamps will be excluded from calculations requiring those timestamps.
+- Missing product categories will receive a derived Unknown Category label during analysis.
+- Missing numerical product attributes will be excluded from relevant calculations.
+- Missing and blank review comments will be excluded from written feedback analysis.
+- Eligible numerical review scores will be retained.
+- Original source documents will remain unchanged.
+
+Detailed treatment decisions are documented in Section 4.5.
+
+#### 4.6.5 Reproducibility
+
+All collection-wise aggregation pipelines and actual blank string validation results are maintained in the [Missing Value Validation Directory](../validation/missing-values/).
+
+Previously identified missing field and null value results are maintained in the [BSON Validation Directory](../validation/bson-types/).
+
+All validation pipelines were executed using MongoDB Compass.
+
+#### 4.6.6 Assessment Limitations
+
+Missing and blank field occurrences must not be interpreted as distinct document counts.
+
+The overlap between documents containing missing fields and documents containing blank strings has not been separately quantified.
+
+The absence of missing or blank identifiers does not establish business key uniqueness or referential integrity.
+
+Numerical validity, timestamp consistency, categorical validity and cross-collection relationships remain subject to further validation.
+
+#### 4.6.7 Final Assessment Status
+
+- [x] Existing missing field findings consolidated
+- [x] Empty and whitespace-only string detection completed
+- [x] Missing value treatment decisions approved
+- [x] Consolidated assessment documented
+- [x] Original source documents preserved
+
+**Final Assessment Status: Passed with documented missing and optional blank values**
+
+**Milestone 5C — Missing Value Assessment: Completed**
+
+**Next Milestone: 5D — Duplicate Detection and Business Key Validation**
