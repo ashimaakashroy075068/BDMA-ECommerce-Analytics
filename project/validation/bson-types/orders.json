@@ -1,0 +1,44 @@
+[
+  {
+    $project: {
+      _id: 0,
+      order_id: {
+        $type: "$order_id"
+      },
+      customer_id: {
+        $type: "$customer_id"
+      },
+      order_status: {
+        $type: "$order_status"
+      },
+      order_purchase_timestamp: {
+        $type: "$order_purchase_timestamp"
+      },
+      order_approved_at: {
+        $type: "$order_approved_at"
+      },
+      order_delivered_carrier_date: {
+        $type: "$order_delivered_carrier_date"
+      },
+      order_delivered_customer_date: {
+        $type: "$order_delivered_customer_date"
+      },
+      order_estimated_delivery_date: {
+        $type: "$order_estimated_delivery_date"
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$$ROOT",
+      document_count: {
+        $sum: 1
+      }
+    }
+  },
+  {
+    $sort: {
+      document_count: -1
+    }
+  }
+]
