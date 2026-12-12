@@ -1,0 +1,13 @@
+[{
+  "category_format_validation": [
+    {
+      "_id": null,
+      "total_documents": 71,
+      "valid_portuguese_categories": 71,
+      "invalid_portuguese_categories": 0,
+      "valid_english_categories": 71,
+      "invalid_english_categories": 0
+    }
+  ],
+  "invalid_category_details": []
+}]
