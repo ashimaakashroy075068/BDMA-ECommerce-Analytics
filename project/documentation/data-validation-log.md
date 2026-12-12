@@ -55,12 +55,13 @@ All validation pipelines are read-only and do not modify the original collection
 |---|---:|---|
 | orders | 99,441 | Passed with missing values |
 | customers | 99,441 | Passed |
-| order_items | 112,650 | Pending |
+| order_items | 112,650 | Passed |
 | products | 32,951 | Pending |
 | sellers | 3,095 | Pending |
 | order_payments | 103,886 | Pending |
 | order_reviews | 99,224 | Pending |
 | product_category_translation | 71 | Pending |
+
 ### 3.3 Orders Collection
 
 #### 3.3.1 Validation Details
@@ -296,3 +297,112 @@ Empty strings, duplicate identifiers, categorical validity and cross-collection 
 **Milestone 5B.2: Completed**
 
 All 99,441 documents have been accounted for. All five original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
+
+### 3.5 Order Items Collection
+
+#### 3.5.1 Validation Details
+
+- Collection: `order_items`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- Source Fields Assessed: 7
+- Distinct BSON Type Combinations: 1
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed
+
+**Aggregation Pipeline:** [order_items.json](../validation/bson-types/order_items.json)
+
+**Aggregation Results:** [order_items-results.json](../validation/bson-types/order_items-results.json)
+
+#### 3.5.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all seven original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.5.3 BSON Data Type Combination Results
+
+| Group | order_id | order_item_id | product_id | seller_id | shipping_limit_date | price | freight_value | Document Count |
+|---|---|---|---|---|---|---|---|---:|
+| 1 | string | int | string | string | date | decimal | decimal | 112,650 |
+
+Only one BSON data type combination was identified.
+
+The aggregation document count matches the imported collection document count.
+
+#### 3.5.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| order_id | String | 112,650 | 0 | 0 |
+| order_item_id | Int32 | 112,650 | 0 | 0 |
+| product_id | String | 112,650 | 0 | 0 |
+| seller_id | String | 112,650 | 0 | 0 |
+| shipping_limit_date | Date | 112,650 | 0 | 0 |
+| price | Decimal128 | 112,650 | 0 | 0 |
+| freight_value | Decimal128 | 112,650 | 0 | 0 |
+
+#### 3.5.5 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 112,650 |
+| Validated Documents | 112,650 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 7 |
+| Distinct BSON Type Combinations | 1 |
+| Documents with All Expected BSON Types | 112,650 |
+| Documents with Missing Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.5.6 Data Quality Observations
+
+- All seven original source fields contain their expected BSON data types.
+- No missing fields, explicit null values or unexpected BSON types were identified.
+- Order, product and seller identifiers are consistently stored as strings.
+- The order item sequence identifier is consistently stored as Int32.
+- Shipping deadline timestamps are consistently stored as BSON Date.
+- Both monetary fields, `price` and `freight_value`, are consistently stored as Decimal128.
+
+#### 3.5.7 Business Implications
+
+The consistent Decimal128 representation of monetary values supports precise decimal calculations for merchandise sales, freight charges and financial reconciliation.
+
+The `price` field represents merchandise value, while `freight_value` represents freight charges. These metrics will be analysed separately where appropriate.
+
+Consistent identifier data types support logical joins with the orders, products and sellers collections.
+
+The validation findings support the following business problem statements:
+
+- BP01 — Sales and Product Performance
+- BP02 — Delivery and Operational Efficiency
+- BP03 — Customer Satisfaction and Reviews
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.5.8 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted.
+
+#### 3.5.9 Validation Limitations
+
+Correct BSON data types do not establish the validity of monetary amounts, shipping deadlines or business identifiers.
+
+The uniqueness of the composite business key consisting of `order_id` and `order_item_id` remains to be validated.
+
+Numerical ranges, empty strings, duplicate records, timestamp consistency and cross-collection relationships will be assessed during subsequent validation milestones.
+
+#### 3.5.10 Final Validation Status
+
+**Status: Passed**
+
+**Milestone 5B.3: Completed**
+
+All 112,650 documents have been accounted for. All seven original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
