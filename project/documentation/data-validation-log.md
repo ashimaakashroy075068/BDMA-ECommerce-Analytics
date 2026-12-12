@@ -2690,3 +2690,97 @@ These findings are relevant to BP01, BP02 and BP05.
 **Final Validation Status: Passed with documented anomalies**
 
 **Milestone 5E.4: Completed**
+
+#### 6.3.5 Sellers Collection
+
+**Validation Details**
+
+- Collection: `sellers`
+- Fields Validated: `seller_state`, `seller_zip_code_prefix`
+- Expected Document Count: 3,095
+- Validated Document Count: 3,095
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [sellers.json](../validation/value-ranges/sellers.json)
+
+**Aggregation Results:** [sellers-range-results.json](../validation/value-ranges/sellers-range-results.json)
+
+**State-wise Distribution**
+
+| State | Seller Count | Validation Status |
+|---|---:|---|
+| SP | 1,849 | Valid |
+| PR | 349 | Valid |
+| MG | 244 | Valid |
+| SC | 190 | Valid |
+| RJ | 171 | Valid |
+| RS | 129 | Valid |
+| GO | 40 | Valid |
+| DF | 30 | Valid |
+| ES | 23 | Valid |
+| BA | 19 | Valid |
+| CE | 13 | Valid |
+| PE | 9 | Valid |
+| PB | 6 | Valid |
+| RN | 5 | Valid |
+| MS | 5 | Valid |
+| MT | 4 | Valid |
+| SE | 2 | Valid |
+| RO | 2 | Valid |
+| AM | 1 | Valid |
+| PA | 1 | Valid |
+| MA | 1 | Valid |
+| PI | 1 | Valid |
+| AC | 1 | Valid |
+| **Total** | **3,095** | **Valid** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 3,095 |
+| Fields validated | 2 |
+| Recognized federative unit categories | 27 |
+| Observed state categories | 23 |
+| Unrepresented state categories | 4 |
+| Valid state abbreviations | 3,095 |
+| Invalid state abbreviations | 0 |
+| Valid ZIP code prefixes | 3,095 |
+| Invalid ZIP code prefixes | 0 |
+| Total field value assessments | 6,190 |
+| Invalid field values | 0 |
+| Validity against specified rules | 100% |
+
+**Data Quality Observations**
+
+- All observed state abbreviations are recognized Brazilian federative unit abbreviations.
+- All ZIP code prefixes contain exactly five numeric characters.
+- State-wise seller counts reconcile with the original collection document count.
+- Sellers are distributed across 23 of the 27 Brazilian federative units.
+- AL, AP, RR and TO have no recorded sellers.
+- The absence of sellers in these four states does not constitute a data quality violation.
+
+**Business Implications**
+
+- São Paulo accounts for approximately 59.74% of all sellers.
+- São Paulo, Paraná and Minas Gerais collectively account for approximately 78.90% of all sellers.
+- Seller geographical concentration provides a basis for investigating marketplace distribution and delivery efficiency.
+
+These preliminary findings support BP01, BP02 and BP05.
+
+**Corrective Actions**
+
+No categorical value treatment is required. All 3,095 original seller documents have been preserved.
+
+**Validation Limitations**
+
+- ZIP code format validity does not establish geographical accuracy.
+- Consistency between ZIP code prefixes, cities and states has not been independently verified.
+- Seller concentration does not necessarily indicate sales concentration.
+- Geographical concentration alone does not establish its impact on delivery performance.
+- Seller relationships with order items will be validated separately during Milestone 5G.
+
+**Final Validation Status: Passed**
+
+**Milestone 5E.5: Completed**
