@@ -1,0 +1,10 @@
+[{
+  "_id": {
+    "order_id": "string",
+    "payment_sequential": "int",
+    "payment_type": "string",
+    "payment_installments": "int",
+    "payment_value": "decimal"
+  },
+  "document_count": 103886
+}]
