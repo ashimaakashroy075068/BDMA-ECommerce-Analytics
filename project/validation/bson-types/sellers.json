@@ -1,0 +1,32 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "seller_id": {
+        "$type": "$seller_id"
+      },
+      "seller_zip_code_prefix": {
+        "$type": "$seller_zip_code_prefix"
+      },
+      "seller_city": {
+        "$type": "$seller_city"
+      },
+      "seller_state": {
+        "$type": "$seller_state"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$$ROOT",
+      "document_count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$sort": {
+      "document_count": -1
+    }
+  }
+]
