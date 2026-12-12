@@ -1,0 +1,35 @@
+[
+  {
+    "$group": {
+      "_id": "$seller_id",
+      "occurrences": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": "$occurrences"
+      },
+      "unique_seller_ids": {
+        "$sum": 1
+      },
+      "duplicate_seller_ids": {
+        "$sum": {
+          "$cond": [
+            { "$gt": ["$occurrences", 1] },
+            1,
+            0
+          ]
+        }
+      },
+      "excess_duplicate_documents": {
+        "$sum": {
+          "$subtract": ["$occurrences", 1]
+        }
+      }
+    }
+  }
+]
