@@ -1,0 +1,77 @@
+[{
+  "total_documents": 32951,
+  "minimum_value": 4,
+  "maximum_value": 3992,
+  "average_value": 771.4952846232337,
+  "missing_values": 610,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_description_lenght",
+  "valid_values": 32341
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 2,
+  "maximum_value": 105,
+  "average_value": 16.937661234028347,
+  "missing_values": 2,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_height_cm",
+  "valid_values": 32949
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 7,
+  "maximum_value": 105,
+  "average_value": 30.81507784758263,
+  "missing_values": 2,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_length_cm",
+  "valid_values": 32949
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 5,
+  "maximum_value": 76,
+  "average_value": 48.47694876472589,
+  "missing_values": 610,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_name_lenght",
+  "valid_values": 32341
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 1,
+  "maximum_value": 20,
+  "average_value": 2.1889861166939797,
+  "missing_values": 610,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_photos_qty",
+  "valid_values": 32341
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 0,
+  "maximum_value": 40425,
+  "average_value": 2276.4724877841513,
+  "missing_values": 2,
+  "invalid_values": 0,
+  "zero_values": 4,
+  "field": "product_weight_g",
+  "valid_values": 32949
+},
+{
+  "total_documents": 32951,
+  "minimum_value": 6,
+  "maximum_value": 118,
+  "average_value": 23.196728277034204,
+  "missing_values": 2,
+  "invalid_values": 0,
+  "zero_values": 0,
+  "field": "product_width_cm",
+  "valid_values": 32949
+}]
