@@ -1,0 +1,115 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "attributes": [
+        {
+          "field": "product_name_lenght",
+          "value": "$product_name_lenght",
+          "minimum_allowed": 0
+        },
+        {
+          "field": "product_description_lenght",
+          "value": "$product_description_lenght",
+          "minimum_allowed": 0
+        },
+        {
+          "field": "product_photos_qty",
+          "value": "$product_photos_qty",
+          "minimum_allowed": 0
+        },
+        {
+          "field": "product_weight_g",
+          "value": "$product_weight_g",
+          "minimum_allowed": 0
+        },
+        {
+          "field": "product_length_cm",
+          "value": "$product_length_cm",
+          "minimum_allowed": 1
+        },
+        {
+          "field": "product_height_cm",
+          "value": "$product_height_cm",
+          "minimum_allowed": 1
+        },
+        {
+          "field": "product_width_cm",
+          "value": "$product_width_cm",
+          "minimum_allowed": 1
+        }
+      ]
+    }
+  },
+  {
+    "$unwind": "$attributes"
+  },
+  {
+    "$group": {
+      "_id": "$attributes.field",
+      "total_documents": { "$sum": 1 },
+      "minimum_value": { "$min": "$attributes.value" },
+      "maximum_value": { "$max": "$attributes.value" },
+      "average_value": { "$avg": "$attributes.value" },
+      "missing_values": {
+        "$sum": {
+          "$cond": [
+            { "$eq": [{ "$type": "$attributes.value" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+      "invalid_values": {
+        "$sum": {
+          "$cond": [
+            {
+              "$and": [
+                { "$isNumber": "$attributes.value" },
+                {
+                  "$lt": [
+                    "$attributes.value",
+                    "$attributes.minimum_allowed"
+                  ]
+                }
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "zero_values": {
+        "$sum": {
+          "$cond": [
+            { "$eq": ["$attributes.value", 0] },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "field": "$_id",
+      "total_documents": 1,
+      "minimum_value": 1,
+      "maximum_value": 1,
+      "average_value": 1,
+      "missing_values": 1,
+      "invalid_values": 1,
+      "zero_values": 1,
+      "valid_values": {
+        "$subtract": [
+          { "$subtract": ["$total_documents", "$missing_values"] },
+          "$invalid_values"
+        ]
+      }
+    }
+  },
+  {
+    "$sort": { "field": 1 }
+  }
+]
