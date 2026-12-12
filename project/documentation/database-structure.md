@@ -153,8 +153,8 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Initial formal data dictionary prepared
 - [x] Comprehensive BSON data type validation completed
 - [x] Missing values assessed
-- [ ] Duplicate records assessed
-- [ ] Business key uniqueness validated
+- [x] Duplicate records assessed
+- [x] Business key uniqueness validated
 - [ ] Numerical ranges validated
 - [ ] Timestamp consistency validated
 - [ ] Collection relationships validated
@@ -166,12 +166,16 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 **Phase 5 Status: In Progress**
 
-Comprehensive BSON data type validation and missing value assessment have been completed across all eight collections, covering 550,759 documents and 47 original source fields.
+Comprehensive BSON data type validation, missing value assessment, duplicate detection and business key validation have been completed across all eight collections, covering 550,759 documents and 47 original source fields.
 
 A total of 153,259 missing field occurrences and 29 optional blank string occurrences were identified. No explicit null values were detected.
 
-A non-destructive missing value treatment strategy has been approved. All original source documents have been preserved.
+All validated single-field and composite business keys are unique within their respective collections.
+
+The combination of review_id and order_id has been adopted as the logical composite business key of the order_reviews collection.
+
+Non-destructive missing value and duplicate treatment strategies have been approved. All original source documents have been preserved.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5D — Duplicate Detection and Business Key Validation**
+**Next Milestone: 5E — Numerical Range and Categorical Value Validation**
