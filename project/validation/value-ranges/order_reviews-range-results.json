@@ -1,0 +1,39 @@
+[{
+  "numerical_validation": [
+    {
+      "_id": null,
+      "total_documents": 99224,
+      "min_review_score": 1,
+      "max_review_score": 5,
+      "avg_review_score": 4.08642062404257,
+      "invalid_review_scores": 0
+    }
+  ],
+  "score_distribution": [
+    {
+      "total_reviews": 11424,
+      "review_score": 1,
+      "validation_status": "Valid"
+    },
+    {
+      "total_reviews": 3151,
+      "review_score": 2,
+      "validation_status": "Valid"
+    },
+    {
+      "total_reviews": 8179,
+      "review_score": 3,
+      "validation_status": "Valid"
+    },
+    {
+      "total_reviews": 19142,
+      "review_score": 4,
+      "validation_status": "Valid"
+    },
+    {
+      "total_reviews": 57328,
+      "review_score": 5,
+      "validation_status": "Valid"
+    }
+  ]
+}]
