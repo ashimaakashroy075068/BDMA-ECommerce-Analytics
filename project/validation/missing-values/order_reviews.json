@@ -1,0 +1,66 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": 1
+      },
+      "blank_review_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$review_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_order_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$order_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_review_comment_title": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$review_comment_title" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_review_comment_message": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$review_comment_message" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]
