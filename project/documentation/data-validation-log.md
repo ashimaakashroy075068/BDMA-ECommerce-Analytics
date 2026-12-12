@@ -2609,3 +2609,84 @@ No numerical value treatment is required. All 112,650 original documents have be
 **Final Validation Status: Passed**
 
 **Milestone 5E.3: Completed**
+
+#### 6.3.4 Products Collection
+
+**Validation Details**
+
+- Collection: `products`
+- Expected Document Count: 32,951
+- Validated Document Count: 32,951
+- Numerical Fields Validated: 7
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [products.json](../validation/value-ranges/products.json)
+
+**Aggregation Results:** [products-range-results.json](../validation/value-ranges/products-range-results.json)
+
+**Numerical Validation Results**
+
+| Field | Minimum | Maximum | Average | Missing | Valid | Invalid | Zero |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| product_name_lenght | 5 | 76 | 48.48 | 610 | 32,341 | 0 | 0 |
+| product_description_lenght | 4 | 3,992 | 771.50 | 610 | 32,341 | 0 | 0 |
+| product_photos_qty | 1 | 20 | 2.19 | 610 | 32,341 | 0 | 0 |
+| product_weight_g | 0 | 40,425 | 2,276.47 | 2 | 32,949 | 0 | 4 |
+| product_length_cm | 7 | 105 | 30.82 | 2 | 32,949 | 0 | 0 |
+| product_height_cm | 2 | 105 | 16.94 | 2 | 32,949 | 0 | 0 |
+| product_width_cm | 6 | 118 | 23.20 | 2 | 32,949 | 0 | 0 |
+
+Average values are rounded to two decimal places for documentation purposes. Missing values are excluded from the calculation of numerical averages.
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 32,951 |
+| Numerical fields validated | 7 |
+| Total field value assessments | 230,657 |
+| Missing numerical field occurrences | 1,838 |
+| Populated numerical values | 228,819 |
+| Valid numerical values | 228,819 |
+| Invalid numerical values | 0 |
+| Zero product weights | 4 |
+| Missing value percentage | 0.80% |
+| Validity among populated values | 100% |
+
+**Data Quality Observations**
+
+- All populated numerical attributes satisfy the approved range requirements.
+- Missing value counts are consistent with previous BSON validation findings.
+- All populated product dimensions are strictly positive.
+- Four products have zero recorded weight.
+- Zero product weights satisfy the approved non-negative range rule but require further investigation.
+- No negative numerical values were detected.
+
+**Business Implications**
+
+Validated product attributes support product-level analysis and logistics-related assessments.
+
+The average recorded product weight is approximately 2.28 kg. However, missing and zero weights must be considered when conducting weight-dependent analysis.
+
+These findings are relevant to BP01, BP02 and BP05.
+
+**Corrective Actions**
+
+- Preserve all 32,951 original product documents.
+- Maintain the previously approved missing value treatment strategy.
+- Flag zero product weights as potential data quality anomalies.
+- Recommend excluding zero and missing weights from analyses requiring strictly positive weights.
+- Formalize the anomaly treatment during Milestone 5E.9.
+
+**Validation Limitations**
+
+- Numerical range validity does not establish physical measurement accuracy.
+- The reasons for zero product weights remain unverified.
+- Missing values are not classified as numerical range violations.
+- Product-level averages are not weighted by sales volume.
+- Product category translation coverage will be assessed separately during Milestone 5H.
+
+**Final Validation Status: Passed with documented anomalies**
+
+**Milestone 5E.4: Completed**
