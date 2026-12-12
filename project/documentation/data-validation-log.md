@@ -1197,3 +1197,57 @@ Previously identified missing timestamp fields remain subject to missing value t
 **Final Validation Status: Passed**
 
 **Milestone 5C.2.1: Completed**
+
+#### 4.4.2 Customers Collection
+
+**Validation Details**
+
+- Collection: `customers`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- String Fields Assessed: 5
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [customers.json](../validation/missing-values/customers.json)
+
+**Aggregation Results:** [customers-blank-values-results.json](../validation/missing-values/customers-blank-values-results.json)
+
+**Field-wise Validation Results**
+
+| Field Name | Documents Assessed | Blank String Count | Blank Percentage | Status |
+|---|---:|---:|---:|---|
+| customer_id | 99,441 | 0 | 0.00% | Passed |
+| customer_unique_id | 99,441 | 0 | 0.00% | Passed |
+| customer_zip_code_prefix | 99,441 | 0 | 0.00% | Passed |
+| customer_city | 99,441 | 0 | 0.00% | Passed |
+| customer_state | 99,441 | 0 | 0.00% | Passed |
+
+**Data Quality Observations**
+
+- All five String fields have been assessed.
+- No empty or whitespace-only strings were identified.
+- All customer identifiers and geographical attributes contain nonblank strings.
+- Previous BSON validation also confirmed the absence of missing fields and explicit null values.
+
+**Business Implications**
+
+Nonblank customer identifiers support cross-collection relationship validation and customer purchasing and retention analysis.
+
+Nonblank geographical attributes support state-wise sales, delivery performance and customer satisfaction analysis.
+
+The availability of customer_unique_id supports subsequent identification of repeat customers.
+
+**Corrective Actions**
+
+No corrective actions are required for blank strings. No source documents have been modified or deleted.
+
+**Validation Limitations**
+
+The absence of blank strings does not establish identifier uniqueness, geographical accuracy, postal code validity or referential integrity.
+
+These conditions remain subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5C.2.2: Completed**
