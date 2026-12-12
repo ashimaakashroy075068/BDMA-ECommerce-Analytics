@@ -964,3 +964,99 @@ Empty strings, duplicate category mappings and unmatched product categories rema
 **Milestone 5B.8: Completed**
 
 All 71 documents have been accounted for. Both original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
+
+### 3.11 Consolidated BSON Data Type Validation
+
+#### 3.11.1 Validation Overview
+
+Comprehensive BSON data type validation has been completed across all eight collections of the `olist_ecommerce` database using MongoDB Compass aggregation pipelines.
+
+All populated original source fields contain their expected BSON data types.
+
+#### 3.11.2 Collection-wise Consolidated Results
+
+| Collection | Source Fields | Documents Validated | Fully Populated Documents | Documents with Missing Fields | Unexpected BSON Types |
+|---|---:|---:|---:|---:|---:|
+| orders | 8 | 99,441 | 96,461 | 2,980 | 0 |
+| customers | 5 | 99,441 | 99,441 | 0 | 0 |
+| order_items | 7 | 112,650 | 112,650 | 0 | 0 |
+| products | 9 | 32,951 | 32,340 | 611 | 0 |
+| sellers | 4 | 3,095 | 3,095 | 0 | 0 |
+| order_payments | 5 | 103,886 | 103,886 | 0 | 0 |
+| order_reviews | 7 | 99,224 | 9,839 | 89,385 | 0 |
+| product_category_translation | 2 | 71 | 71 | 0 | 0 |
+| **Total** | **47** | **550,759** | **457,783** | **92,976** | **0** |
+
+#### 3.11.3 Consolidated Validation Metrics
+
+| Validation Metric | Result |
+|---|---:|
+| Total Collections | 8 |
+| Collections Validated | 8 |
+| Collection Validation Coverage | 100% |
+| Total Documents | 550,759 |
+| Documents Validated | 550,759 |
+| Document Validation Coverage | 100% |
+| Original Source Fields Assessed | 47 |
+| Distinct Collection-specific BSON Type Combinations | 19 |
+| Fully Populated Documents | 457,783 |
+| Fully Populated Document Percentage | 83.12% |
+| Documents with Missing Fields | 92,976 |
+| Documents with Missing Fields Percentage | 16.88% |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+| Collections Requiring BSON Type Conversions | 0 |
+
+#### 3.11.4 Confirmed BSON Data Types
+
+The following BSON data types were confirmed across populated original source fields:
+
+| BSON Data Type | Number of Source Fields | Application |
+|---|---:|---|
+| String | 25 | Identifiers, categories, geographical attributes and comments |
+| Int32 | 11 | Sequence identifiers, quantities, product attributes and review scores |
+| Decimal128 | 3 | Merchandise prices, freight charges and payment values |
+| Date | 8 | Order, shipping, delivery and review timestamps |
+
+The MongoDB-generated `_id` fields were excluded from this validation.
+
+#### 3.11.5 Consolidated Data Quality Observations
+
+- All populated source fields contain their expected BSON data types.
+- All monetary fields are consistently stored as Decimal128.
+- All seven numerical product attributes are confirmed as Int32 wherever populated.
+- Missing fields were identified in the orders, products and order_reviews collections.
+- Missing review comments are optional and do not invalidate numerical review scores.
+- No unexpected BSON types or explicit null values were identified.
+
+#### 3.11.6 Corrective Actions and Decisions
+
+- No BSON data type conversions are required.
+- Missing values will be preserved pending further assessment.
+- No documents have been modified or deleted during BSON validation.
+- The formal data dictionary has been updated to reflect confirmed product numerical data types.
+- All aggregation pipelines and their corresponding results have been documented in the GitHub repository.
+
+#### 3.11.7 Reproducibility
+
+All eight aggregation pipelines and their corresponding JSON results are available in the [BSON Validation Directory](../validation/bson-types/).
+
+The pipelines can be reproduced using MongoDB Compass.
+
+#### 3.11.8 Validation Limitations
+
+Successful BSON data type validation does not establish overall dataset quality.
+
+Missing values, empty strings, duplicate records, business key uniqueness, numerical ranges, categorical values, timestamp consistency, cross-collection relationships, category translation coverage and financial reconciliation remain subject to further validation.
+
+#### 3.11.9 Final Validation Status
+
+**Milestone 5B — Comprehensive BSON Data Type Validation**
+
+**Status: Completed**
+
+**Result: Passed with documented missing values**
+
+All eight collections, 550,759 documents and 47 original source fields have been assessed.
+
+The dataset is approved to proceed to the next data validation milestone, but is not yet approved for final business analysis.
