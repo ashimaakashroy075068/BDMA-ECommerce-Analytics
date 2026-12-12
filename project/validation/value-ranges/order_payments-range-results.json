@@ -1,0 +1,54 @@
+[{
+  "numerical_validation": [
+    {
+      "_id": null,
+      "total_documents": 103886,
+      "min_payment_sequential": 1,
+      "max_payment_sequential": 29,
+      "invalid_payment_sequential": 0,
+      "min_payment_installments": 0,
+      "max_payment_installments": 24,
+      "avg_payment_installments": 2.853348863176944,
+      "invalid_payment_installments": 0,
+      "zero_payment_installments": 2,
+      "min_payment_value": {
+        "$numberDecimal": "0.00"
+      },
+      "max_payment_value": {
+        "$numberDecimal": "13664.08"
+      },
+      "avg_payment_value": {
+        "$numberDecimal": "154.1003804169955528175115029936661"
+      },
+      "invalid_payment_values": 0,
+      "zero_payment_values": 9
+    }
+  ],
+  "categorical_validation": [
+    {
+      "total_payment_records": 76795,
+      "payment_type": "credit_card",
+      "validation_status": "Valid"
+    },
+    {
+      "total_payment_records": 19784,
+      "payment_type": "boleto",
+      "validation_status": "Valid"
+    },
+    {
+      "total_payment_records": 5775,
+      "payment_type": "voucher",
+      "validation_status": "Valid"
+    },
+    {
+      "total_payment_records": 1529,
+      "payment_type": "debit_card",
+      "validation_status": "Valid"
+    },
+    {
+      "total_payment_records": 3,
+      "payment_type": "not_defined",
+      "validation_status": "Valid"
+    }
+  ]
+}]
