@@ -2784,3 +2784,99 @@ No categorical value treatment is required. All 3,095 original seller documents 
 **Final Validation Status: Passed**
 
 **Milestone 5E.5: Completed**
+
+#### 6.3.6 Order Payments Collection
+
+**Validation Details**
+
+- Collection: `order_payments`
+- Fields Validated: `payment_sequential`, `payment_type`, `payment_installments`, `payment_value`
+- Expected Document Count: 103,886
+- Validated Document Count: 103,886
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Monetary Currency: Brazilian Real (BRL)
+
+**Aggregation Pipeline:** [order_payments.json](../validation/value-ranges/order_payments.json)
+
+**Aggregation Results:** [order_payments-range-results.json](../validation/value-ranges/order_payments-range-results.json)
+
+**Numerical Validation Results**
+
+| Field | Minimum | Maximum | Average | Invalid Values | Zero Values |
+|---|---:|---:|---:|---:|---:|
+| payment_sequential | 1 | 29 | Not calculated | 0 | 0 |
+| payment_installments | 0 | 24 | 2.85 | 0 | 2 |
+| payment_value | 0.00 | 13,664.08 | 154.10 | 0 | 9 |
+
+Average values are rounded to two decimal places for documentation purposes. Original monetary precision is preserved in the exported aggregation results.
+
+**Categorical Validation Results**
+
+| Payment Type | Payment Records | Percentage | Validation Status |
+|---|---:|---:|---|
+| credit_card | 76,795 | 73.922% | Valid |
+| boleto | 19,784 | 19.044% | Valid |
+| voucher | 5,775 | 5.559% | Valid |
+| debit_card | 1,529 | 1.472% | Valid |
+| not_defined | 3 | 0.003% | Valid |
+| **Total** | **103,886** | **100%** | **Valid** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 103,886 |
+| Fields validated | 4 |
+| Total field value assessments | 415,544 |
+| Invalid payment sequences | 0 |
+| Invalid payment installments | 0 |
+| Invalid payment values | 0 |
+| Unrecognized payment categories | 0 |
+| Zero payment installments | 2 |
+| Zero payment values | 9 |
+| Undefined payment type occurrences | 3 |
+| Total anomaly occurrences | 14 |
+| Validity against specified rules | 100% |
+
+**Data Quality Observations**
+
+- All payment sequence identifiers are positive integers.
+- All payment installment counts and monetary values are non-negative.
+- All five recognized payment categories are represented.
+- Two payment records contain zero installments.
+- Nine payment records contain zero monetary values.
+- Three payment records have the recognized but undefined payment category.
+- No numerical range or categorical rule violations were detected.
+- Anomaly occurrences may overlap within individual documents.
+
+**Business Implications**
+
+- Credit cards account for approximately 73.92% of payment records.
+- Boleto is the second most frequently recorded payment method.
+- The average recorded payment value is BRL 154.10.
+- The average recorded installment count is approximately 2.85.
+
+These preliminary findings support BP01, BP04 and BP05.
+
+**Corrective Actions**
+
+- Preserve all 103,886 original payment documents.
+- Flag zero installment and zero payment values for further assessment.
+- Recommend excluding zero installments from analyses requiring positive installment counts.
+- Retain undefined payment types as a separate category.
+- Investigate zero payment values during financial reconciliation.
+- Formalize anomaly treatment during Milestone 5E.9.
+
+**Validation Limitations**
+
+- Payment records do not necessarily represent distinct orders.
+- Payment method frequency does not represent monetary contribution.
+- Average payment value must not be interpreted as average order value.
+- The reasons for zero installments, zero payment values and undefined payment methods remain unverified.
+- Overlap between anomaly conditions has not been quantified.
+- Financial reconciliation will be assessed separately during Milestone 5I.
+
+**Final Validation Status: Passed with documented anomalies**
+
+**Milestone 5E.6: Completed**
