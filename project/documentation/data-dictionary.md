@@ -256,13 +256,13 @@ The freight_value field represents freight charges and must be analysed separate
 |---|---|---|---|---|---|
 | product_id | String | Unique identifier assigned to a product | PK | No | Non-empty and unique |
 | product_category_name | String | Original Portuguese product category name | FK | Yes | Assess category presence and translation coverage |
-| product_name_lenght | Int32 / Double | Number of characters in the product name | NK | Yes | Non-negative whole-number value |
-| product_description_lenght | Int32 / Double | Number of characters in the product description | NK | Yes | Non-negative whole-number value |
-| product_photos_qty | Int32 / Double | Number of photographs associated with the product | NK | Yes | Non-negative whole-number value |
-| product_weight_g | Int32 / Double | Product weight measured in grams | NK | Yes | Non-negative value; investigate zero weights |
-| product_length_cm | Int32 / Double | Product length measured in centimetres | NK | Yes | Positive value when present |
-| product_height_cm | Int32 / Double | Product height measured in centimetres | NK | Yes | Positive value when present |
-| product_width_cm | Int32 / Double | Product width measured in centimetres | NK | Yes | Positive value when present |
+| product_name_lenght | Int32 | Number of characters in the product name | NK | Yes | Non-negative whole-number value |
+| product_description_lenght | Int32 | Number of characters in the product description | NK | Yes | Non-negative whole-number value |
+| product_photos_qty | Int32 | Number of photographs associated with the product | NK | Yes | Non-negative whole-number value |
+| product_weight_g | Int32 | Product weight measured in grams | NK | Yes | Non-negative value; investigate zero weights |
+| product_length_cm | Int32 | Product length measured in centimetres | NK | Yes | Positive value when present |
+| product_height_cm | Int32 | Product height measured in centimetres | NK | Yes | Positive value when present |
+| product_width_cm | Int32 | Product width measured in centimetres | NK | Yes | Positive value when present |
 
 ### 7.2 Source Field Naming
 
@@ -288,6 +288,16 @@ Products with missing categories should remain eligible for overall marketplace 
 - Product category satisfaction analysis
 - Product assortment analysis
 - Product characteristics and logistics analysis
+
+**BSON Data Type Verification**
+
+Comprehensive BSON data type validation has been completed for the `products` collection under Milestone 5B.4.
+
+All seven numerical source fields have been confirmed as Int32 wherever populated. Both textual source fields contain String values wherever populated.
+
+All 32,951 documents were assessed, with no unexpected BSON data types identified. Missing values were identified in eight source fields.
+
+Refer to the [Data Validation Log](data-validation-log.md) for detailed validation findings.
 
 **Relevant Business Problems:** BP01, BP02, BP03 and BP05.
 
