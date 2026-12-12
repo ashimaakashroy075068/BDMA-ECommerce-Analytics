@@ -59,7 +59,7 @@ All validation pipelines are read-only and do not modify the original collection
 | products | 32,951 | Passed with missing values |
 | sellers | 3,095 | Passed |
 | order_payments | 103,886 | Passed |
-| order_reviews | 99,224 | Pending |
+| order_reviews | 99,224 | Passed with optional missing values |
 | product_category_translation | 71 | Pending |
 
 ### 3.3 Orders Collection
@@ -741,3 +741,131 @@ Numerical ranges, categorical values, empty strings, duplicate records, cross-co
 **Milestone 5B.6: Completed**
 
 All 103,886 documents have been accounted for. All five original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
+
+### 3.9 Order Reviews Collection
+
+#### 3.9.1 Validation Details
+
+- Collection: `order_reviews`
+- Expected Document Count: 99,224
+- Validated Document Count: 99,224
+- Validation Coverage: 100%
+- Source Fields Assessed: 7
+- Distinct BSON Type Combinations: 4
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed with optional missing values
+
+**Aggregation Pipeline:** [order_reviews.json](../validation/bson-types/order_reviews.json)
+
+**Aggregation Results:** [order_reviews-results.json](../validation/bson-types/order_reviews-results.json)
+
+#### 3.9.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all seven original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.9.3 BSON Data Type Combination Results
+
+| Group | Review ID | Order ID | Score | Comment Title | Comment Message | Creation Date | Answer Timestamp | Document Count |
+|---|---|---|---|---|---|---|---|---:|
+| 1 | string | string | int | missing | missing | date | date | 56,518 |
+| 2 | string | string | int | missing | string | date | date | 31,138 |
+| 3 | string | string | int | string | string | date | date | 9,839 |
+| 4 | string | string | int | string | missing | date | date | 1,729 |
+| **Total** | | | | | | | | **99,224** |
+
+The aggregation document count matches the imported collection document count.
+
+#### 3.9.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| review_id | String | 99,224 | 0 | 0 |
+| order_id | String | 99,224 | 0 | 0 |
+| review_score | Int32 | 99,224 | 0 | 0 |
+| review_comment_title | String | 11,568 | 87,656 | 0 |
+| review_comment_message | String | 40,977 | 58,247 | 0 |
+| review_creation_date | Date | 99,224 | 0 | 0 |
+| review_answer_timestamp | Date | 99,224 | 0 | 0 |
+
+#### 3.9.5 Missing Value Summary
+
+| Field Name | Missing Documents | Missing Percentage |
+|---|---:|---:|
+| review_comment_title | 87,656 | 88.34% |
+| review_comment_message | 58,247 | 58.70% |
+
+A total of 89,385 documents contain at least one missing optional source field.
+
+Missing field counts overlap because individual review documents may lack both a title and a message.
+
+No mandatory source fields are missing.
+
+#### 3.9.6 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 99,224 |
+| Validated Documents | 99,224 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 7 |
+| Distinct BSON Type Combinations | 4 |
+| Fully Populated Documents | 9,839 |
+| Fully Populated Document Percentage | 9.92% |
+| Documents with Missing Optional Fields | 89,385 |
+| Documents with Missing Optional Fields Percentage | 90.08% |
+| Documents with Missing Mandatory Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.9.7 Data Quality Observations
+
+- All populated source fields contain their expected BSON data types.
+- All review and order identifiers are present and stored as strings.
+- All review scores are present and stored as Int32.
+- Both review timestamp fields are consistently stored as BSON Date.
+- Missing values are restricted to the two optional review comment fields.
+- No unexpected BSON data types or explicit null values were identified.
+
+#### 3.9.8 Business Implications
+
+The availability of numerical review scores across all 99,224 review records provides a foundation for customer satisfaction analysis.
+
+Missing written feedback does not indicate customer dissatisfaction and must not be treated as negative sentiment.
+
+The consistent order identifier data type supports logical joins with the orders collection for analysing associations between delivery performance and customer satisfaction.
+
+The findings are relevant to:
+
+- BP02 — Delivery and Operational Efficiency
+- BP03 — Customer Satisfaction and Reviews
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.9.9 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+Missing optional review comments will be preserved without arbitrary replacement.
+
+No documents have been modified or deleted during this validation.
+
+#### 3.9.10 Validation Limitations
+
+Correct BSON data types do not establish review score validity, identifier uniqueness or timestamp consistency.
+
+Review scores must be validated against the accepted range of 1 to 5.
+
+Duplicate review records, multiple reviews associated with individual orders, empty strings and cross-collection relationships remain subject to further validation.
+
+#### 3.9.11 Final Validation Status
+
+**Status: Passed with optional missing values**
+
+**Milestone 5B.7: Completed**
+
+All 99,224 documents have been accounted for. All populated source fields contain their expected BSON data types. Missing values are restricted to optional review comment fields, and no unexpected BSON types were identified.
