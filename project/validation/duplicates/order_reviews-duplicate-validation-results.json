@@ -1,0 +1,38 @@
+[{
+  "review_id_validation": [
+    {
+      "_id": null,
+      "total_documents": 99224,
+      "unique_review_ids": 98410,
+      "duplicate_review_ids": 789,
+      "excess_documents": 814
+    }
+  ],
+  "order_id_validation": [
+    {
+      "_id": null,
+      "total_documents": 99224,
+      "unique_order_ids": 98673,
+      "orders_with_multiple_reviews": 547,
+      "excess_documents": 551
+    }
+  ],
+  "composite_key_validation": [
+    {
+      "_id": null,
+      "total_documents": 99224,
+      "unique_composite_keys": 99224,
+      "duplicate_composite_keys": 0,
+      "excess_documents": 0
+    }
+  ],
+  "exact_duplicate_validation": [
+    {
+      "_id": null,
+      "total_documents": 99224,
+      "distinct_source_records": 99224,
+      "duplicate_record_groups": 0,
+      "excess_duplicate_documents": 0
+    }
+  ]
+}]
