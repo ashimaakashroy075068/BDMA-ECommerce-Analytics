@@ -152,7 +152,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 - [x] Initial formal data dictionary prepared
 - [x] Comprehensive BSON data type validation completed
-- [ ] Missing values assessed
+- [x] Missing values assessed
 - [ ] Duplicate records assessed
 - [ ] Business key uniqueness validated
 - [ ] Numerical ranges validated
@@ -166,10 +166,12 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 **Phase 5 Status: In Progress**
 
-Comprehensive BSON data type validation has been completed across all eight collections, covering 550,759 documents and 47 original source fields.
+Comprehensive BSON data type validation and missing value assessment have been completed across all eight collections, covering 550,759 documents and 47 original source fields.
 
-No unexpected BSON data types were identified. Missing values have been documented and will be assessed further during Milestone 5C.
+A total of 153,259 missing field occurrences and 29 optional blank string occurrences were identified. No explicit null values were detected.
+
+A non-destructive missing value treatment strategy has been approved. All original source documents have been preserved.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5C — Missing Value Assessment**
+**Next Milestone: 5D — Duplicate Detection and Business Key Validation**
