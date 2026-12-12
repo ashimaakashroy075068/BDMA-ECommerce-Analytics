@@ -53,7 +53,7 @@ All validation pipelines are read-only and do not modify the original collection
 
 | Collection | Document Count | BSON Validation Status |
 |---|---:|---|
-| orders | 99,441 | Executed — results under review |
+| orders | 99,441 | Passed with missing values |
 | customers | 99,441 | Pending |
 | order_items | 112,650 | Pending |
 | products | 32,951 | Pending |
@@ -68,45 +68,133 @@ All validation pipelines are read-only and do not modify the original collection
 
 - Collection: `orders`
 - Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
 - Source Fields Assessed: 8
+- Distinct BSON Type Combinations: 6
 - Validation Method: MongoDB Aggregation Pipeline
 - Execution Tool: MongoDB Compass
 - Pipeline Execution Status: Completed
-- Validation Result Assessment: In Progress
+- Validation Status: Passed with missing values
 
 **Aggregation Pipeline:** [orders.json](../validation/bson-types/orders.json)
 
-#### 3.3.2 Expected BSON Data Types
+**Aggregation Results:** [orders-results.json](../validation/bson-types/orders-results.json)
 
-| Field Name | Expected BSON Type |
-|---|---|
-| order_id | String |
-| customer_id | String |
-| order_status | String |
-| order_purchase_timestamp | Date |
-| order_approved_at | Date |
-| order_delivered_carrier_date | Date |
-| order_delivered_customer_date | Date |
-| order_estimated_delivery_date | Date |
+#### 3.3.2 Validation Procedure
 
-#### 3.3.3 Preliminary Observations
+The following aggregation stages were executed:
 
-The aggregation pipeline successfully grouped documents according to their stored BSON data type combinations.
+1. `$project` was used with `$type` to identify the actual stored BSON data types of all eight source fields.
+2. The original MongoDB-generated `_id` field was excluded from the projection.
+3. `$group` was used with the `$$ROOT` system variable to group documents containing identical BSON data type combinations.
+4. `$sum` was used to count documents belonging to each group.
+5. `$sort` was used to arrange the groups in descending order of document count.
+6. The complete aggregation output was exported in JSON format.
+7. The document counts were reconciled against the total collection document count.
 
-Preliminary inspection identified a group of documents containing the expected BSON data types across all eight source fields.
+#### 3.3.3 BSON Data Type Combination Results
 
-An additional group containing 1,183 documents was identified where the actual customer delivery date field was missing.
+The following six combinations were identified. The other five source fields contained their expected BSON types in every group.
 
-Missing delivery dates do not necessarily indicate incorrect BSON data types, as certain orders may not have been successfully delivered.
+| Group | Approval Date Type | Carrier Date Type | Customer Delivery Date Type | Document Count |
+|---|---|---|---|---:|
+| 1 | date | date | date | 96,461 |
+| 2 | date | missing | missing | 1,636 |
+| 3 | date | date | missing | 1,183 |
+| 4 | missing | missing | missing | 146 |
+| 5 | missing | date | date | 14 |
+| 6 | date | missing | date | 1 |
+| **Total** | | | | **99,441** |
 
-The complete aggregation output must be reconciled against the collection document count before concluding the validation.
+The consolidated aggregation document count matches the imported collection document count.
 
-#### 3.3.4 Corrective Actions
+#### 3.3.4 Field-wise Validation Results
 
-No corrective actions have been performed.
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| order_id | String | 99,441 | 0 | 0 |
+| customer_id | String | 99,441 | 0 | 0 |
+| order_status | String | 99,441 | 0 | 0 |
+| order_purchase_timestamp | Date | 99,441 | 0 | 0 |
+| order_approved_at | Date | 99,281 | 160 | 0 |
+| order_delivered_carrier_date | Date | 97,658 | 1,783 | 0 |
+| order_delivered_customer_date | Date | 96,476 | 2,965 | 0 |
+| order_estimated_delivery_date | Date | 99,441 | 0 | 0 |
 
-Missing values and unexpected data types will be investigated before any data-cleaning decisions are made.
+No explicit null values were identified in the aggregation results.
 
-#### 3.3.5 Validation Status
+All populated source fields contain their expected BSON data types.
 
-Pipeline execution completed. Consolidated result assessment pending.
+#### 3.3.5 Missing Value Summary
+
+| Field Name | Missing Documents | Missing Percentage |
+|---|---:|---:|
+| order_approved_at | 160 | 0.16% |
+| order_delivered_carrier_date | 1,783 | 1.79% |
+| order_delivered_customer_date | 2,965 | 2.98% |
+
+A total of 2,980 documents contain at least one missing source field, representing approximately 3.00% of the collection.
+
+Missing field counts overlap because individual documents may contain multiple missing timestamp fields.
+
+#### 3.3.6 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 99,441 |
+| Validated Documents | 99,441 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 8 |
+| Distinct BSON Type Combinations | 6 |
+| Fully Populated Documents | 96,461 |
+| Fully Populated Document Percentage | 97.00% |
+| Documents with Missing Fields | 2,980 |
+| Documents with Missing Fields Percentage | 3.00% |
+| Documents with Unexpected BSON Types | 0 |
+
+#### 3.3.7 Data Quality Observations
+
+- All eight original source fields contain their expected BSON data types wherever populated.
+- Five source fields are present with their expected BSON types in every document.
+- Missing values were identified in three order-processing and delivery-related timestamp fields.
+- Fourteen documents contain carrier and customer delivery timestamps but do not contain an order approval timestamp.
+- One document contains a customer delivery timestamp but does not contain a carrier handover timestamp.
+- These observations require further investigation during missing value and timestamp consistency validation.
+- Missing timestamps do not necessarily indicate incorrect BSON data types or operational failures.
+
+#### 3.3.8 Business Implications
+
+Delivery duration and delivery delay calculations must use eligible orders with valid required timestamps.
+
+Missing delivery timestamps must not be replaced with zero, arbitrary dates or estimated delivery dates.
+
+The identified missing timestamp combinations are particularly relevant to BP02 — Delivery and Operational Efficiency and BP05 — Integrated Marketplace Performance.
+
+The business reasons behind missing timestamps will be investigated in subsequent validation milestones.
+
+#### 3.3.9 Corrective Actions
+
+No corrective data type conversions are required based on the source-field BSON validation results.
+
+No documents have been modified or deleted.
+
+Missing timestamp fields will be investigated separately before determining analytical eligibility and data-cleaning requirements.
+
+#### 3.3.10 Validation Limitations
+
+The validation covers the eight original source fields. The MongoDB-generated `_id` field was excluded from the assessment.
+
+Correct BSON data types do not establish business key uniqueness, valid numerical ranges, timestamp consistency or cross-collection referential integrity.
+
+These data-quality dimensions will be assessed during subsequent milestones.
+
+#### 3.3.11 Final Validation Status
+
+**Status: Passed with missing values**
+
+**Milestone 5B.1: Completed**
+
+All 99,441 documents have been accounted for. No unexpected BSON data types were identified across the eight original source fields.
+
+The orders collection has successfully completed source-field BSON data type validation. Further data-quality assessments remain pending.
