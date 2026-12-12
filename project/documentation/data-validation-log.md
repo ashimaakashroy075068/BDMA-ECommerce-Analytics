@@ -54,14 +54,13 @@ All validation pipelines are read-only and do not modify the original collection
 | Collection | Document Count | BSON Validation Status |
 |---|---:|---|
 | orders | 99,441 | Passed with missing values |
-| customers | 99,441 | Pending |
+| customers | 99,441 | Passed |
 | order_items | 112,650 | Pending |
 | products | 32,951 | Pending |
 | sellers | 3,095 | Pending |
 | order_payments | 103,886 | Pending |
 | order_reviews | 99,224 | Pending |
 | product_category_translation | 71 | Pending |
-
 ### 3.3 Orders Collection
 
 #### 3.3.1 Validation Details
@@ -198,3 +197,102 @@ These data-quality dimensions will be assessed during subsequent milestones.
 All 99,441 documents have been accounted for. No unexpected BSON data types were identified across the eight original source fields.
 
 The orders collection has successfully completed source-field BSON data type validation. Further data-quality assessments remain pending.
+
+### 3.4 Customers Collection
+
+#### 3.4.1 Validation Details
+
+- Collection: `customers`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Source Fields Assessed: 5
+- Distinct BSON Type Combinations: 1
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed
+
+**Aggregation Pipeline:** [customers.json](../validation/bson-types/customers.json)
+
+**Aggregation Results:** [customers-results.json](../validation/bson-types/customers-results.json)
+
+#### 3.4.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all five original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.4.3 BSON Data Type Combination Results
+
+| Group | customer_id | customer_unique_id | customer_zip_code_prefix | customer_city | customer_state | Document Count |
+|---|---|---|---|---|---|---:|
+| 1 | string | string | string | string | string | 99,441 |
+
+Only one BSON data type combination was identified.
+
+The aggregation document count matches the imported collection document count.
+
+#### 3.4.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| customer_id | String | 99,441 | 0 | 0 |
+| customer_unique_id | String | 99,441 | 0 | 0 |
+| customer_zip_code_prefix | String | 99,441 | 0 | 0 |
+| customer_city | String | 99,441 | 0 | 0 |
+| customer_state | String | 99,441 | 0 | 0 |
+
+#### 3.4.5 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 99,441 |
+| Validated Documents | 99,441 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 5 |
+| Distinct BSON Type Combinations | 1 |
+| Documents with All Expected BSON Types | 99,441 |
+| Documents with Missing Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.4.6 Data Quality Observations
+
+- All five original source fields contain their expected BSON data types.
+- No missing fields or explicit null values were identified.
+- No unexpected BSON data types were identified.
+- Customer identifiers and geographical attributes are consistently stored as strings.
+- ZIP code prefixes are stored as strings, allowing leading zeros to be preserved where present.
+
+#### 3.4.7 Business Implications
+
+The consistent BSON data types support subsequent customer segmentation, geographical analysis and cross-collection joins.
+
+The `customer_unique_id` field will be used to identify distinct customers and assess repeat purchasing behaviour under BP04 — Customer Purchasing and Retention Behaviour.
+
+The `customer_id` field will be used to establish the logical relationship between the customers and orders collections.
+
+Customer city and state attributes will support geographical analysis across the approved business problem statements.
+
+#### 3.4.8 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted.
+
+#### 3.4.9 Validation Limitations
+
+Correct BSON data types do not establish that customer identifiers are unique, geographical values are valid or collection relationships are complete.
+
+Empty strings, duplicate identifiers, categorical validity and cross-collection relationships will be assessed during subsequent validation milestones.
+
+#### 3.4.10 Final Validation Status
+
+**Status: Passed**
+
+**Milestone 5B.2: Completed**
+
+All 99,441 documents have been accounted for. All five original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
