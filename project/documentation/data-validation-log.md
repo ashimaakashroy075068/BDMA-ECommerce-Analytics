@@ -2187,3 +2187,76 @@ Product category translation coverage will be assessed separately during Milesto
 **Final Validation Status: Passed**
 
 **Milestone 5D.8: Completed**
+
+### 5.4 Duplicate Treatment Decisions
+
+#### 5.4.1 Treatment Strategy
+
+A non-destructive data retention strategy has been adopted following comprehensive duplicate detection and business key validation across all eight collections.
+
+All 550,759 original documents will be retained.
+
+No records will be deleted or modified solely on the basis of repeated individual identifiers.
+
+#### 5.4.2 Collection-wise Treatment Decisions
+
+| Collection | Validated Business Key | Treatment Decision |
+|---|---|---|
+| orders | order_id | Retain all documents |
+| customers | customer_id | Retain all documents |
+| order_items | order_id + order_item_id | Retain all documents |
+| products | product_id | Retain all documents |
+| sellers | seller_id | Retain all documents |
+| order_payments | order_id + payment_sequential | Retain all documents |
+| order_reviews | review_id + order_id | Retain all documents and adopt composite business key |
+| product_category_translation | product_category_name | Retain all documents |
+
+#### 5.4.3 Order Reviews Treatment
+
+The order reviews collection contains:
+
+- 99,224 review documents
+- 98,410 distinct review IDs
+- 789 repeated review IDs
+- 98,673 distinct order IDs
+- 547 orders associated with multiple reviews
+- 99,224 distinct composite business keys
+- Zero exact duplicate source records
+
+The following treatment decisions have been adopted:
+
+- Preserve all original review documents.
+- Adopt review_id and order_id as the logical composite business key.
+- Do not classify repeated individual identifiers as erroneous duplicates without supporting evidence.
+- Distinguish review-level metrics from order-level metrics.
+- Aggregate eligible reviews at the order level before performing order-level satisfaction analysis.
+- Finalize the order-level review aggregation methodology before BP03 analysis.
+
+#### 5.4.4 General Analytical Guidelines
+
+- Use validated business keys when joining collections.
+- Preserve legitimate one-to-many relationships.
+- Avoid unintended record multiplication during aggregation.
+- Use customer_unique_id for customer retention analysis without treating repeated customer_unique_id values as duplicate records.
+- Aggregate order items, payments and reviews at the appropriate analytical level before combining them.
+- Maintain previously approved missing and blank value treatment decisions.
+
+#### 5.4.5 Final Treatment Status
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Original documents assessed | 550,759 |
+| Documents retained | 550,759 |
+| Documents deleted | 0 |
+| Documents modified | 0 |
+| Document retention rate | 100% |
+| Collections requiring duplicate removal | 0 |
+
+All original source documents have been preserved.
+
+The business reasons for repeated individual review identifiers remain unverified. Cross-collection referential integrity remains subject to further validation.
+
+**Final Treatment Status: Non-destructive retention adopted**
+
+**Milestone 5D.9: Completed**
