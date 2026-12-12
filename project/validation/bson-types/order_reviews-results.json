@@ -1,0 +1,48 @@
+[{
+  "_id": {
+    "review_id": "string",
+    "order_id": "string",
+    "review_score": "int",
+    "review_comment_title": "missing",
+    "review_comment_message": "missing",
+    "review_creation_date": "date",
+    "review_answer_timestamp": "date"
+  },
+  "document_count": 56518
+},
+{
+  "_id": {
+    "review_id": "string",
+    "order_id": "string",
+    "review_score": "int",
+    "review_comment_title": "missing",
+    "review_comment_message": "string",
+    "review_creation_date": "date",
+    "review_answer_timestamp": "date"
+  },
+  "document_count": 31138
+},
+{
+  "_id": {
+    "review_id": "string",
+    "order_id": "string",
+    "review_score": "int",
+    "review_comment_title": "string",
+    "review_comment_message": "string",
+    "review_creation_date": "date",
+    "review_answer_timestamp": "date"
+  },
+  "document_count": 9839
+},
+{
+  "_id": {
+    "review_id": "string",
+    "order_id": "string",
+    "review_score": "int",
+    "review_comment_title": "string",
+    "review_comment_message": "missing",
+    "review_creation_date": "date",
+    "review_answer_timestamp": "date"
+  },
+  "document_count": 1729
+}]
