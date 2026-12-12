@@ -58,7 +58,7 @@ All validation pipelines are read-only and do not modify the original collection
 | order_items | 112,650 | Passed |
 | products | 32,951 | Passed with missing values |
 | sellers | 3,095 | Passed |
-| order_payments | 103,886 | Pending |
+| order_payments | 103,886 | Passed |
 | order_reviews | 99,224 | Pending |
 | product_category_translation | 71 | Pending |
 
@@ -638,3 +638,106 @@ Empty strings, duplicate records, ZIP code formats, state abbreviations and cros
 **Milestone 5B.5: Completed**
 
 All 3,095 documents have been accounted for. All four original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
+
+### 3.8 Order Payments Collection
+
+#### 3.8.1 Validation Details
+
+- Collection: `order_payments`
+- Expected Document Count: 103,886
+- Validated Document Count: 103,886
+- Validation Coverage: 100%
+- Source Fields Assessed: 5
+- Distinct BSON Type Combinations: 1
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed
+
+**Aggregation Pipeline:** [order_payments.json](../validation/bson-types/order_payments.json)
+
+**Aggregation Results:** [order_payments-results.json](../validation/bson-types/order_payments-results.json)
+
+#### 3.8.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all five original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.8.3 BSON Data Type Combination Results
+
+| Group | order_id | payment_sequential | payment_type | payment_installments | payment_value | Document Count |
+|---|---|---|---|---|---|---:|
+| 1 | string | int | string | int | decimal | 103,886 |
+
+Only one BSON data type combination was identified. The aggregation document count matches the imported collection document count.
+
+#### 3.8.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| order_id | String | 103,886 | 0 | 0 |
+| payment_sequential | Int32 | 103,886 | 0 | 0 |
+| payment_type | String | 103,886 | 0 | 0 |
+| payment_installments | Int32 | 103,886 | 0 | 0 |
+| payment_value | Decimal128 | 103,886 | 0 | 0 |
+
+#### 3.8.5 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 103,886 |
+| Validated Documents | 103,886 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 5 |
+| Distinct BSON Type Combinations | 1 |
+| Documents with All Expected BSON Types | 103,886 |
+| Documents with Missing Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.8.6 Data Quality Observations
+
+- All five original source fields contain their expected BSON data types.
+- No missing fields, explicit null values or unexpected BSON types were identified.
+- Order identifiers and payment types are consistently stored as strings.
+- Payment sequence and instalment counts are consistently stored as Int32.
+- Payment values are consistently stored as Decimal128.
+
+#### 3.8.7 Business Implications
+
+The consistent Decimal128 representation supports precise payment aggregation and financial reconciliation.
+
+Payment type and instalment information support the analysis of customer payment preferences and purchasing behaviour.
+
+Payment records must be aggregated at the order level before reconciliation with merchandise values and freight charges to prevent double-counting.
+
+The findings are relevant to:
+
+- BP01 — Sales and Product Performance
+- BP04 — Customer Purchasing and Retention Behaviour
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.8.8 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted during this validation.
+
+#### 3.8.9 Validation Limitations
+
+Correct BSON data types do not establish the validity of payment amounts, payment categories or instalment counts.
+
+The uniqueness of the composite business key consisting of `order_id` and `payment_sequential` remains to be validated.
+
+Numerical ranges, categorical values, empty strings, duplicate records, cross-collection relationships and financial reconciliation remain subject to further validation.
+
+#### 3.8.10 Final Validation Status
+
+**Status: Passed**
+
+**Milestone 5B.6: Completed**
+
+All 103,886 documents have been accounted for. All five original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
