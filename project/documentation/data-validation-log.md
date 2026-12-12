@@ -1819,6 +1819,60 @@ No duplicate treatment is required. All original documents have been preserved.
 
 Customer ID uniqueness does not establish referential integrity between the orders and customers collections.
 
+#### 5.3.3 Order Items Collection
+
+**Validation Details**
+
+- Collection: `order_items`
+- Composite Business Key: `order_id` + `order_item_id`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [order_items.json](../validation/duplicates/order_items.json)
+
+**Aggregation Results:** [order_items-duplicate-validation-results.json](../validation/duplicates/order_items-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 112,650 |
+| Distinct composite keys | 112,650 |
+| Repeated composite keys | 0 |
+| Excess duplicate documents | 0 |
+| Composite business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All composite business keys are unique.
+- No repeated combinations of order_id and order_item_id were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that neither component of the composite key contains missing or null values.
+- The combination of order_id and order_item_id satisfies the expected composite business key requirements.
+
+**Business Implications**
+
+Composite business key uniqueness supports accurate order item counting, merchandise sales calculations and freight charge aggregation.
+
+The findings are particularly relevant to BP01, BP02, BP03 and BP05.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Composite business key uniqueness does not establish referential integrity with the orders, products or sellers collections.
+
+Individual order_id and order_item_id values may legitimately repeat.
+
+Numerical validity and cross-collection relationships remain subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.3: Completed**
 The number of distinct real-world customers and repeat customers has not been assessed during this milestone.
 
 **Final Validation Status: Passed**
