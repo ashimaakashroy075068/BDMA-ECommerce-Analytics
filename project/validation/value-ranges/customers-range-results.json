@@ -1,0 +1,147 @@
+[{
+  "state_validation": [
+    {
+      "total_customers": 41746,
+      "customer_state": "SP",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 12852,
+      "customer_state": "RJ",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 11635,
+      "customer_state": "MG",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 5466,
+      "customer_state": "RS",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 5045,
+      "customer_state": "PR",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 3637,
+      "customer_state": "SC",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 3380,
+      "customer_state": "BA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 2140,
+      "customer_state": "DF",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 2033,
+      "customer_state": "ES",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 2020,
+      "customer_state": "GO",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 1652,
+      "customer_state": "PE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 1336,
+      "customer_state": "CE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 975,
+      "customer_state": "PA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 907,
+      "customer_state": "MT",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 747,
+      "customer_state": "MA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 715,
+      "customer_state": "MS",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 536,
+      "customer_state": "PB",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 495,
+      "customer_state": "PI",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 485,
+      "customer_state": "RN",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 413,
+      "customer_state": "AL",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 350,
+      "customer_state": "SE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 280,
+      "customer_state": "TO",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 253,
+      "customer_state": "RO",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 148,
+      "customer_state": "AM",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 81,
+      "customer_state": "AC",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 68,
+      "customer_state": "AP",
+      "validation_status": "Valid"
+    },
+    {
+      "total_customers": 46,
+      "customer_state": "RR",
+      "validation_status": "Valid"
+    }
+  ],
+  "zip_code_validation": [
+    {
+      "_id": null,
+      "total_documents": 99441,
+      "valid_zip_codes": 99441,
+      "invalid_zip_codes": 0
+    }
+  ]
+}]
