@@ -1,0 +1,80 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": 1
+      },
+      "blank_customer_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$customer_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_customer_unique_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$customer_unique_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_customer_zip_code_prefix": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$customer_zip_code_prefix" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_customer_city": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$customer_city" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_customer_state": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$customer_state" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]
