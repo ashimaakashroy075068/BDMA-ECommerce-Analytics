@@ -1,0 +1,40 @@
+[{
+  "total_orders": 96478,
+  "order_status": "delivered",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 1107,
+  "order_status": "shipped",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 625,
+  "order_status": "canceled",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 609,
+  "order_status": "unavailable",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 314,
+  "order_status": "invoiced",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 301,
+  "order_status": "processing",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 5,
+  "order_status": "created",
+  "validation_status": "Valid"
+},
+{
+  "total_orders": 2,
+  "order_status": "approved",
+  "validation_status": "Valid"
+}]
