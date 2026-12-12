@@ -1,0 +1,38 @@
+[
+  {
+    "$group": {
+      "_id": {
+        "order_id": "$order_id",
+        "payment_sequential": "$payment_sequential"
+      },
+      "occurrences": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": "$occurrences"
+      },
+      "unique_composite_keys": {
+        "$sum": 1
+      },
+      "duplicate_composite_keys": {
+        "$sum": {
+          "$cond": [
+            { "$gt": ["$occurrences", 1] },
+            1,
+            0
+          ]
+        }
+      },
+      "excess_duplicate_documents": {
+        "$sum": {
+          "$subtract": ["$occurrences", 1]
+        }
+      }
+    }
+  }
+]
