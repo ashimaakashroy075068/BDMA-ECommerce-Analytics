@@ -3029,3 +3029,75 @@ No categorical naming corrections are required. All original category names and 
 **Final Validation Status: Passed**
 
 **Milestone 5E.8: Completed**
+
+### 6.4 Numerical Range and Categorical Value Treatment Decisions
+
+#### 6.4.1 Treatment Strategy
+
+A non-destructive data treatment strategy has been adopted following numerical range and categorical value validation across all eight collections.
+
+All original source documents and field values will be preserved. Unusual values will be handled through metric-specific analytical filtering wherever necessary.
+
+#### 6.4.2 Collection-wise Treatment Decisions
+
+| Collection | Identified Anomalies | Treatment Decision |
+|---|---|---|
+| orders | None | No treatment required |
+| customers | None | No treatment required |
+| order_items | None requiring treatment | Retain zero freight values |
+| products | 4 zero product weights | Apply analytical filtering |
+| sellers | None | No treatment required |
+| order_payments | 14 anomaly occurrences | Retain and apply metric-specific treatment |
+| order_reviews | None | No treatment required |
+| product_category_translation | None | No treatment required |
+
+#### 6.4.3 Products Collection Treatment
+
+Four product records contain zero product weight values.
+
+The following treatment decisions have been adopted:
+
+- Preserve all original product documents.
+- Do not replace zero weights with estimated or average values.
+- Exclude zero and missing weights from analyses requiring strictly positive product weights.
+- Retain affected products for other eligible business analyses.
+
+#### 6.4.4 Order Payments Collection Treatment
+
+| Anomaly | Occurrences | Treatment |
+|---|---:|---|
+| Zero payment installments | 2 | Exclude from analyses requiring positive installment counts |
+| Zero payment values | 9 | Retain and investigate during financial reconciliation |
+| Undefined payment type | 3 | Retain as a separate payment category |
+
+All original payment records will be preserved.
+
+The reasons for these unusual values remain unverified. No arbitrary corrections or imputations will be performed.
+
+#### 6.4.5 General Analytical Guidelines
+
+- Preserve original source values.
+- Apply metric-specific eligibility filters during aggregation.
+- Document exclusions and analytical denominators.
+- Distinguish missing values, valid zero values, unusual values and invalid values.
+- Avoid excluding entire documents when only individual fields are unsuitable for a particular analysis.
+- Investigate zero payment values during Milestone 5I.
+- Avoid interpreting anomaly occurrences as distinct affected documents.
+
+#### 6.4.6 Final Treatment Status
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Total source documents | 550,759 |
+| Collections containing documented anomalies | 2 |
+| Total anomaly occurrences | 18 |
+| Numerical and categorical rule violations | 0 |
+| Source documents modified | 0 |
+| Source documents deleted | 0 |
+| Source documents retained | 550,759 |
+| Data retention rate | 100% |
+
+**Treatment Strategy: Non-destructive retention with analytical filtering**
+
+**Milestone 5E.9: Completed**
