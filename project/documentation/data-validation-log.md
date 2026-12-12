@@ -2347,3 +2347,96 @@ All eight collections have successfully completed duplicate detection and logica
 **Milestone 5D — Duplicate Detection and Business Key Validation: Completed**
 
 **Next Milestone: 5E — Numerical Range and Categorical Value Validation**
+
+## 6. Numerical Range and Categorical Value Validation
+
+### 6.1 Validation Objectives
+
+- Validate numerical values against expected business ranges.
+- Identify unexpected categorical values.
+- Distinguish invalid values from unusual but potentially legitimate values.
+- Assess the business implications of identified anomalies.
+- Document appropriate non-destructive treatment decisions.
+
+### 6.2 Validation Methodology
+
+Numerical range and categorical value validation is performed using read-only MongoDB aggregation pipelines in MongoDB Compass.
+
+Previously documented missing values are distinguished from invalid values.
+
+Unexpected or unusual values are investigated before corrective actions are recommended.
+
+Aggregation pipelines and actual results are maintained in the `project/validation/value-ranges/` directory.
+
+### 6.3 Collection-wise Value Validation
+
+#### 6.3.1 Orders Collection
+
+**Validation Details**
+
+- Collection: `orders`
+- Field Validated: `order_status`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [orders.json](../validation/value-ranges/orders.json)
+
+**Aggregation Results:** [orders-range-results.json](../validation/value-ranges/orders-range-results.json)
+
+**Validation Results**
+
+| Order Status | Total Orders | Percentage | Validation Status |
+|---|---:|---:|---|
+| delivered | 96,478 | 97.020% | Valid |
+| shipped | 1,107 | 1.113% | Valid |
+| canceled | 625 | 0.629% | Valid |
+| unavailable | 609 | 0.612% | Valid |
+| invoiced | 314 | 0.316% | Valid |
+| processing | 301 | 0.303% | Valid |
+| created | 5 | 0.005% | Valid |
+| approved | 2 | 0.002% | Valid |
+| **Total** | **99,441** | **100%** | **Valid** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Expected categories | 8 |
+| Observed categories | 8 |
+| Valid categories | 8 |
+| Invalid categories | 0 |
+| Documents containing valid statuses | 99,441 |
+| Documents containing invalid statuses | 0 |
+| Categorical validity | 100% |
+
+**Data Quality Observations**
+
+- All eight expected order status categories are present.
+- No unexpected order status categories were identified.
+- Delivered orders account for approximately 97.02% of all recorded orders.
+- The combined category counts match the original collection document count.
+
+**Business Implications**
+
+Validated order statuses support reliable order filtering, sales analysis, delivery performance assessment and customer purchasing analysis.
+
+The observed delivered-order proportion provides a preliminary operational insight for BP02 and BP05.
+
+**Corrective Actions**
+
+No categorical value treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Categorical validity does not establish consistency between order statuses and delivery timestamps.
+
+The delivered-order proportion does not represent the on-time delivery rate.
+
+Timestamp consistency will be assessed separately during Milestone 5F.
+
+**Final Validation Status: Passed**
+
+**Milestone 5E.1: Completed**
