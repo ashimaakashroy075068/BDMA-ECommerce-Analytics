@@ -1,0 +1,52 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": 1
+      },
+      "blank_order_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$order_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_product_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$product_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_seller_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$seller_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]
