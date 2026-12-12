@@ -408,8 +408,8 @@ Financial reconciliation must be performed at the order level to avoid inflated 
 
 | Field Name | BSON Type | Description | Key | Missing Allowed | Expected Validation Rule |
 |---|---|---|---|---|---|
-| review_id | String | Identifier assigned to a review | BK | No | Non-empty; uniqueness requires assessment |
-| order_id | String | Identifier of the reviewed order | FK | No | Must reference orders.order_id |
+| review_id | String | Identifier assigned to a review | CK | No | Non-empty; uniqueness requires assessment |
+| order_id | String | Identifier of the reviewed order | FK, CK | No | Must reference orders.order_id |
 | review_score | Int32 | Numerical customer satisfaction rating | NK | No | Integer between 1 and 5 inclusive |
 | review_comment_title | String | Optional title of the customer review | NK | Yes | Preserve original text when present |
 | review_comment_message | String | Optional written customer feedback | NK | Yes | Preserve original text when present |
@@ -450,6 +450,14 @@ Valid numerical reviews must not be deleted solely because their textual comment
 - Product category satisfaction analysis
 
 **Relevant Business Problems:** BP02, BP03 and BP05.
+
+**Business Key Validation Update**
+
+The combination of `review_id` and `order_id` has been validated as the logical composite business key of the order_reviews collection.
+
+All 99,224 composite business keys are unique. Neither identifier is individually unique.
+
+All original review documents have been retained. Order-level satisfaction analysis must account for orders associated with multiple reviews.
 
 ## 11. Product Category Translation Collection
 
