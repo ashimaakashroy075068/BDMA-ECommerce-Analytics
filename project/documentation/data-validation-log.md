@@ -1768,3 +1768,59 @@ Cross-collection relationships will be validated during Milestone 5G.
 **Final Validation Status: Passed**
 
 **Milestone 5D.1: Completed**
+
+#### 5.3.2 Customers Collection
+
+**Validation Details**
+
+- Collection: `customers`
+- Business Key: `customer_id`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [customers.json](../validation/duplicates/customers.json)
+
+**Aggregation Results:** [customers-duplicate-validation-results.json](../validation/duplicates/customers-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Distinct customer IDs | 99,441 |
+| Repeated customer IDs | 0 |
+| Excess duplicate documents | 0 |
+| Business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All customer_id values are unique.
+- No repeated business keys were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that no customer IDs are missing, null or blank.
+- The customer_id field satisfies the expected logical primary key requirements.
+- The customer_unique_id field is intentionally excluded from uniqueness validation because repeated values can represent repeat customers.
+
+**Business Implications**
+
+Unique customer IDs support accurate joins between the orders and customers collections.
+
+The customer_unique_id field will be used to identify distinct customers and assess repeat purchasing behaviour during BP04.
+
+The findings support all five approved business problem statements.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Customer ID uniqueness does not establish referential integrity between the orders and customers collections.
+
+The number of distinct real-world customers and repeat customers has not been assessed during this milestone.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.2: Completed**
