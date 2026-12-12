@@ -2260,3 +2260,90 @@ The business reasons for repeated individual review identifiers remain unverifie
 **Final Treatment Status: Non-destructive retention adopted**
 
 **Milestone 5D.9: Completed**
+
+### 5.5 Consolidated Duplicate Detection and Business Key Validation Assessment
+
+#### 5.5.1 Collection-wise Validation Summary
+
+| Collection | Validated Business Key | Documents Assessed | Distinct Keys | Repeated Keys | Status |
+|---|---|---:|---:|---:|---|
+| orders | order_id | 99,441 | 99,441 | 0 | Passed |
+| customers | customer_id | 99,441 | 99,441 | 0 | Passed |
+| order_items | order_id + order_item_id | 112,650 | 112,650 | 0 | Passed |
+| products | product_id | 32,951 | 32,951 | 0 | Passed |
+| sellers | seller_id | 3,095 | 3,095 | 0 | Passed |
+| order_payments | order_id + payment_sequential | 103,886 | 103,886 | 0 | Passed |
+| order_reviews | review_id + order_id | 99,224 | 99,224 | 0 | Passed with documented identifier repetitions |
+| product_category_translation | product_category_name | 71 | 71 | 0 | Passed |
+| **Total** | | **550,759** | **550,759** | **0** | **Passed** |
+
+#### 5.5.2 Consolidated Validation Metrics
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Total documents assessed | 550,759 |
+| Validation coverage | 100% |
+| Single-field business keys validated | 5 |
+| Composite business keys validated | 3 |
+| Distinct validated business keys across collections | 550,759 |
+| Repeated validated business keys | 0 |
+| Excess documents by validated business keys | 0 |
+| Exact duplicate source records detected | 0 |
+| Collections requiring duplicate removal | 0 |
+| Documents deleted | 0 |
+| Documents modified | 0 |
+| Document retention rate | 100% |
+
+#### 5.5.3 Key Findings
+
+- All eight collections satisfy their validated logical business key uniqueness requirements.
+- Five collections use single-field business keys.
+- Three collections use composite business keys.
+- The order reviews collection contains 789 repeated review IDs and 547 orders associated with multiple reviews.
+- All review_id and order_id combinations are unique.
+- No exact duplicate source records were detected in the order reviews collection.
+- Business key uniqueness in the remaining seven collections rules out identical source records sharing the same validated keys.
+
+#### 5.5.4 Approved Treatment Strategy
+
+A non-destructive data retention strategy has been adopted.
+
+All 550,759 original documents have been retained without modification or deletion.
+
+Repeated individual review identifiers will be handled through appropriate analytical aggregation rather than arbitrary record removal.
+
+#### 5.5.5 Business Implications
+
+Validated business keys support:
+
+- Accurate merchandise sales and payment aggregation.
+- Reliable customer and seller identification.
+- Prevention of unintended record multiplication during collection joins.
+- Appropriate review-level and order-level customer satisfaction analysis.
+- Reproducible analysis across all five business problem statements.
+
+#### 5.5.6 Reproducibility
+
+All eight aggregation pipelines and their corresponding actual validation results are maintained in the [Duplicate Validation Directory](../validation/duplicates/).
+
+All assessments were performed using MongoDB Compass without modifying the original source documents.
+
+#### 5.5.7 Validation Limitations
+
+- Business key uniqueness does not establish cross-collection referential integrity.
+- The business reasons for repeated individual review identifiers remain unverified.
+- Logical business keys have been validated against the current dataset but are not necessarily enforced through unique indexes.
+- Numerical validity, timestamp consistency, translation coverage and financial reconciliation remain subject to further validation.
+
+#### 5.5.8 Final Validation Status
+
+All eight collections have successfully completed duplicate detection and logical business key validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.10: Completed**
+
+**Milestone 5D — Duplicate Detection and Business Key Validation: Completed**
+
+**Next Milestone: 5E — Numerical Range and Categorical Value Validation**
