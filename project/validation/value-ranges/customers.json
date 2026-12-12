@@ -1,0 +1,79 @@
+[
+  {
+    "$facet": {
+      "state_validation": [
+        {
+          "$group": {
+            "_id": "$customer_state",
+            "total_customers": { "$sum": 1 }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "customer_state": "$_id",
+            "total_customers": 1,
+            "validation_status": {
+              "$cond": [
+                {
+                  "$in": [
+                    "$_id",
+                    [
+                      "AC", "AL", "AP", "AM", "BA",
+                      "CE", "DF", "ES", "GO", "MA",
+                      "MT", "MS", "MG", "PA", "PB",
+                      "PR", "PE", "PI", "RJ", "RN",
+                      "RS", "RO", "RR", "SC", "SP",
+                      "SE", "TO"
+                    ]
+                  ]
+                },
+                "Valid",
+                "Invalid"
+              ]
+            }
+          }
+        },
+        {
+          "$sort": { "total_customers": -1 }
+        }
+      ],
+      "zip_code_validation": [
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": 1 },
+            "valid_zip_codes": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$customer_zip_code_prefix",
+                      "regex": "^[0-9]{5}$"
+                    }
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalid_zip_codes": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$regexMatch": {
+                      "input": "$customer_zip_code_prefix",
+                      "regex": "^[0-9]{5}$"
+                    }
+                  },
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]
