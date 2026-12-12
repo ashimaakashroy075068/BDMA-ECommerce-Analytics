@@ -60,7 +60,8 @@ All validation pipelines are read-only and do not modify the original collection
 | sellers | 3,095 | Passed |
 | order_payments | 103,886 | Passed |
 | order_reviews | 99,224 | Passed with optional missing values |
-| product_category_translation | 71 | Pending |
+| product_category_translation | 71 | Passed |
+| **Total** | **550,759** | **All collections assessed** |
 
 ### 3.3 Orders Collection
 
@@ -869,3 +870,97 @@ Duplicate review records, multiple reviews associated with individual orders, em
 **Milestone 5B.7: Completed**
 
 All 99,224 documents have been accounted for. All populated source fields contain their expected BSON data types. Missing values are restricted to optional review comment fields, and no unexpected BSON types were identified.
+
+### 3.10 Product Category Translation Collection
+
+#### 3.10.1 Validation Details
+
+- Collection: `product_category_translation`
+- Expected Document Count: 71
+- Validated Document Count: 71
+- Validation Coverage: 100%
+- Source Fields Assessed: 2
+- Distinct BSON Type Combinations: 1
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed
+
+**Aggregation Pipeline:** [product_category_translation.json](../validation/bson-types/product_category_translation.json)
+
+**Aggregation Results:** [product_category_translation-results.json](../validation/bson-types/product_category_translation-results.json)
+
+#### 3.10.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across both original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.10.3 BSON Data Type Combination Results
+
+| Group | product_category_name | product_category_name_english | Document Count |
+|---|---|---|---:|
+| 1 | string | string | 71 |
+
+Only one BSON data type combination was identified. The aggregation document count matches the imported collection document count.
+
+#### 3.10.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| product_category_name | String | 71 | 0 | 0 |
+| product_category_name_english | String | 71 | 0 | 0 |
+
+#### 3.10.5 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 71 |
+| Validated Documents | 71 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 2 |
+| Distinct BSON Type Combinations | 1 |
+| Documents with All Expected BSON Types | 71 |
+| Documents with Missing Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.10.6 Data Quality Observations
+
+- Both original source fields contain their expected BSON data types.
+- No missing fields, explicit null values or unexpected BSON types were identified.
+- Portuguese and English product category names are consistently stored as strings.
+
+#### 3.10.7 Business Implications
+
+Consistent product category data types support logical joins between the products and product_category_translation collections.
+
+English-language category labels will improve the interpretability of business analysis, dashboard visualizations and strategic recommendations.
+
+The findings are relevant to:
+
+- BP01 — Sales and Product Performance
+- BP03 — Customer Satisfaction and Reviews
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.10.8 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted during this validation.
+
+#### 3.10.9 Validation Limitations
+
+Correct BSON data types do not establish category name uniqueness, translation accuracy or translation coverage across the products collection.
+
+Empty strings, duplicate category mappings and unmatched product categories remain subject to further validation.
+
+#### 3.10.10 Final Validation Status
+
+**Status: Passed**
+
+**Milestone 5B.8: Completed**
+
+All 71 documents have been accounted for. Both original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
