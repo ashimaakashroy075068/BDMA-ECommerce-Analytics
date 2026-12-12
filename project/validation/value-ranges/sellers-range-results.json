@@ -1,0 +1,127 @@
+[{
+  "state_validation": [
+    {
+      "total_sellers": 1849,
+      "seller_state": "SP",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 349,
+      "seller_state": "PR",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 244,
+      "seller_state": "MG",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 190,
+      "seller_state": "SC",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 171,
+      "seller_state": "RJ",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 129,
+      "seller_state": "RS",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 40,
+      "seller_state": "GO",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 30,
+      "seller_state": "DF",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 23,
+      "seller_state": "ES",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 19,
+      "seller_state": "BA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 13,
+      "seller_state": "CE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 9,
+      "seller_state": "PE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 6,
+      "seller_state": "PB",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 5,
+      "seller_state": "RN",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 5,
+      "seller_state": "MS",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 4,
+      "seller_state": "MT",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 2,
+      "seller_state": "SE",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 2,
+      "seller_state": "RO",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 1,
+      "seller_state": "AM",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 1,
+      "seller_state": "PA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 1,
+      "seller_state": "MA",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 1,
+      "seller_state": "PI",
+      "validation_status": "Valid"
+    },
+    {
+      "total_sellers": 1,
+      "seller_state": "AC",
+      "validation_status": "Valid"
+    }
+  ],
+  "zip_code_validation": [
+    {
+      "_id": null,
+      "total_documents": 3095,
+      "valid_zip_codes": 3095,
+      "invalid_zip_codes": 0
+    }
+  ]
+}]
