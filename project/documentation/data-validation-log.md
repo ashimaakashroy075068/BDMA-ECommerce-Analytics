@@ -1416,3 +1416,56 @@ These conditions remain subject to further validation.
 **Final Validation Status: Passed**
 
 **Milestone 5C.2.5: Completed**
+
+#### 4.4.6 Order Payments Collection
+
+**Validation Details**
+
+- Collection: `order_payments`
+- Expected Document Count: 103,886
+- Validated Document Count: 103,886
+- Validation Coverage: 100%
+- String Fields Assessed: 2
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [order_payments.json](../validation/missing-values/order_payments.json)
+
+**Aggregation Results:** [order_payments-blank-values-results.json](../validation/missing-values/order_payments-blank-values-results.json)
+
+**Field-wise Validation Results**
+
+| Field Name | Documents Assessed | Blank String Count | Blank Percentage | Status |
+|---|---:|---:|---:|---|
+| order_id | 103,886 | 0 | 0.00% | Passed |
+| payment_type | 103,886 | 0 | 0.00% | Passed |
+
+**Data Quality Observations**
+
+- Both String fields have been assessed.
+- No empty or whitespace-only strings were identified.
+- All order identifiers and payment types contain nonblank strings.
+- Previous BSON validation confirmed the absence of missing fields and explicit null values.
+
+**Business Implications**
+
+Nonblank order identifiers support logical relationships between the order_payments and orders collections.
+
+Nonblank payment types support payment method analysis and customer purchasing behaviour assessment.
+
+These findings also support subsequent order-level financial reconciliation.
+
+The findings are particularly relevant to BP01, BP04 and BP05.
+
+**Corrective Actions**
+
+No corrective actions are required for blank strings. No source documents have been modified or deleted.
+
+**Validation Limitations**
+
+The absence of blank strings does not establish payment category validity, composite business key uniqueness, financial accuracy or referential integrity.
+
+Payment categories such as not_defined are not classified as blank strings and will be assessed separately during categorical value validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5C.2.6: Completed**
