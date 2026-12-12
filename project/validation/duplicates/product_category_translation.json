@@ -1,0 +1,35 @@
+[
+  {
+    "$group": {
+      "_id": "$product_category_name",
+      "occurrences": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": "$occurrences"
+      },
+      "unique_category_names": {
+        "$sum": 1
+      },
+      "duplicate_category_names": {
+        "$sum": {
+          "$cond": [
+            { "$gt": ["$occurrences", 1] },
+            1,
+            0
+          ]
+        }
+      },
+      "excess_duplicate_documents": {
+        "$sum": {
+          "$subtract": ["$occurrences", 1]
+        }
+      }
+    }
+  }
+]
