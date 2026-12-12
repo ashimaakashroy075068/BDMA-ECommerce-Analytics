@@ -1363,3 +1363,56 @@ Missing numerical product attributes remain subject to further assessment.
 **Final Validation Status: Passed for blank string validation**
 
 **Milestone 5C.2.4: Completed**
+
+#### 4.4.5 Sellers Collection
+
+**Validation Details**
+
+- Collection: `sellers`
+- Expected Document Count: 3,095
+- Validated Document Count: 3,095
+- Validation Coverage: 100%
+- String Fields Assessed: 4
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [sellers.json](../validation/missing-values/sellers.json)
+
+**Aggregation Results:** [sellers-blank-values-results.json](../validation/missing-values/sellers-blank-values-results.json)
+
+**Field-wise Validation Results**
+
+| Field Name | Documents Assessed | Blank String Count | Blank Percentage | Status |
+|---|---:|---:|---:|---|
+| seller_id | 3,095 | 0 | 0.00% | Passed |
+| seller_zip_code_prefix | 3,095 | 0 | 0.00% | Passed |
+| seller_city | 3,095 | 0 | 0.00% | Passed |
+| seller_state | 3,095 | 0 | 0.00% | Passed |
+
+**Data Quality Observations**
+
+- All four String fields have been assessed.
+- No empty or whitespace-only strings were identified.
+- All seller identifiers and geographical attributes contain nonblank strings.
+- Previous BSON validation confirmed the absence of missing fields and explicit null values.
+
+**Business Implications**
+
+Nonblank seller identifiers support logical relationships between the sellers and order_items collections.
+
+Nonblank geographical attributes support seller-wise sales analysis, regional marketplace performance assessment and delivery efficiency analysis.
+
+The findings are particularly relevant to BP01, BP02 and BP05.
+
+**Corrective Actions**
+
+No corrective actions are required for blank strings. No source documents have been modified or deleted.
+
+**Validation Limitations**
+
+The absence of blank strings does not establish seller identifier uniqueness, geographical accuracy, postal code validity or referential integrity.
+
+These conditions remain subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5C.2.5: Completed**
