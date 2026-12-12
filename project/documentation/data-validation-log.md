@@ -1993,3 +1993,58 @@ Cross-collection relationships remain subject to further validation.
 **Final Validation Status: Passed**
 
 **Milestone 5D.5: Completed**
+
+#### 5.3.6 Order Payments Collection
+
+**Validation Details**
+
+- Collection: `order_payments`
+- Composite Business Key: `order_id` + `payment_sequential`
+- Expected Document Count: 103,886
+- Validated Document Count: 103,886
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [order_payments.json](../validation/duplicates/order_payments.json)
+
+**Aggregation Results:** [order_payments-duplicate-validation-results.json](../validation/duplicates/order_payments-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 103,886 |
+| Distinct composite keys | 103,886 |
+| Repeated composite keys | 0 |
+| Excess duplicate documents | 0 |
+| Composite business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All composite business keys are unique.
+- No repeated combinations of order_id and payment_sequential were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that neither component of the composite key contains missing or null values.
+- The combination of order_id and payment_sequential satisfies the expected composite business key requirements.
+
+**Business Implications**
+
+Composite business key uniqueness supports accurate payment aggregation and reduces the risk of duplicate counting of payment values.
+
+The findings support BP01, BP04 and BP05, as well as the upcoming financial reconciliation milestone.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Composite business key uniqueness does not establish referential integrity with the orders collection.
+
+Individual order_id and payment_sequential values may legitimately repeat.
+
+Payment amount accuracy, numerical validity and financial reconciliation remain subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.6: Completed**
