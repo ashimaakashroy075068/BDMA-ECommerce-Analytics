@@ -1678,3 +1678,93 @@ Numerical validity, timestamp consistency, categorical validity and cross-collec
 **Milestone 5C — Missing Value Assessment: Completed**
 
 **Next Milestone: 5D — Duplicate Detection and Business Key Validation**
+
+## 5. Duplicate Detection and Business Key Validation
+
+### 5.1 Validation Objectives
+
+- Identify repeated business identifiers.
+- Validate single-field and composite business keys.
+- Quantify excess documents associated with repeated keys.
+- Distinguish legitimate repeated identifiers from erroneous duplicate records.
+- Prevent double counting during subsequent business analysis.
+- Determine appropriate duplicate treatment decisions.
+
+### 5.2 Validation Methodology
+
+MongoDB aggregation pipelines are used to group documents by their expected business keys and calculate occurrence counts.
+
+The validation methodology uses the following aggregation operators:
+
+| Operator | Purpose |
+|---|---|
+| `$group` | Group documents by business identifiers |
+| `$sum` | Calculate document and identifier counts |
+| `$cond` | Apply conditional counting |
+| `$gt` | Identify identifiers occurring more than once |
+| `$subtract` | Calculate excess documents associated with repeated keys |
+
+Distinct business keys represent the total number of different key values.
+
+Repeated business keys represent key values occurring more than once.
+
+Excess duplicate documents represent the number of documents exceeding one document per business key. These are not necessarily identical duplicate records.
+
+MongoDB-generated `_id` fields are excluded from business key grouping.
+
+All validation pipelines are read-only and executed using MongoDB Compass.
+
+### 5.3 Collection-wise Duplicate Validation
+
+#### 5.3.1 Orders Collection
+
+**Validation Details**
+
+- Collection: `orders`
+- Business Key: `order_id`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [orders.json](../validation/duplicates/orders.json)
+
+**Aggregation Results:** [orders-duplicate-validation-results.json](../validation/duplicates/orders-duplicate-validation-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Distinct order IDs | 99,441 |
+| Repeated order IDs | 0 |
+| Excess duplicate documents | 0 |
+| Business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- All order IDs are unique.
+- No repeated business keys were identified.
+- No excess duplicate documents were detected.
+- Previous validation confirmed that no order IDs are missing, null or blank.
+- The order_id field satisfies the expected logical primary key requirements.
+
+**Business Implications**
+
+Unique order identifiers support accurate order counting, order-level analysis and cross-collection joins.
+
+The findings support all five approved business problem statements.
+
+**Corrective Actions**
+
+No duplicate treatment is required. All original documents have been preserved.
+
+**Validation Limitations**
+
+Business key uniqueness does not establish cross-collection referential integrity or verify that different order IDs represent different real-world transactions.
+
+Cross-collection relationships will be validated during Milestone 5G.
+
+**Final Validation Status: Passed**
+
+**Milestone 5D.1: Completed**
