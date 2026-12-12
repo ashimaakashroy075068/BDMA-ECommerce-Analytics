@@ -1,0 +1,12 @@
+[{
+  "_id": {
+    "order_id": "string",
+    "order_item_id": "int",
+    "product_id": "string",
+    "seller_id": "string",
+    "shipping_limit_date": "date",
+    "price": "decimal",
+    "freight_value": "decimal"
+  },
+  "document_count": 112650
+}]
