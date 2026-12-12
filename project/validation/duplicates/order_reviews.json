@@ -1,0 +1,122 @@
+[
+  {
+    "$project": {
+      "_id": 0
+    }
+  },
+  {
+    "$facet": {
+      "review_id_validation": [
+        {
+          "$group": {
+            "_id": "$review_id",
+            "occurrences": { "$sum": 1 }
+          }
+        },
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": "$occurrences" },
+            "unique_review_ids": { "$sum": 1 },
+            "duplicate_review_ids": {
+              "$sum": {
+                "$cond": [
+                  { "$gt": ["$occurrences", 1] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "excess_documents": {
+              "$sum": { "$subtract": ["$occurrences", 1] }
+            }
+          }
+        }
+      ],
+      "order_id_validation": [
+        {
+          "$group": {
+            "_id": "$order_id",
+            "occurrences": { "$sum": 1 }
+          }
+        },
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": "$occurrences" },
+            "unique_order_ids": { "$sum": 1 },
+            "orders_with_multiple_reviews": {
+              "$sum": {
+                "$cond": [
+                  { "$gt": ["$occurrences", 1] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "excess_documents": {
+              "$sum": { "$subtract": ["$occurrences", 1] }
+            }
+          }
+        }
+      ],
+      "composite_key_validation": [
+        {
+          "$group": {
+            "_id": {
+              "review_id": "$review_id",
+              "order_id": "$order_id"
+            },
+            "occurrences": { "$sum": 1 }
+          }
+        },
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": "$occurrences" },
+            "unique_composite_keys": { "$sum": 1 },
+            "duplicate_composite_keys": {
+              "$sum": {
+                "$cond": [
+                  { "$gt": ["$occurrences", 1] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "excess_documents": {
+              "$sum": { "$subtract": ["$occurrences", 1] }
+            }
+          }
+        }
+      ],
+      "exact_duplicate_validation": [
+        {
+          "$group": {
+            "_id": "$$ROOT",
+            "occurrences": { "$sum": 1 }
+          }
+        },
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": "$occurrences" },
+            "distinct_source_records": { "$sum": 1 },
+            "duplicate_record_groups": {
+              "$sum": {
+                "$cond": [
+                  { "$gt": ["$occurrences", 1] },
+                  1,
+                  0
+                ]
+              }
+            },
+            "excess_duplicate_documents": {
+              "$sum": { "$subtract": ["$occurrences", 1] }
+            }
+          }
+        }
+      ]
+    }
+  }
+]
