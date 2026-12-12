@@ -1,0 +1,62 @@
+[
+  {
+    "$facet": {
+      "numerical_validation": [
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": 1 },
+            "min_review_score": {
+              "$min": "$review_score"
+            },
+            "max_review_score": {
+              "$max": "$review_score"
+            },
+            "avg_review_score": {
+              "$avg": "$review_score"
+            },
+            "invalid_review_scores": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$or": [
+                      { "$lt": ["$review_score", 1] },
+                      { "$gt": ["$review_score", 5] }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "score_distribution": [
+        {
+          "$group": {
+            "_id": "$review_score",
+            "total_reviews": { "$sum": 1 }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "review_score": "$_id",
+            "total_reviews": 1,
+            "validation_status": {
+              "$cond": [
+                { "$in": ["$_id", [1, 2, 3, 4, 5]] },
+                "Valid",
+                "Invalid"
+              ]
+            }
+          }
+        },
+        {
+          "$sort": { "review_score": 1 }
+        }
+      ]
+    }
+  }
+]
