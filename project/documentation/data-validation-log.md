@@ -2534,3 +2534,78 @@ No categorical value treatment is required. All 99,441 original documents have b
 **Final Validation Status: Passed**
 
 **Milestone 5E.2: Completed**
+
+#### 6.3.3 Order Items Collection
+
+**Validation Details**
+
+- Collection: `order_items`
+- Fields Validated: `order_item_id`, `price`, `freight_value`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Monetary Currency: Brazilian Real (BRL)
+
+**Aggregation Pipeline:** [order_items.json](../validation/value-ranges/order_items.json)
+
+**Aggregation Results:** [order_items-range-results.json](../validation/value-ranges/order_items-range-results.json)
+
+**Numerical Validation Results**
+
+| Field | Minimum | Maximum | Average | Invalid Values |
+|---|---:|---:|---:|---:|
+| order_item_id | 1 | 21 | Not calculated | 0 |
+| price | 0.85 | 6,735.00 | 120.65 | 0 |
+| freight_value | 0.00 | 409.68 | 19.99 | 0 |
+
+Monetary averages are rounded to two decimal places for documentation purposes. Original Decimal128 precision is preserved in the exported aggregation results.
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 112,650 |
+| Numerical fields validated | 3 |
+| Total field value checks | 337,950 |
+| Invalid order item IDs | 0 |
+| Invalid prices | 0 |
+| Invalid freight values | 0 |
+| Zero freight values | 383 |
+| Total invalid numerical values | 0 |
+| Validity against specified rules | 100% |
+
+**Data Quality Observations**
+
+- All order item IDs are positive integers.
+- All merchandise prices are greater than zero.
+- All freight values are non-negative.
+- 383 item records contain zero freight values, representing approximately 0.34% of all item records.
+- Zero freight values are acceptable under the approved validation rules.
+- No numerical range violations were identified.
+
+**Business Implications**
+
+- The average merchandise price per item is BRL 120.65.
+- The average freight value per item is BRL 19.99.
+- The average combined merchandise price and freight per item is BRL 140.64.
+- The ratio of average freight value to average merchandise price is approximately 16.57%.
+
+These preliminary findings support BP01, BP02 and BP05.
+
+**Corrective Actions**
+
+No numerical value treatment is required. All 112,650 original documents have been preserved.
+
+**Validation Limitations**
+
+- Numerical range validity does not establish the commercial accuracy of individual monetary values.
+- High monetary values are not automatically classified as invalid.
+- Zero freight values do not independently establish the reason for the absence of freight charges.
+- Item-level averages must not be interpreted as average order values.
+- Positive order item IDs do not establish sequence continuity within individual orders.
+- Financial reconciliation will be assessed separately during Milestone 5I.
+
+**Final Validation Status: Passed**
+
+**Milestone 5E.3: Completed**
