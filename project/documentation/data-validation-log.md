@@ -57,7 +57,7 @@ All validation pipelines are read-only and do not modify the original collection
 | customers | 99,441 | Passed |
 | order_items | 112,650 | Passed |
 | products | 32,951 | Passed with missing values |
-| sellers | 3,095 | Pending |
+| sellers | 3,095 | Passed |
 | order_payments | 103,886 | Pending |
 | order_reviews | 99,224 | Pending |
 | product_category_translation | 71 | Pending |
@@ -541,3 +541,100 @@ Business key uniqueness, numerical ranges and cross-collection relationships rem
 **Milestone 5B.4: Completed**
 
 All 32,951 documents have been accounted for. No unexpected BSON data types were identified across the nine original source fields. All seven numerical fields are confirmed as Int32 wherever populated.
+
+### 3.7 Sellers Collection
+
+#### 3.7.1 Validation Details
+
+- Collection: `sellers`
+- Expected Document Count: 3,095
+- Validated Document Count: 3,095
+- Validation Coverage: 100%
+- Source Fields Assessed: 4
+- Distinct BSON Type Combinations: 1
+- Validation Method: MongoDB Aggregation Pipeline
+- Execution Tool: MongoDB Compass
+- Pipeline Execution Status: Completed
+- Validation Status: Passed
+
+**Aggregation Pipeline:** [sellers.json](../validation/bson-types/sellers.json)
+
+**Aggregation Results:** [sellers-results.json](../validation/bson-types/sellers-results.json)
+
+#### 3.7.2 Validation Procedure
+
+The aggregation pipeline used `$project` and `$type` to identify stored BSON data types across all four original source fields.
+
+The `$group` stage used `$$ROOT` to group identical BSON type combinations, while `$sum` counted documents within each group. The results were sorted using `$sort` and exported in JSON format.
+
+The MongoDB-generated `_id` field was excluded from the assessment.
+
+#### 3.7.3 BSON Data Type Combination Results
+
+| Group | seller_id | seller_zip_code_prefix | seller_city | seller_state | Document Count |
+|---|---|---|---|---|---:|
+| 1 | string | string | string | string | 3,095 |
+
+Only one BSON data type combination was identified. The aggregation document count matches the imported collection document count.
+
+#### 3.7.4 Field-wise Validation Results
+
+| Field Name | Expected BSON Type | Expected Type Count | Missing Count | Unexpected Type Count |
+|---|---|---:|---:|---:|
+| seller_id | String | 3,095 | 0 | 0 |
+| seller_zip_code_prefix | String | 3,095 | 0 | 0 |
+| seller_city | String | 3,095 | 0 | 0 |
+| seller_state | String | 3,095 | 0 | 0 |
+
+#### 3.7.5 Consolidated Validation Summary
+
+| Validation Metric | Result |
+|---|---:|
+| Total Documents | 3,095 |
+| Validated Documents | 3,095 |
+| Validation Coverage | 100% |
+| Source Fields Assessed | 4 |
+| Distinct BSON Type Combinations | 1 |
+| Documents with All Expected BSON Types | 3,095 |
+| Documents with Missing Fields | 0 |
+| Documents with Unexpected BSON Types | 0 |
+| Documents with Explicit Null Values | 0 |
+
+#### 3.7.6 Data Quality Observations
+
+- All four original source fields contain their expected BSON data types.
+- No missing fields, explicit null values or unexpected BSON types were identified.
+- Seller identifiers and geographical attributes are consistently stored as strings.
+- String representation of ZIP code prefixes supports the preservation of leading zeros.
+
+#### 3.7.7 Business Implications
+
+Consistent seller identifier data types support logical joins between the sellers and order_items collections.
+
+Seller city and state attributes support geographical sales analysis, seller performance assessment and delivery operations analysis.
+
+The findings are relevant to:
+
+- BP01 — Sales and Product Performance
+- BP02 — Delivery and Operational Efficiency
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+#### 3.7.8 Corrective Actions
+
+No corrective BSON data type conversions are required.
+
+No documents have been modified or deleted during this validation.
+
+#### 3.7.9 Validation Limitations
+
+Correct BSON data types do not establish seller identifier uniqueness, geographical accuracy or referential integrity.
+
+Empty strings, duplicate records, ZIP code formats, state abbreviations and cross-collection relationships remain subject to further validation.
+
+#### 3.7.10 Final Validation Status
+
+**Status: Passed**
+
+**Milestone 5B.5: Completed**
+
+All 3,095 documents have been accounted for. All four original source fields contain their expected BSON data types, with no missing fields or unexpected BSON types identified.
