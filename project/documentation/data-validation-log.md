@@ -2048,3 +2048,87 @@ Payment amount accuracy, numerical validity and financial reconciliation remain 
 **Final Validation Status: Passed**
 
 **Milestone 5D.6: Completed**
+
+#### 5.3.7 Order Reviews Collection
+
+**Validation Details**
+
+- Collection: `order_reviews`
+- Identifiers Assessed: `review_id` and `order_id`
+- Validated Composite Business Key: `review_id` + `order_id`
+- Expected Document Count: 99,224
+- Validated Document Count: 99,224
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [order_reviews.json](../validation/duplicates/order_reviews.json)
+
+**Aggregation Results:** [order_reviews-duplicate-validation-results.json](../validation/duplicates/order_reviews-duplicate-validation-results.json)
+
+**Validation Methodology**
+
+The `$facet` aggregation stage was used to perform four independent assessments within a single pipeline execution:
+
+- Review ID uniqueness
+- Order ID uniqueness
+- Composite business key uniqueness
+- Exact source record duplication
+
+The automatically generated MongoDB `_id` field was excluded from the exact duplicate assessment.
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,224 |
+| Distinct review IDs | 98,410 |
+| Repeated review IDs | 789 |
+| Excess records by review ID | 814 |
+| Distinct order IDs | 98,673 |
+| Orders with multiple reviews | 547 |
+| Excess records by order ID | 551 |
+| Distinct composite keys | 99,224 |
+| Repeated composite keys | 0 |
+| Excess records by composite key | 0 |
+| Distinct source records | 99,224 |
+| Exact duplicate record groups | 0 |
+| Excess exact duplicate documents | 0 |
+| Composite business key uniqueness | 100% |
+
+**Data Quality Observations**
+
+- Neither review_id nor order_id is individually unique.
+- A total of 789 review IDs occur more than once.
+- A total of 547 orders are associated with multiple review records.
+- All combinations of review_id and order_id are unique.
+- No exact duplicate source records were detected.
+- The combination of review_id and order_id satisfies the logical composite business key requirements in the current dataset.
+- Previous validation confirmed that neither identifier contains missing, null or blank values.
+
+**Business Implications**
+
+The presence of multiple review records associated with individual orders requires careful consideration during customer satisfaction analysis.
+
+Review-level and order-level metrics must be distinguished to prevent unintended weighting or double counting.
+
+For order-level satisfaction analysis, review records should be aggregated at the order_id level before joining with other collections.
+
+The findings are particularly relevant to BP02, BP03 and BP05.
+
+**Corrective Actions**
+
+- Retain all 99,224 original review documents.
+- Adopt review_id and order_id as the logical composite business key.
+- Do not delete records solely because an individual identifier is repeated.
+- Establish an appropriate order-level review aggregation strategy before business analysis.
+- Preserve previously approved missing and blank value treatment decisions.
+
+**Validation Limitations**
+
+The assessment establishes composite key uniqueness but does not establish the business reason for repeated individual identifiers.
+
+Referential integrity, review score validity and timestamp consistency remain subject to further validation.
+
+**Final Validation Status: Passed with documented identifier repetitions**
+
+**Milestone 5D.7: Completed**
