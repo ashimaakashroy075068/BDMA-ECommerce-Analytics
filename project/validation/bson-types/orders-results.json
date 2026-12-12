@@ -1,0 +1,78 @@
+[{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "date",
+    "order_delivered_carrier_date": "date",
+    "order_delivered_customer_date": "date",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 96461
+},
+{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "date",
+    "order_delivered_carrier_date": "missing",
+    "order_delivered_customer_date": "missing",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 1636
+},
+{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "date",
+    "order_delivered_carrier_date": "date",
+    "order_delivered_customer_date": "missing",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 1183
+},
+{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "missing",
+    "order_delivered_carrier_date": "missing",
+    "order_delivered_customer_date": "missing",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 146
+},
+{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "missing",
+    "order_delivered_carrier_date": "date",
+    "order_delivered_customer_date": "date",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 14
+},
+{
+  "_id": {
+    "order_id": "string",
+    "customer_id": "string",
+    "order_status": "string",
+    "order_purchase_timestamp": "date",
+    "order_approved_at": "date",
+    "order_delivered_carrier_date": "missing",
+    "order_delivered_customer_date": "date",
+    "order_estimated_delivery_date": "date"
+  },
+  "document_count": 1
+}]
