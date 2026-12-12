@@ -1,0 +1,38 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": 1
+      },
+      "blank_product_id": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$product_id" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "blank_product_category_name": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$trim": { "input": "$product_category_name" } },
+                ""
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]
