@@ -3101,3 +3101,102 @@ The reasons for these unusual values remain unverified. No arbitrary corrections
 **Treatment Strategy: Non-destructive retention with analytical filtering**
 
 **Milestone 5E.9: Completed**
+
+### 6.5 Consolidated Numerical Range and Categorical Value Assessment
+
+#### 6.5.1 Collection-wise Validation Summary
+
+| Collection | Documents Assessed | Fields Validated | Field Assessments | Rule Violations | Anomaly Occurrences |
+|---|---:|---:|---:|---:|---:|
+| orders | 99,441 | 1 | 99,441 | 0 | 0 |
+| customers | 99,441 | 2 | 198,882 | 0 | 0 |
+| order_items | 112,650 | 3 | 337,950 | 0 | 0 |
+| products | 32,951 | 7 | 230,657 | 0 | 4 |
+| sellers | 3,095 | 2 | 6,190 | 0 | 0 |
+| order_payments | 103,886 | 4 | 415,544 | 0 | 14 |
+| order_reviews | 99,224 | 1 | 99,224 | 0 | 0 |
+| product_category_translation | 71 | 2 | 142 | 0 | 0 |
+| **Total** | **550,759** | **22** | **1,388,030** | **0** | **18** |
+
+#### 6.5.2 Consolidated Validation Metrics
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Total documents assessed | 550,759 |
+| Numerical and categorical fields assessed | 22 |
+| Total field value assessments | 1,388,030 |
+| Missing field occurrences within assessed fields | 1,838 |
+| Populated field values assessed | 1,386,192 |
+| Valid populated field values | 1,386,192 |
+| Numerical and categorical rule violations | 0 |
+| Validity among populated values | 100% |
+| Collections containing documented anomalies | 2 |
+| Anomaly occurrences | 18 |
+| Source documents modified | 0 |
+| Source documents deleted | 0 |
+| Data retention rate | 100% |
+
+#### 6.5.3 Key Validation Findings
+
+- All eight collections have completed numerical range and categorical value validation.
+- All populated values satisfy the specified validation rules.
+- A total of 1,838 missing field occurrences were identified within the seven numerical fields assessed in the products collection.
+- Four zero product weights were identified.
+- Fourteen anomaly occurrences were identified in the order_payments collection.
+- The 383 zero freight values satisfy the approved non-negative freight validation rule.
+- All review scores fall within the permitted rating scale of 1–5.
+- All product category translation names satisfy the specified naming convention.
+
+#### 6.5.4 Approved Treatment Decisions
+
+- Preserve all 550,759 original source documents.
+- Exclude zero and missing product weights from analyses requiring positive weights.
+- Exclude zero installments from analyses requiring positive installment counts.
+- Retain zero payment values for financial reconciliation.
+- Retain undefined payment types as a separate category.
+- Retain valid zero freight values.
+- Apply metric-specific analytical filtering instead of modifying source data.
+
+#### 6.5.5 Business Implications
+
+The completed validation supports the following business analysis areas:
+
+- BP01 — Sales and Product Performance
+- BP02 — Delivery and Operational Efficiency
+- BP03 — Customer Satisfaction and Reviews
+- BP04 — Customer Purchasing and Retention Behaviour
+- BP05 — Integrated Marketplace Performance and Strategic Recommendations
+
+The validated numerical and categorical fields provide a foundation for subsequent business analysis, subject to the remaining data-quality assessments.
+
+#### 6.5.6 Reproducibility
+
+All validation pipelines and their actual execution results are maintained in the following repository directory:
+
+[ Numerical Range and Categorical Value Validation](../validation/value-ranges/)
+
+The aggregation pipelines were executed using MongoDB Compass and did not modify stored source documents.
+
+#### 6.5.7 Validation Limitations
+
+- Validation confirms compliance with specified rules rather than absolute data accuracy.
+- Missing values are assessed separately from numerical and categorical rule violations.
+- The 18 anomaly occurrences do not necessarily represent 18 distinct documents.
+- Category naming consistency does not establish translation accuracy.
+- Timestamp consistency, cross-collection relationships, translation coverage and financial reconciliation remain pending.
+
+#### 6.5.8 Final Validation Status
+
+| Assessment | Status |
+|---|---|
+| Numerical range validation | Completed |
+| Categorical value validation | Completed |
+| Anomaly identification | Completed |
+| Treatment decisions | Approved |
+| Validation documentation | Completed |
+| Source data preservation | 100% |
+
+**Final Validation Status: Passed with documented missing values and anomalies**
+
+**Milestone 5E: Completed**
