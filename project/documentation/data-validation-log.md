@@ -1251,3 +1251,55 @@ These conditions remain subject to further validation.
 **Final Validation Status: Passed**
 
 **Milestone 5C.2.2: Completed**
+
+#### 4.4.3 Order Items Collection
+
+**Validation Details**
+
+- Collection: `order_items`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- String Fields Assessed: 3
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [order_items.json](../validation/missing-values/order_items.json)
+
+**Aggregation Results:** [order_items-blank-values-results.json](../validation/missing-values/order_items-blank-values-results.json)
+
+**Field-wise Validation Results**
+
+| Field Name | Documents Assessed | Blank String Count | Blank Percentage | Status |
+|---|---:|---:|---:|---|
+| order_id | 112,650 | 0 | 0.00% | Passed |
+| product_id | 112,650 | 0 | 0.00% | Passed |
+| seller_id | 112,650 | 0 | 0.00% | Passed |
+
+**Data Quality Observations**
+
+- All three String fields have been assessed.
+- No empty or whitespace-only strings were identified.
+- All order, product and seller identifiers contain nonblank strings.
+- Previous BSON validation confirmed the absence of missing fields and explicit null values.
+
+**Business Implications**
+
+Nonblank identifiers support logical relationships between the order_items, orders, products and sellers collections.
+
+These relationships are important for sales performance, product category analysis, seller performance and delivery efficiency assessment.
+
+The findings are particularly relevant to BP01, BP02, BP03 and BP05.
+
+**Corrective Actions**
+
+No corrective actions are required for blank strings. No source documents have been modified or deleted.
+
+**Validation Limitations**
+
+The absence of blank strings does not establish referential integrity or composite business key uniqueness.
+
+The uniqueness of the combination of order_id and order_item_id, along with cross-collection relationships, remains subject to further validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5C.2.3: Completed**
