@@ -1140,3 +1140,60 @@ Existing missing field and explicit null value findings have been consolidated f
 Empty and whitespace-only string detection remains pending.
 
 **Next Stage: Milestone 5C.2 — Empty and Whitespace-only String Detection**
+
+### 4.4 Empty and Whitespace-only String Detection
+
+Empty strings and whitespace-only strings are collectively classified as blank strings for this assessment.
+
+The aggregation pipelines use `$trim`, `$eq`, `$cond`, `$group` and `$sum` to identify and count blank strings across the original String fields.
+
+The pipelines are read-only and do not modify stored documents.
+
+#### 4.4.1 Orders Collection
+
+**Validation Details**
+
+- Collection: `orders`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- String Fields Assessed: 3
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [orders.json](../validation/missing-values/orders.json)
+
+**Aggregation Results:** [orders-blank-values-results.json](../validation/missing-values/orders-blank-values-results.json)
+
+**Field-wise Validation Results**
+
+| Field Name | Documents Assessed | Blank String Count | Blank Percentage | Status |
+|---|---:|---:|---:|---|
+| order_id | 99,441 | 0 | 0.00% | Passed |
+| customer_id | 99,441 | 0 | 0.00% | Passed |
+| order_status | 99,441 | 0 | 0.00% | Passed |
+
+**Data Quality Observations**
+
+- All three String fields have been assessed.
+- No empty or whitespace-only strings were identified.
+- Order identifiers, customer identifiers and order status values contain nonblank strings.
+
+**Business Implications**
+
+Nonblank order and customer identifiers support subsequent cross-collection relationship validation.
+
+Nonblank order status values support order lifecycle classification and business performance analysis.
+
+**Corrective Actions**
+
+No corrective actions are required for blank strings. No source documents have been modified or deleted.
+
+**Validation Limitations**
+
+The absence of blank strings does not establish identifier uniqueness, referential integrity or order status validity.
+
+Previously identified missing timestamp fields remain subject to missing value treatment decisions.
+
+**Final Validation Status: Passed**
+
+**Milestone 5C.2.1: Completed**
