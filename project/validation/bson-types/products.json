@@ -1,0 +1,47 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "product_id": {
+        "$type": "$product_id"
+      },
+      "product_category_name": {
+        "$type": "$product_category_name"
+      },
+      "product_name_lenght": {
+        "$type": "$product_name_lenght"
+      },
+      "product_description_lenght": {
+        "$type": "$product_description_lenght"
+      },
+      "product_photos_qty": {
+        "$type": "$product_photos_qty"
+      },
+      "product_weight_g": {
+        "$type": "$product_weight_g"
+      },
+      "product_length_cm": {
+        "$type": "$product_length_cm"
+      },
+      "product_height_cm": {
+        "$type": "$product_height_cm"
+      },
+      "product_width_cm": {
+        "$type": "$product_width_cm"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$$ROOT",
+      "document_count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$sort": {
+      "document_count": -1
+    }
+  }
+]
