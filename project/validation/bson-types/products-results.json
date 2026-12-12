@@ -1,0 +1,56 @@
+[{
+  "_id": {
+    "product_id": "string",
+    "product_category_name": "string",
+    "product_name_lenght": "int",
+    "product_description_lenght": "int",
+    "product_photos_qty": "int",
+    "product_weight_g": "int",
+    "product_length_cm": "int",
+    "product_height_cm": "int",
+    "product_width_cm": "int"
+  },
+  "document_count": 32340
+},
+{
+  "_id": {
+    "product_id": "string",
+    "product_category_name": "missing",
+    "product_name_lenght": "missing",
+    "product_description_lenght": "missing",
+    "product_photos_qty": "missing",
+    "product_weight_g": "int",
+    "product_length_cm": "int",
+    "product_height_cm": "int",
+    "product_width_cm": "int"
+  },
+  "document_count": 609
+},
+{
+  "_id": {
+    "product_id": "string",
+    "product_category_name": "string",
+    "product_name_lenght": "int",
+    "product_description_lenght": "int",
+    "product_photos_qty": "int",
+    "product_weight_g": "missing",
+    "product_length_cm": "missing",
+    "product_height_cm": "missing",
+    "product_width_cm": "missing"
+  },
+  "document_count": 1
+},
+{
+  "_id": {
+    "product_id": "string",
+    "product_category_name": "missing",
+    "product_name_lenght": "missing",
+    "product_description_lenght": "missing",
+    "product_photos_qty": "missing",
+    "product_weight_g": "missing",
+    "product_length_cm": "missing",
+    "product_height_cm": "missing",
+    "product_width_cm": "missing"
+  },
+  "document_count": 1
+}]
