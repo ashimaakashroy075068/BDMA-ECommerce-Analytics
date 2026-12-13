@@ -4005,3 +4005,50 @@ All identified missing timestamps, chronological violations, status-timestamp in
 **Milestone 5F — Timestamp Consistency Validation: Completed**
 
 **Next Milestone: 5G — Cross-Collection Relationship Validation**
+
+## 8. Cross-Collection Relationship Validation
+
+### 8.1 Validation Objectives
+
+Cross-collection relationship validation was intended to assess referential integrity, matching records, unmatched records and relationship cardinality across the MongoDB collections.
+
+### 8.2 Expected Logical Relationships
+
+| Source Collection | Target Collection | Joining Field | Expected Relationship |
+|---|---|---|---|
+| orders | customers | customer_id | One-to-one |
+| order_items | orders | order_id | Many-to-one |
+| order_items | products | product_id | Many-to-one |
+| order_items | sellers | seller_id | Many-to-one |
+| order_payments | orders | order_id | Many-to-one |
+| order_reviews | orders | order_id | Many-to-one |
+
+### 8.3 Execution Limitations
+
+An attempt was made to validate the relationship between the orders and customers collections using the MongoDB `$lookup` aggregation operator.
+
+The aggregation exceeded the permitted execution time and did not produce complete validation results.
+
+Considering the project submission timeline, comprehensive cross-collection relationship validation has been deferred.
+
+### 8.4 Approved Scope Revision
+
+- Retain the documented expected logical relationships.
+- Preserve all original source documents.
+- Assess relationship coverage wherever feasible during business analysis.
+- Document unmatched records and analytical exclusions wherever identified.
+- Avoid claiming that cross-collection referential integrity has been established.
+- Defer cross-collection timestamp consistency validation.
+
+### 8.5 Validation Limitations
+
+- Actual relationship cardinalities remain unverified.
+- Unmatched records may exist across collections.
+- Cross-collection analysis may encounter execution time constraints.
+- Business metrics involving multiple collections require appropriate join coverage and eligibility checks.
+
+**Final Validation Status: Deferred due to execution time and project timeline constraints**
+
+**Milestone 5G: Deferred**
+
+**Next Milestone: 5H — Product Category Translation Coverage**
