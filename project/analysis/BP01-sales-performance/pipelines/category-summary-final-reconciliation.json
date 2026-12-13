@@ -1,0 +1,76 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_categories": {
+        "$sum": 1
+      },
+      "total_merchandise_sales": {
+        "$sum": "$category_merchandise_sales"
+      },
+      "total_freight_value": {
+        "$sum": "$category_freight_value"
+      },
+      "total_items_sold": {
+        "$sum": "$category_items_sold"
+      },
+      "total_category_order_combinations": {
+        "$sum": "$category_orders"
+      },
+      "total_sales_contribution_percentage": {
+        "$sum": "$sales_contribution_percentage"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "total_categories": 1,
+      "total_merchandise_sales": 1,
+      "total_freight_value": 1,
+      "total_items_sold": 1,
+      "total_category_order_combinations": 1,
+      "total_sales_contribution_percentage": 1,
+      "merchandise_sales_difference": {
+        "$subtract": [
+          {
+            "$toDecimal": "13221498.11"
+          },
+          "$total_merchandise_sales"
+        ]
+      },
+      "freight_value_difference": {
+        "$subtract": [
+          {
+            "$toDecimal": "2198275.64"
+          },
+          "$total_freight_value"
+        ]
+      },
+      "items_sold_difference": {
+        "$subtract": [
+          110197,
+          "$total_items_sold"
+        ]
+      },
+      "merchandise_sales_coverage_percentage": {
+        "$round": [
+          {
+            "$multiply": [
+              {
+                "$divide": [
+                  "$total_merchandise_sales",
+                  {
+                    "$toDecimal": "13221498.11"
+                  }
+                ]
+              },
+              100
+            ]
+          },
+          4
+        ]
+      }
+    }
+  }
+]
