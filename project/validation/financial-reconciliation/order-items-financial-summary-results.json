@@ -1,0 +1,12 @@
+[{
+  "total_item_records": 112650,
+  "total_merchandise_value": {
+    "$numberDecimal": "13591643.70"
+  },
+  "total_freight_value": {
+    "$numberDecimal": "2251909.54"
+  },
+  "total_combined_value": {
+    "$numberDecimal": "15843553.24"
+  }
+}]
