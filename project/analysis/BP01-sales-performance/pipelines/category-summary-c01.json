@@ -1,0 +1,18 @@
+[
+  {
+    "$match": {
+      "_id": {
+        "$in": [
+          "beleza_saude",
+          "perfumaria",
+          "brinquedos"
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "category_merchandise_sales": -1
+    }
+  }
+]
