@@ -1,0 +1,26 @@
+[{
+  "_id": "Late Delivery",
+  "total_orders": 7727,
+  "reviewed_orders": 7562,
+  "orders_without_reviews": 165,
+  "total_review_records": 7599,
+  "multiple_review_orders": 37,
+  "negative_reviewed_orders": 4128,
+  "delivery_status": "Late Delivery",
+  "average_review_score": 2.5444,
+  "review_matching_coverage": 97.8646,
+  "negative_review_rate": 54.5887
+},
+{
+  "_id": "On-Time Delivery",
+  "total_orders": 88743,
+  "reviewed_orders": 88262,
+  "orders_without_reviews": 481,
+  "total_review_records": 88754,
+  "multiple_review_orders": 488,
+  "negative_reviewed_orders": 8108,
+  "delivery_status": "On-Time Delivery",
+  "average_review_score": 4.2943,
+  "review_matching_coverage": 99.458,
+  "negative_review_rate": 9.1863
+}]
