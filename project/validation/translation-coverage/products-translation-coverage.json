@@ -1,0 +1,74 @@
+[
+  {
+    "$group": {
+      "_id": "$product_category_name",
+      "total_products": { "$sum": 1 }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "product_category_translation",
+      "localField": "_id",
+      "foreignField": "product_category_name",
+      "as": "translation"
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "category": "$_id",
+      "total_products": 1,
+      "translation_status": {
+        "$switch": {
+          "branches": [
+            {
+              "case": { "$eq": ["$_id", null] },
+              "then": "Missing Category"
+            },
+            {
+              "case": {
+                "$eq": [{ "$size": "$translation" }, 0]
+              },
+              "then": "Translation Unavailable"
+            },
+            {
+              "case": {
+                "$eq": [{ "$size": "$translation" }, 1]
+              },
+              "then": "Translation Available"
+            }
+          ],
+          "default": "Multiple Translations"
+        }
+      }
+    }
+  },
+  {
+    "$facet": {
+      "coverage_summary": [
+        {
+          "$group": {
+            "_id": "$translation_status",
+            "total_category_groups": { "$sum": 1 },
+            "total_products": {
+              "$sum": "$total_products"
+            }
+          }
+        },
+        {
+          "$sort": { "total_products": -1 }
+        }
+      ],
+      "untranslated_categories": [
+        {
+          "$match": {
+            "translation_status": "Translation Unavailable"
+          }
+        },
+        {
+          "$sort": { "total_products": -1 }
+        }
+      ]
+    }
+  }
+]
