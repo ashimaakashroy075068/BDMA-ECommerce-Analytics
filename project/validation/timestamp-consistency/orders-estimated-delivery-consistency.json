@@ -1,0 +1,53 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "purchase_date": {
+        "$dateTrunc": {
+          "date": "$order_purchase_timestamp",
+          "unit": "day",
+          "timezone": "UTC"
+        }
+      },
+      "estimated_delivery_date": {
+        "$dateTrunc": {
+          "date": "$order_estimated_delivery_date",
+          "unit": "day",
+          "timezone": "UTC"
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "validation_status": {
+        "$cond": [
+          {
+            "$lt": [
+              "$estimated_delivery_date",
+              "$purchase_date"
+            ]
+          },
+          "Invalid Sequence",
+          "Valid Sequence"
+        ]
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$validation_status",
+      "total_orders": { "$sum": 1 }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "validation_status": "$_id",
+      "total_orders": 1
+    }
+  },
+  {
+    "$sort": { "total_orders": -1 }
+  }
+]
