@@ -66,7 +66,7 @@ Database: olist_ecommerce
 
 [Chart Configurations](BP01-sales-performance/chart-configurations.md)
 
-[Dashboard Screenshot](BP01-sales-performance/screenshots/BP01-Dashboard.webp)
+[Dashboard Screenshot](BP01-sales-performance/screenshots/BP01-Dashboard.png)
 
 ## 8. Current Implementation Status
 
