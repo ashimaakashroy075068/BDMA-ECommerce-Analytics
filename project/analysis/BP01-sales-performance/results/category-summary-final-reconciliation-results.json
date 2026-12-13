@@ -1,0 +1,24 @@
+[{
+  "total_categories": 74,
+  "total_merchandise_sales": {
+    "$numberDecimal": "13221498.11"
+  },
+  "total_freight_value": {
+    "$numberDecimal": "2198275.64"
+  },
+  "total_items_sold": 110197,
+  "total_category_order_combinations": 97276,
+  "total_sales_contribution_percentage": {
+    "$numberDecimal": "99.9998"
+  },
+  "merchandise_sales_difference": {
+    "$numberDecimal": "0.00"
+  },
+  "freight_value_difference": {
+    "$numberDecimal": "0.00"
+  },
+  "items_sold_difference": 0,
+  "merchandise_sales_coverage_percentage": {
+    "$numberDecimal": "100.0000"
+  }
+}]
