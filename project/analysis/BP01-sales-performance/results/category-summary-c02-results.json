@@ -1,0 +1,722 @@
+[{
+  "_id": "pcs",
+  "category_merchandise_sales": {
+    "$numberDecimal": "218684.14"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "9665.62"
+  },
+  "category_orders": 177,
+  "category_items_sold": 199,
+  "original_category": "pcs",
+  "product_category": "computers",
+  "category_average_order_value": {
+    "$numberDecimal": "1235.50"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.6540"
+  }
+},
+{
+  "_id": "eletrodomesticos_2",
+  "category_merchandise_sales": {
+    "$numberDecimal": "107953.95"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "10254.57"
+  },
+  "category_orders": 227,
+  "category_items_sold": 231,
+  "original_category": "eletrodomesticos_2",
+  "product_category": "home_appliances_2",
+  "category_average_order_value": {
+    "$numberDecimal": "475.57"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.8165"
+  }
+},
+{
+  "_id": "agro_industria_e_comercio",
+  "category_merchandise_sales": {
+    "$numberDecimal": "70566.10"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "5637.20"
+  },
+  "category_orders": 177,
+  "category_items_sold": 206,
+  "original_category": "agro_industria_e_comercio",
+  "product_category": "agro_industry_and_commerce",
+  "category_average_order_value": {
+    "$numberDecimal": "398.68"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.5337"
+  }
+},
+{
+  "_id": "audio",
+  "category_merchandise_sales": {
+    "$numberDecimal": "50570.60"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "5684.72"
+  },
+  "category_orders": 348,
+  "category_items_sold": 362,
+  "original_category": "audio",
+  "product_category": "audio",
+  "category_average_order_value": {
+    "$numberDecimal": "145.32"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.3825"
+  }
+},
+{
+  "_id": "portateis_casa_forno_e_cafe",
+  "category_merchandise_sales": {
+    "$numberDecimal": "46589.56"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "2656.34"
+  },
+  "category_orders": 72,
+  "category_items_sold": 73,
+  "original_category": "portateis_casa_forno_e_cafe",
+  "product_category": "small_appliances_home_oven_and_coffee",
+  "category_average_order_value": {
+    "$numberDecimal": "647.08"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.3524"
+  }
+},
+{
+  "_id": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+  "category_merchandise_sales": {
+    "$numberDecimal": "45531.98"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "11540.99"
+  },
+  "category_orders": 241,
+  "category_items_sold": 274,
+  "original_category": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+  "product_category": "kitchen_dining_laundry_garden_furniture",
+  "category_average_order_value": {
+    "$numberDecimal": "188.93"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.3444"
+  }
+},
+{
+  "_id": "construcao_ferramentas_iluminacao",
+  "category_merchandise_sales": {
+    "$numberDecimal": "39957.00"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "7490.14"
+  },
+  "category_orders": 242,
+  "category_items_sold": 301,
+  "original_category": "construcao_ferramentas_iluminacao",
+  "product_category": "construction_tools_lights",
+  "category_average_order_value": {
+    "$numberDecimal": "165.11"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.3022"
+  }
+},
+{
+  "_id": "construcao_ferramentas_seguranca",
+  "category_merchandise_sales": {
+    "$numberDecimal": "38773.22"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "3730.80"
+  },
+  "category_orders": 159,
+  "category_items_sold": 183,
+  "original_category": "construcao_ferramentas_seguranca",
+  "product_category": "construction_tools_safety",
+  "category_average_order_value": {
+    "$numberDecimal": "243.86"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.2933"
+  }
+},
+{
+  "_id": "industria_comercio_e_negocios",
+  "category_merchandise_sales": {
+    "$numberDecimal": "38498.81"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "7580.53"
+  },
+  "category_orders": 232,
+  "category_items_sold": 265,
+  "original_category": "industria_comercio_e_negocios",
+  "product_category": "industry_commerce_and_business",
+  "category_average_order_value": {
+    "$numberDecimal": "165.94"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.2912"
+  }
+},
+{
+  "_id": "alimentos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "28731.15"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "7063.53"
+  },
+  "category_orders": 441,
+  "category_items_sold": 499,
+  "original_category": "alimentos",
+  "product_category": "food",
+  "category_average_order_value": {
+    "$numberDecimal": "65.15"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.2173"
+  }
+},
+{
+  "_id": "construcao_ferramentas_jardim",
+  "category_merchandise_sales": {
+    "$numberDecimal": "25096.28"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "5187.66"
+  },
+  "category_orders": 190,
+  "category_items_sold": 232,
+  "original_category": "construcao_ferramentas_jardim",
+  "product_category": "costruction_tools_garden",
+  "category_average_order_value": {
+    "$numberDecimal": "132.09"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1898"
+  }
+},
+{
+  "_id": "artes",
+  "category_merchandise_sales": {
+    "$numberDecimal": "23657.30"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "3828.23"
+  },
+  "category_orders": 195,
+  "category_items_sold": 197,
+  "original_category": "artes",
+  "product_category": "art",
+  "category_average_order_value": {
+    "$numberDecimal": "121.32"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1789"
+  }
+},
+{
+  "_id": "bebidas",
+  "category_merchandise_sales": {
+    "$numberDecimal": "21529.84"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "5441.27"
+  },
+  "category_orders": 287,
+  "category_items_sold": 361,
+  "original_category": "bebidas",
+  "product_category": "drinks",
+  "category_average_order_value": {
+    "$numberDecimal": "75.02"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1628"
+  }
+},
+{
+  "_id": "sinalizacao_e_seguranca",
+  "category_merchandise_sales": {
+    "$numberDecimal": "21315.05"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "6477.54"
+  },
+  "category_orders": 138,
+  "category_items_sold": 197,
+  "original_category": "sinalizacao_e_seguranca",
+  "product_category": "signaling_and_security",
+  "category_average_order_value": {
+    "$numberDecimal": "154.46"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1612"
+  }
+},
+{
+  "_id": "moveis_quarto",
+  "category_merchandise_sales": {
+    "$numberDecimal": "19051.80"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "4327.42"
+  },
+  "category_orders": 90,
+  "category_items_sold": 103,
+  "original_category": "moveis_quarto",
+  "product_category": "furniture_bedroom",
+  "category_average_order_value": {
+    "$numberDecimal": "211.69"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1441"
+  }
+},
+{
+  "_id": "construcao_ferramentas_ferramentas",
+  "category_merchandise_sales": {
+    "$numberDecimal": "15903.95"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "2030.22"
+  },
+  "category_orders": 97,
+  "category_items_sold": 103,
+  "original_category": "construcao_ferramentas_ferramentas",
+  "product_category": "costruction_tools_tools",
+  "category_average_order_value": {
+    "$numberDecimal": "163.96"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1203"
+  }
+},
+{
+  "_id": "fashion_roupa_masculina",
+  "category_merchandise_sales": {
+    "$numberDecimal": "10452.33"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "2062.62"
+  },
+  "category_orders": 106,
+  "category_items_sold": 125,
+  "original_category": "fashion_roupa_masculina",
+  "product_category": "fashion_male_clothing",
+  "category_average_order_value": {
+    "$numberDecimal": "98.61"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0791"
+  }
+},
+{
+  "_id": "fashion_underwear_e_moda_praia",
+  "category_merchandise_sales": {
+    "$numberDecimal": "9305.95"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "1854.07"
+  },
+  "category_orders": 117,
+  "category_items_sold": 127,
+  "original_category": "fashion_underwear_e_moda_praia",
+  "product_category": "fashion_underwear_beach",
+  "category_average_order_value": {
+    "$numberDecimal": "79.54"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0704"
+  }
+},
+{
+  "_id": "artigos_de_natal",
+  "category_merchandise_sales": {
+    "$numberDecimal": "8737.84"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "3190.91"
+  },
+  "category_orders": 125,
+  "category_items_sold": 150,
+  "original_category": "artigos_de_natal",
+  "product_category": "christmas_supplies",
+  "category_average_order_value": {
+    "$numberDecimal": "69.90"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0661"
+  }
+},
+{
+  "_id": "tablets_impressao_imagem",
+  "category_merchandise_sales": {
+    "$numberDecimal": "7528.41"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "1226.20"
+  },
+  "category_orders": 79,
+  "category_items_sold": 83,
+  "original_category": "tablets_impressao_imagem",
+  "product_category": "tablets_printing_image",
+  "category_average_order_value": {
+    "$numberDecimal": "95.30"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0569"
+  }
+},
+{
+  "_id": "cine_foto",
+  "category_merchandise_sales": {
+    "$numberDecimal": "6674.47"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "1227.71"
+  },
+  "category_orders": 63,
+  "category_items_sold": 70,
+  "original_category": "cine_foto",
+  "product_category": "cine_photo",
+  "category_average_order_value": {
+    "$numberDecimal": "105.94"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0505"
+  }
+},
+{
+  "_id": "musica",
+  "category_merchandise_sales": {
+    "$numberDecimal": "6034.35"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "690.51"
+  },
+  "category_orders": 38,
+  "category_items_sold": 38,
+  "original_category": "musica",
+  "product_category": "music",
+  "category_average_order_value": {
+    "$numberDecimal": "158.80"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0456"
+  }
+},
+{
+  "_id": "dvds_blu_ray",
+  "category_merchandise_sales": {
+    "$numberDecimal": "4542.59"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "1227.25"
+  },
+  "category_orders": 56,
+  "category_items_sold": 61,
+  "original_category": "dvds_blu_ray",
+  "product_category": "dvds_blu_ray",
+  "category_average_order_value": {
+    "$numberDecimal": "81.12"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0344"
+  }
+},
+{
+  "_id": "artigos_de_festas",
+  "category_merchandise_sales": {
+    "$numberDecimal": "4465.19"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "820.19"
+  },
+  "category_orders": 38,
+  "category_items_sold": 42,
+  "original_category": "artigos_de_festas",
+  "product_category": "party_supplies",
+  "category_average_order_value": {
+    "$numberDecimal": "117.50"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0338"
+  }
+},
+{
+  "_id": "livros_importados",
+  "category_merchandise_sales": {
+    "$numberDecimal": "4418.86"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "732.08"
+  },
+  "category_orders": 50,
+  "category_items_sold": 57,
+  "original_category": "livros_importados",
+  "product_category": "books_imported",
+  "category_average_order_value": {
+    "$numberDecimal": "88.38"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0334"
+  }
+},
+{
+  "_id": "moveis_colchao_e_estofado",
+  "category_merchandise_sales": {
+    "$numberDecimal": "4323.38"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "1581.37"
+  },
+  "category_orders": 37,
+  "category_items_sold": 37,
+  "original_category": "moveis_colchao_e_estofado",
+  "product_category": "furniture_mattress_and_upholstery",
+  "category_average_order_value": {
+    "$numberDecimal": "116.85"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0327"
+  }
+},
+{
+  "_id": "portateis_cozinha_e_preparadores_de_alimentos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "3933.63"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "294.42"
+  },
+  "category_orders": 13,
+  "category_items_sold": 14,
+  "original_category": "portateis_cozinha_e_preparadores_de_alimentos",
+  "product_category": "portateis_cozinha_e_preparadores_de_alimentos",
+  "category_average_order_value": {
+    "$numberDecimal": "302.59"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0298"
+  }
+},
+{
+  "_id": "fashion_roupa_feminina",
+  "category_merchandise_sales": {
+    "$numberDecimal": "2634.94"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "583.50"
+  },
+  "category_orders": 36,
+  "category_items_sold": 45,
+  "original_category": "fashion_roupa_feminina",
+  "product_category": "fashio_female_clothing",
+  "category_average_order_value": {
+    "$numberDecimal": "73.19"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0199"
+  }
+},
+{
+  "_id": "fashion_esporte",
+  "category_merchandise_sales": {
+    "$numberDecimal": "2094.52"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "563.03"
+  },
+  "category_orders": 26,
+  "category_items_sold": 29,
+  "original_category": "fashion_esporte",
+  "product_category": "fashion_sport",
+  "category_average_order_value": {
+    "$numberDecimal": "80.56"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0158"
+  }
+},
+{
+  "_id": "la_cuisine",
+  "category_merchandise_sales": {
+    "$numberDecimal": "2054.99"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "333.55"
+  },
+  "category_orders": 13,
+  "category_items_sold": 14,
+  "original_category": "la_cuisine",
+  "product_category": "la_cuisine",
+  "category_average_order_value": {
+    "$numberDecimal": "158.08"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0155"
+  }
+},
+{
+  "_id": "artes_e_artesanato",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1814.01"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "370.13"
+  },
+  "category_orders": 23,
+  "category_items_sold": 24,
+  "original_category": "artes_e_artesanato",
+  "product_category": "arts_and_craftmanship",
+  "category_average_order_value": {
+    "$numberDecimal": "78.87"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0137"
+  }
+},
+{
+  "_id": "fraldas_higiene",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1500.79"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "545.40"
+  },
+  "category_orders": 25,
+  "category_items_sold": 37,
+  "original_category": "fraldas_higiene",
+  "product_category": "diapers_and_hygiene",
+  "category_average_order_value": {
+    "$numberDecimal": "60.03"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0114"
+  }
+},
+{
+  "_id": "pc_gamer",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1306.95"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "123.15"
+  },
+  "category_orders": 7,
+  "category_items_sold": 8,
+  "original_category": "pc_gamer",
+  "product_category": "pc_gamer",
+  "category_average_order_value": {
+    "$numberDecimal": "186.71"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0099"
+  }
+},
+{
+  "_id": "flores",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1110.04"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "488.87"
+  },
+  "category_orders": 29,
+  "category_items_sold": 33,
+  "original_category": "flores",
+  "product_category": "flowers",
+  "category_average_order_value": {
+    "$numberDecimal": "38.28"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0084"
+  }
+},
+{
+  "_id": "casa_conforto_2",
+  "category_merchandise_sales": {
+    "$numberDecimal": "760.27"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "410.31"
+  },
+  "category_orders": 24,
+  "category_items_sold": 30,
+  "original_category": "casa_conforto_2",
+  "product_category": "home_comfort_2",
+  "category_average_order_value": {
+    "$numberDecimal": "31.68"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0058"
+  }
+},
+{
+  "_id": "cds_dvds_musicais",
+  "category_merchandise_sales": {
+    "$numberDecimal": "730.00"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "224.99"
+  },
+  "category_orders": 12,
+  "category_items_sold": 14,
+  "original_category": "cds_dvds_musicais",
+  "product_category": "cds_dvds_musicals",
+  "category_average_order_value": {
+    "$numberDecimal": "60.83"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0055"
+  }
+},
+{
+  "_id": "fashion_roupa_infanto_juvenil",
+  "category_merchandise_sales": {
+    "$numberDecimal": "519.95"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "78.72"
+  },
+  "category_orders": 7,
+  "category_items_sold": 7,
+  "original_category": "fashion_roupa_infanto_juvenil",
+  "product_category": "fashion_childrens_clothes",
+  "category_average_order_value": {
+    "$numberDecimal": "74.28"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0039"
+  }
+},
+{
+  "_id": "seguros_e_servicos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "283.29"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "41.22"
+  },
+  "category_orders": 2,
+  "category_items_sold": 2,
+  "original_category": "seguros_e_servicos",
+  "product_category": "security_and_services",
+  "category_average_order_value": {
+    "$numberDecimal": "141.64"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.0021"
+  }
+}]
