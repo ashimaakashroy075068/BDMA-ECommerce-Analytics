@@ -1,0 +1,83 @@
+[
+  {
+    "$group": {
+      "_id": "$order_id",
+      "merchandise_value": { "$sum": "$price" },
+      "freight_value": { "$sum": "$freight_value" },
+      "item_count": { "$sum": 1 }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "orders",
+      "localField": "_id",
+      "foreignField": "order_id",
+      "as": "matched_order"
+    }
+  },
+  {
+    "$set": {
+      "match_count": { "$size": "$matched_order" },
+      "order_status": {
+        "$arrayElemAt": ["$matched_order.order_status", 0]
+      }
+    }
+  },
+  {
+    "$facet": {
+      "sales_kpis": [
+        {
+          "$match": {
+            "match_count": 1,
+            "order_status": "delivered"
+          }
+        },
+        {
+          "$group": {
+            "_id": null,
+            "total_merchandise_sales": {
+              "$sum": "$merchandise_value"
+            },
+            "total_freight_value": {
+              "$sum": "$freight_value"
+            },
+            "total_completed_orders": { "$sum": 1 },
+            "total_items_sold": { "$sum": "$item_count" }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "total_merchandise_sales": 1,
+            "total_freight_value": 1,
+            "total_completed_orders": 1,
+            "total_items_sold": 1,
+            "average_order_value": {
+              "$round": [
+                {
+                  "$divide": [
+                    "$total_merchandise_sales",
+                    "$total_completed_orders"
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        }
+      ],
+      "join_coverage": [
+        {
+          "$group": {
+            "_id": "$match_count",
+            "distinct_orders": { "$sum": 1 },
+            "item_records": { "$sum": "$item_count" }
+          }
+        },
+        {
+          "$sort": { "_id": 1 }
+        }
+      ]
+    }
+  }
+]
