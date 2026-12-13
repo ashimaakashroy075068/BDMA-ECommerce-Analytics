@@ -168,3 +168,140 @@ This establishes reproducibility of the control category results under the multi
 - [ ] Missing-category and unmatched-product assessment
 - [ ] Consolidated financial and item-count reconciliation
 - [ ] Final analytical collection approval
+
+## 7. Integrated Delivery and Customer Satisfaction Analytical Collection
+
+### 7.1 Collection Overview
+
+| Parameter | Description |
+|---|---|
+| Collection name | analytics_delivery_review_summary |
+| Database | olist_ecommerce |
+| Business problem | BP05 - Integrated Marketplace Performance |
+| Starting collection | orders |
+| Joined collection | order_reviews |
+| Joining field | order_id |
+| Analytical granularity | Delivery status |
+| Total documents | 2 |
+| Implementation status | Completed and validated |
+
+### 7.2 Analytical Methodology
+
+The analytical collection integrates delivery punctuality
+and customer satisfaction using the common order_id field.
+
+Only delivered orders with valid actual and estimated
+delivery timestamps are included.
+
+Delivery punctuality is classified using UTC calendar
+dates, consistent with the BP02 dashboard methodology.
+
+Multiple reviews associated with an individual order
+are averaged before calculating group-level satisfaction
+metrics.
+
+Orders without reviews are retained for population
+and coverage reporting but excluded from satisfaction
+calculations.
+
+An order is classified as negatively reviewed when
+its average review score is less than or equal to 2.
+
+### 7.3 Analytical Fields
+
+| Field | Description |
+|---|---|
+| _id | Unique delivery status identifier |
+| delivery_status | On-time or late delivery |
+| total_orders | Eligible delivered orders |
+| reviewed_orders | Orders with matched reviews |
+| orders_without_reviews | Orders without matched reviews |
+| total_review_records | Total associated review records |
+| multiple_review_orders | Orders with multiple reviews |
+| average_review_score | Mean order-level review score |
+| negative_reviewed_orders | Orders with average score of 2 or below |
+| review_matching_coverage | Percentage of orders with reviews |
+| negative_review_rate | Percentage of reviewed orders classified as negative |
+
+### 7.4 Consolidated Analytical Results
+
+| Metric | On-Time Delivery | Late Delivery |
+|---|---:|---:|
+| Total orders | 88743 | 7727 |
+| Reviewed orders | 88262 | 7562 |
+| Orders without reviews | 481 | 165 |
+| Total review records | 88754 | 7599 |
+| Multiple-review orders | 488 | 37 |
+| Negatively reviewed orders | 8108 | 4128 |
+| Average review score | 4.2943 | 2.5444 |
+| Review matching coverage (%) | 99.4580 | 97.8646 |
+| Negative review rate (%) | 9.1863 | 54.5887 |
+
+### 7.5 Analytical Reconciliation
+
+| Validation metric | Result |
+|---|---:|
+| Total analytical documents | 2 |
+| Total eligible delivered orders | 96470 |
+| Total reviewed orders | 95824 |
+| Total orders without reviews | 646 |
+| Total matched review records | 96353 |
+| Multiple-review orders | 525 |
+| Negatively reviewed orders | 12236 |
+| Overall review matching coverage (%) | 99.3304 |
+| On-time delivery rate (%) | 91.99 |
+| Late delivery rate (%) | 8.01 |
+| Order count reconciliation difference | 0 |
+
+The eligible order population and delivery punctuality
+rates reconcile with the previously validated BP02
+dashboard results.
+
+### 7.6 Integrated Business Findings
+
+- On-time deliveries have an average review score of 4.29.
+- Late deliveries have an average review score of 2.54.
+- The average review score gap is approximately 1.75 points.
+- Late deliveries have a negative review rate approximately
+  5.94 times that of on-time deliveries.
+- The negative review rate difference is approximately
+  45.40 percentage points.
+- Late deliveries represent 8.01% of eligible delivered
+  orders but account for 33.74% of negatively reviewed
+  orders within the integrated analytical population.
+
+### 7.7 Reproducibility
+
+The analytical collection can be reproduced by executing
+the documented materialization pipeline under the orders
+collection in MongoDB Compass.
+
+- [Feasibility Pipeline](../analysis/BP05-integrated-performance/pipelines/delivery-review-feasibility.json)
+- [Feasibility Results](../analysis/BP05-integrated-performance/results/delivery-review-feasibility-results.json)
+- [Materialization Pipeline](../analysis/BP05-integrated-performance/pipelines/delivery-review-summary-materialization.json)
+- [Validated Analytical Results](../analysis/BP05-integrated-performance/results/delivery-review-summary-results.json)
+
+### 7.8 Analytical Limitations
+
+- The analysis represents historical marketplace data.
+- Orders without reviews are excluded from satisfaction metrics.
+- Satisfaction metrics are calculated at the order level,
+  unlike the review-record-level metrics used in BP03.
+- Differences in review matching coverage may introduce bias.
+- Observed relationships do not establish causation.
+- No direct relationship between delivery punctuality and
+  repeat purchasing behaviour has been established.
+
+### 7.9 Implementation Status
+
+- [x] Required indexes verified
+- [x] Cross-collection feasibility test completed
+- [x] Full-dataset analytical materialization completed
+- [x] Analytical summary collection created
+- [x] Population reconciliation completed
+- [x] Review matching coverage validated
+- [x] Delivery punctuality metrics reconciled
+- [x] Integrated business findings documented
+- [x] Analytical collection approved for Atlas Charts
+
+**Final Status: Completed and Validated**
