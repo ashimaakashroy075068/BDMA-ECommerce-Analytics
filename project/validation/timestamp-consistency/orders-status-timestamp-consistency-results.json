@@ -1,0 +1,64 @@
+[{
+  "status_timestamp_consistency": [
+    {
+      "total_orders": 96470,
+      "order_status": "delivered",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 1107,
+      "order_status": "shipped",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 619,
+      "order_status": "canceled",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 609,
+      "order_status": "unavailable",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 314,
+      "order_status": "invoiced",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 301,
+      "order_status": "processing",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 8,
+      "order_status": "delivered",
+      "validation_status": "Delivered - Missing Timestamp"
+    },
+    {
+      "total_orders": 6,
+      "order_status": "canceled",
+      "validation_status": "Not Delivered - Timestamp Available"
+    },
+    {
+      "total_orders": 5,
+      "order_status": "created",
+      "validation_status": "Consistent"
+    },
+    {
+      "total_orders": 2,
+      "order_status": "approved",
+      "validation_status": "Consistent"
+    }
+  ],
+  "purchase_delivery_consistency": [
+    {
+      "total_orders": 96476,
+      "validation_status": "Valid Sequence"
+    },
+    {
+      "total_orders": 2965,
+      "validation_status": "Missing Customer Delivery Timestamp"
+    }
+  ]
+}]
