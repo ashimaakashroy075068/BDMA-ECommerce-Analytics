@@ -4442,3 +4442,99 @@ Financial metrics must use appropriate order-status eligibility criteria during 
 **Milestone 5I — Financial Reconciliation: Completed within revised scope**
 
 **Next Milestone: 5J — Final Data Quality Assessment and Documentation**
+
+## 11. Final Data Quality Assessment
+
+### 11.1 Assessment Overview
+
+The Olist e-commerce dataset has undergone comprehensive collection-level validation and selected cross-collection assessments using MongoDB Compass.
+
+All eight collections and 550,759 original source documents have been preserved.
+
+### 11.2 Consolidated Data Quality Indicators
+
+| Data Quality Indicator | Result |
+|---|---:|
+| Collections assessed | 8 |
+| Source documents assessed | 550,759 |
+| Source fields documented | 47 |
+| Unexpected source field BSON types | 0 |
+| Missing field occurrences | 153,259 |
+| Optional blank string occurrences | 29 |
+| Explicit null values | 0 |
+| Duplicate validated business keys | 0 |
+| Exact duplicate source records | 0 |
+| Numerical and categorical anomaly occurrences | 18 |
+| Missing timestamp occurrences | 4,908 |
+| Timestamp anomaly occurrences | 1,400 |
+| Products with available translations | 32,328 |
+| Products with missing categories | 610 |
+| Products with unavailable translations | 13 |
+| Overall product translation coverage | 98.11% |
+| Category-level translation coverage | 97.26% |
+| Aggregate financial discrepancy (BRL) | 165,318.88 |
+| Relative financial discrepancy | 1.04% |
+| Source documents modified | 0 |
+| Source documents deleted | 0 |
+| Source documents preserved | 550,759 |
+| Source document preservation rate | 100% |
+
+Missing timestamp and product category occurrences are included in the overall missing field count. Anomaly occurrences may overlap and must not be interpreted as distinct affected documents.
+
+### 11.3 Consolidated Data Treatment Decisions
+
+| Data Quality Issue | Approved Treatment |
+|---|---|
+| Missing optional review comments | Preserve without imputation |
+| Missing product categories | Use Unknown Category as a derived label |
+| Missing numerical attributes | Exclude only from metrics requiring those attributes |
+| Repeated review identifiers | Preserve records using the validated composite business key |
+| Zero product weights | Exclude from metrics requiring positive weights |
+| Zero payment installments | Exclude from metrics requiring positive installments |
+| Zero-value payments | Retain and document |
+| Undefined payment types | Retain as a separate category |
+| Missing timestamps | Exclude from metrics requiring the missing timestamps |
+| Timestamp chronology violations | Exclude from affected duration calculations |
+| Out-of-range shipping deadlines | Provisionally exclude from shipping deadline analysis |
+| Untranslated product categories | Retain original Portuguese category names |
+| Financial discrepancy | Document without arbitrary adjustment |
+| Unverified collection relationships | Assess join coverage during relevant business analysis |
+
+All treatment decisions follow a non-destructive, metric-specific approach.
+
+### 11.4 Outstanding Limitations
+
+- Comprehensive cross-collection relationship validation remains deferred.
+- Individual order-level financial reconciliation remains deferred.
+- The aggregate financial discrepancy of BRL 165,318.88 remains unresolved.
+- Translation availability does not establish linguistic accuracy.
+- The historical dataset does not necessarily represent current marketplace conditions.
+- Observed statistical associations must not be interpreted as causal relationships.
+
+### 11.5 Business Analysis Readiness
+
+| Business Problem | Readiness Status |
+|---|---|
+| BP01 — Sales and Product Performance | Conditionally ready |
+| BP02 — Delivery and Operational Efficiency | Conditionally ready |
+| BP03 — Customer Satisfaction and Reviews | Conditionally ready |
+| BP04 — Customer Purchasing and Retention Behaviour | Conditionally ready |
+| BP05 — Integrated Marketplace Performance | Conditionally ready |
+
+Business analysis must apply appropriate eligibility filters, assess join coverage, prevent duplicate counting and clearly define metric denominators.
+
+### 11.6 Final Dataset Approval
+
+The dataset is conditionally approved for business analysis within the revised validation scope.
+
+The original source data remains unchanged. Identified data quality issues will be addressed dynamically through analytical aggregation pipelines.
+
+This approval does not imply that all data quality issues have been resolved or that all collection relationships have been validated.
+
+**Final Data Quality Status: Conditionally approved for business analysis with documented limitations**
+
+**Milestone 5J: Completed**
+
+**Phase 5 — Data Cleaning and Validation: Completed within revised scope**
+
+**Next Phase: Phase 6 — Business Problem Analysis**
