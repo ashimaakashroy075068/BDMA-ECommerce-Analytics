@@ -4052,3 +4052,97 @@ Considering the project submission timeline, comprehensive cross-collection rela
 **Milestone 5G: Deferred**
 
 **Next Milestone: 5H — Product Category Translation Coverage**
+
+## 9. Product Category Translation Coverage
+
+### 9.1 Validation Objectives
+
+- Assess English category translation availability.
+- Identify untranslated Portuguese product categories.
+- Quantify products affected by missing categories and unavailable translations.
+- Establish category-level analytical eligibility.
+
+### 9.2 Validation Methodology
+
+The products collection was grouped by product_category_name before performing a lookup against the product_category_translation collection.
+
+This optimized approach reduced the lookup input from 32,951 product documents to 74 category groups, including one missing-category group.
+
+The validation was performed using a read-only aggregation pipeline in MongoDB Compass.
+
+### 9.3 Product Category Translation Coverage Findings
+
+#### 9.3.1 Validation Details
+
+- Source Collection: `products`
+- Target Collection: `product_category_translation`
+- Joining Field: `product_category_name`
+- Expected Document Count: 32,951
+- Validated Document Count: 32,951
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Aggregation Pipeline:** [products-translation-coverage.json](../validation/translation-coverage/products-translation-coverage.json)
+
+**Aggregation Results:** [products-translation-coverage-results.json](../validation/translation-coverage/products-translation-coverage-results.json)
+
+#### 9.3.2 Validation Results
+
+| Translation Status | Category Groups | Products | Percentage |
+|---|---:|---:|---:|
+| Translation Available | 71 | 32,328 | 98.11% |
+| Missing Category | 1 | 610 | 1.85% |
+| Translation Unavailable | 2 | 13 | 0.04% |
+| Multiple Translations | 0 | 0 | 0.00% |
+| **Total** | **74** | **32,951** | **100%** |
+
+#### 9.3.3 Untranslated Categories
+
+| Portuguese Category | Products |
+|---|---:|
+| portateis_cozinha_e_preparadores_de_alimentos | 10 |
+| pc_gamer | 3 |
+| **Total** | **13** |
+
+#### 9.3.4 Consolidated Validation Summary
+
+| Metric | Result |
+|---|---:|
+| Total products assessed | 32,951 |
+| Products with populated categories | 32,341 |
+| Products with available translations | 32,328 |
+| Products with missing categories | 610 |
+| Products with untranslated categories | 13 |
+| Distinct populated categories | 73 |
+| Translated categories | 71 |
+| Untranslated categories | 2 |
+| Multiple translation matches | 0 |
+| Overall product translation coverage | 98.11% |
+| Category-level translation coverage | 97.26% |
+| Translation coverage among products with populated categories | 99.96% |
+
+#### 9.3.5 Data Quality Observations
+
+- All product documents were accounted for.
+- Two populated Portuguese categories have no corresponding English translation.
+- Missing category occurrences reconcile with the previously completed missing value assessment.
+- No multiple translation matches were detected.
+- The optimized aggregation pipeline executed successfully.
+
+#### 9.3.6 Business Implications
+
+- English category labels are available for most products.
+- Missing and untranslated categories require appropriate analytical labels.
+- Products without translations should not be automatically excluded from sales or customer satisfaction analysis.
+- These findings primarily support BP01, BP03 and BP05.
+
+#### 9.3.7 Validation Limitations
+
+- Product-level translation coverage does not represent sales-weighted or order-weighted coverage.
+- Translation availability does not establish linguistic accuracy.
+- Other cross-collection relationships remain unverified.
+- Final treatment decisions will be documented during Milestone 5H.2.
+
+**Final Validation Status: Completed with documented missing categories and translation gaps**
+
+**Milestone 5H.1: Completed**
