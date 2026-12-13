@@ -26,7 +26,7 @@ This directory documents the interactive dashboards developed using MongoDB Atla
 | BP01 | Sales and Product Performance | 7 | Completed |
 | BP02 | Delivery and Operational Efficiency | 5 | Completed |
 | BP03 | Customer Satisfaction | 5 | Completed |
-| BP04 | Customer Purchasing Behaviour | 4 | Pending |
+| BP04 | Customer Purchasing Behaviour | 4 | Completed |
 | BP05 | Integrated Marketplace Performance | 4 | Pending |
 
 Target chart counts may be revised based on analytical feasibility.
@@ -101,6 +101,29 @@ Database: olist_ecommerce
 
 [Dashboard Screenshot](BP03-customer-satisfaction/screenshots/BP03-Dashboard.png)
 
+### BP04 - Customer Purchasing Behaviour
+
+- Four charts successfully created and validated.
+- Three customer purchasing KPI cards.
+- One customer segmentation donut chart.
+- Total customer records: 99441.
+- Total unique customers: 96096.
+- Total repeat customers: 2997.
+- Total one-time customers: 93099.
+- Repeat purchase rate: 3.12%.
+- One-time customer rate: 96.88%.
+- Average recorded purchases per customer: 1.0348.
+- Recorded purchases by repeat customers: 6342.
+- Repeat customer share of recorded purchases: 6.38%.
+- Customer count and percentage reconciliations: Passed.
+
+The analysis uses customer_unique_id and includes
+customer records associated with all order statuses.
+
+[Chart Configurations](BP04-customer-retention/chart-configurations.md)
+
+[Dashboard Screenshot](BP04-customer-retention/screenshots/BP04-Dashboard.png)
+
 
 ## 8. Current Implementation Status
 
@@ -108,12 +131,12 @@ Database: olist_ecommerce
 - [x] BP01 dashboard development
 - [x] BP02 dashboard development
 - [x] BP03 dashboard development
-- [ ] BP04 dashboard development
+- [x] BP04 dashboard development
 - [ ] BP05 dashboard development
 - [ ] Consolidated dashboard validation
 
-Dashboards completed: 3 out of 5
+Dashboards completed: 4 out of 5
 
-Charts completed: 17 out of 25 planned charts
+Charts completed: 21 out of 25 planned charts
 
 Phase 7 Status: In Progress
