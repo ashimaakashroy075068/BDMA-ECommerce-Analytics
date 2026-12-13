@@ -1,0 +1,20 @@
+[{
+  "total_orders": 96452,
+  "validation_status": "Valid Sequence"
+},
+{
+  "total_orders": 1782,
+  "validation_status": "Both Timestamps Missing"
+},
+{
+  "total_orders": 1183,
+  "validation_status": "Missing Customer Delivery Timestamp"
+},
+{
+  "total_orders": 23,
+  "validation_status": "Invalid Sequence"
+},
+{
+  "total_orders": 1,
+  "validation_status": "Missing Carrier Timestamp"
+}]
