@@ -1,0 +1,30 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_item_records": {
+        "$sum": 1
+      },
+      "total_merchandise_value": {
+        "$sum": "$price"
+      },
+      "total_freight_value": {
+        "$sum": "$freight_value"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "total_item_records": 1,
+      "total_merchandise_value": 1,
+      "total_freight_value": 1,
+      "total_combined_value": {
+        "$add": [
+          "$total_merchandise_value",
+          "$total_freight_value"
+        ]
+      }
+    }
+  }
+]
