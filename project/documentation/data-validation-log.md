@@ -4217,3 +4217,79 @@ All identified missing categories and translation gaps have been documented, and
 **Milestone 5H — Product Category Translation Coverage: Completed**
 
 **Next Milestone: 5I — Financial Reconciliation**
+
+## 10. Financial Reconciliation
+
+### 10.1 Validation Objectives
+
+- Calculate total merchandise and freight values.
+- Calculate total customer payment values.
+- Assess aggregate-level financial consistency.
+- Identify and document monetary discrepancies.
+- Establish reliable financial metrics for business analysis.
+
+### 10.2 Validation Methodology
+
+An optimized aggregate-level reconciliation approach has been adopted to avoid expensive cross-collection lookup operations.
+
+Financial totals are calculated independently from the order_items and order_payments collections using read-only MongoDB aggregation pipelines.
+
+All monetary values are expressed in Brazilian Reais (BRL). Decimal128 data types are used to preserve monetary precision.
+
+### 10.3 Financial Validation Findings
+
+#### 10.3.1 Order Items Collection — Merchandise and Freight Value Assessment
+
+**Validation Details**
+
+- Collection: `order_items`
+- Fields Assessed: `price`, `freight_value`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Monetary Data Type: Decimal128
+- Currency: BRL
+
+**Aggregation Pipeline:** [order-items-financial-summary.json](../validation/financial-reconciliation/order-items-financial-summary.json)
+
+**Aggregation Results:** [order-items-financial-summary-results.json](../validation/financial-reconciliation/order-items-financial-summary-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total item records | 112,650 |
+| Total merchandise value (BRL) | 13,591,643.70 |
+| Total freight value (BRL) | 2,251,909.54 |
+| Total combined value (BRL) | 15,843,553.24 |
+| Merchandise contribution | 85.79% |
+| Freight contribution | 14.21% |
+| Average combined value per item (BRL) | 140.64 |
+| Arithmetic discrepancy (BRL) | 0.00 |
+
+**Data Quality Observations**
+
+- All 112,650 item records were accounted for.
+- Merchandise and freight totals reconcile exactly with the combined value.
+- Monetary precision has been preserved using Decimal128.
+- No source documents were modified or deleted.
+
+**Business Implications**
+
+- Merchandise represents 85.79% of the combined value.
+- Freight represents 14.21% of the combined value.
+- The calculated totals establish a financial baseline for BP01 and BP05.
+- The combined value will be compared against customer payment totals during financial reconciliation.
+
+**Validation Limitations**
+
+- Financial totals include all item records regardless of order status.
+- Merchandise value does not represent realized corporate revenue or profit.
+- Average combined value per item does not represent average order value.
+- Individual order-level financial consistency remains unverified.
+- Customer payment reconciliation is pending.
+
+**Final Validation Status: Merchandise and freight value assessment completed successfully**
+
+**Milestone 5I.1: Completed**
