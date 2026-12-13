@@ -3200,3 +3200,101 @@ The aggregation pipelines were executed using MongoDB Compass and did not modify
 **Final Validation Status: Passed with documented missing values and anomalies**
 
 **Milestone 5E: Completed**
+
+## 7. Timestamp Consistency Validation
+
+### 7.1 Validation Objectives
+
+- Validate timestamp ranges against the expected historical dataset period.
+- Identify chronological inconsistencies between related timestamps.
+- Assess consistency between order statuses and timestamp availability.
+- Distinguish missing timestamps from chronological violations.
+- Establish reliable timestamp eligibility rules for business analysis.
+- Preserve all original source documents.
+
+### 7.2 Validation Methodology
+
+Timestamp validation is performed using read-only aggregation pipelines in MongoDB Compass.
+
+The assessment covers eight timestamp fields across three collections:
+
+| Collection | Documents | Timestamp Fields |
+|---|---:|---:|
+| orders | 99,441 | 5 |
+| order_items | 112,650 | 1 |
+| order_reviews | 99,224 | 2 |
+| **Total** | **311,315** | **8** |
+
+Previously validated BSON Date types and missing value findings are used as the foundation for timestamp consistency assessment.
+
+Missing timestamps and chronological violations will be reported separately. UTC-based BSON date boundaries are used for calendar range validation.
+
+All aggregation pipelines and execution results are maintained in the [Timestamp Consistency Validation](../validation/timestamp-consistency/) directory.
+
+### 7.3 Timestamp Validation Findings
+
+#### 7.3.1 Orders Collection — Purchase Timestamp Range
+
+**Validation Details**
+
+- Collection: `orders`
+- Field Validated: `order_purchase_timestamp`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Expected Historical Period: 2016–2018
+
+**Aggregation Pipeline:** [orders-purchase-timestamp.json](../validation/timestamp-consistency/orders-purchase-timestamp.json)
+
+**Aggregation Results:** [orders-purchase-timestamp-results.json](../validation/timestamp-consistency/orders-purchase-timestamp-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---|
+| Total documents assessed | 99,441 |
+| Earliest purchase timestamp | 2016-09-04T15:45:19.000Z |
+| Latest purchase timestamp | 2018-10-17T12:00:18.000Z |
+| Valid purchase timestamps | 99,441 |
+| Invalid purchase timestamps | 0 |
+| Missing purchase timestamps (previously validated) | 0 |
+| Validity against specified rules | 100% |
+
+**Year-wise Order Distribution**
+
+| Purchase Year | Total Orders | Percentage |
+|---|---:|---:|
+| 2016 | 329 | 0.33% |
+| 2017 | 45,102 | 45.36% |
+| 2018 | 54,010 | 54.31% |
+| **Total** | **99,441** | **100%** |
+
+**Data Quality Observations**
+
+- All purchase timestamps fall within the expected historical period.
+- No purchase timestamp range violations were detected.
+- Year-wise order counts reconcile with the collection document count.
+- The observed purchase timestamp range extends from 4 September 2016 to 17 October 2018.
+
+**Business Implications**
+
+- Purchase timestamps provide a foundation for monthly and yearly order trend analysis.
+- The validated field supports sales trends, delivery duration and customer purchasing behaviour analysis.
+- These findings support BP01, BP02, BP04 and BP05.
+
+**Corrective Actions**
+
+No purchase timestamp range corrections are required. All original source documents have been preserved.
+
+**Validation Limitations**
+
+- The original source timezone remains unverified.
+- Calendar boundaries are based on stored UTC BSON dates.
+- The dataset contains partial-year coverage for 2016 and 2018.
+- Annual order counts should not be interpreted as directly comparable full-year growth rates.
+- Consistency with other order lifecycle timestamps remains subject to subsequent validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5F.1: Completed**
