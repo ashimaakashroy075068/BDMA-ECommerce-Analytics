@@ -1,0 +1,323 @@
+[{
+  "_id": "moveis_escritorio",
+  "category_merchandise_sales": {
+    "$numberDecimal": "268154.31"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "67057.05"
+  },
+  "category_orders": 1254,
+  "category_items_sold": 1668,
+  "original_category": "moveis_escritorio",
+  "product_category": "office_furniture",
+  "category_average_order_value": {
+    "$numberDecimal": "213.84"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "2.0282"
+  }
+},
+{
+  "_id": "instrumentos_musicais",
+  "category_merchandise_sales": {
+    "$numberDecimal": "184315.74"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "17871.38"
+  },
+  "category_orders": 611,
+  "category_items_sold": 651,
+  "original_category": "instrumentos_musicais",
+  "product_category": "musical_instruments",
+  "category_average_order_value": {
+    "$numberDecimal": "301.66"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.3941"
+  }
+},
+{
+  "_id": "eletroportateis",
+  "category_merchandise_sales": {
+    "$numberDecimal": "182754.12"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "15354.35"
+  },
+  "category_orders": 609,
+  "category_items_sold": 658,
+  "original_category": "eletroportateis",
+  "product_category": "small_appliances",
+  "category_average_order_value": {
+    "$numberDecimal": "300.09"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.3822"
+  }
+},
+{
+  "_id": "consoles_games",
+  "category_merchandise_sales": {
+    "$numberDecimal": "148003.37"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "19094.36"
+  },
+  "category_orders": 1018,
+  "category_items_sold": 1089,
+  "original_category": "consoles_games",
+  "product_category": "consoles_games",
+  "category_average_order_value": {
+    "$numberDecimal": "145.39"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.1194"
+  }
+},
+{
+  "_id": "construcao_ferramentas_construcao",
+  "category_merchandise_sales": {
+    "$numberDecimal": "142108.49"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "20273.52"
+  },
+  "category_orders": 736,
+  "category_items_sold": 916,
+  "original_category": "construcao_ferramentas_construcao",
+  "product_category": "construction_tools_construction",
+  "category_average_order_value": {
+    "$numberDecimal": "193.08"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.0748"
+  }
+},
+{
+  "_id": "malas_acessorios",
+  "category_merchandise_sales": {
+    "$numberDecimal": "138701.63"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "30076.49"
+  },
+  "category_orders": 1019,
+  "category_items_sold": 1077,
+  "original_category": "malas_acessorios",
+  "product_category": "luggage_accessories",
+  "category_average_order_value": {
+    "$numberDecimal": "136.12"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.0491"
+  }
+},
+{
+  "_id": "casa_construcao",
+  "category_merchandise_sales": {
+    "$numberDecimal": "81407.57"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "13614.80"
+  },
+  "category_orders": 483,
+  "category_items_sold": 596,
+  "original_category": "casa_construcao",
+  "product_category": "home_construction",
+  "category_average_order_value": {
+    "$numberDecimal": "168.55"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.6157"
+  }
+},
+{
+  "_id": "eletrodomesticos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "78832.48"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "14469.30"
+  },
+  "category_orders": 747,
+  "category_items_sold": 754,
+  "original_category": "eletrodomesticos",
+  "product_category": "home_appliances",
+  "category_average_order_value": {
+    "$numberDecimal": "105.53"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.5962"
+  }
+},
+{
+  "_id": "moveis_sala",
+  "category_merchandise_sales": {
+    "$numberDecimal": "67350.70"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "17694.37"
+  },
+  "category_orders": 414,
+  "category_items_sold": 495,
+  "original_category": "moveis_sala",
+  "product_category": "furniture_living_room",
+  "category_average_order_value": {
+    "$numberDecimal": "162.68"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.5094"
+  }
+},
+{
+  "_id": "casa_conforto",
+  "category_merchandise_sales": {
+    "$numberDecimal": "58008.45"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "8429.77"
+  },
+  "category_orders": 392,
+  "category_items_sold": 429,
+  "original_category": "casa_conforto",
+  "product_category": "home_confort",
+  "category_average_order_value": {
+    "$numberDecimal": "147.98"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.4387"
+  }
+},
+{
+  "_id": "telefonia_fixa",
+  "category_merchandise_sales": {
+    "$numberDecimal": "55315.21"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "4501.33"
+  },
+  "category_orders": 212,
+  "category_items_sold": 255,
+  "original_category": "telefonia_fixa",
+  "product_category": "fixed_telephony",
+  "category_average_order_value": {
+    "$numberDecimal": "260.92"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.4184"
+  }
+},
+{
+  "_id": "climatizacao",
+  "category_merchandise_sales": {
+    "$numberDecimal": "53323.56"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "6530.99"
+  },
+  "category_orders": 246,
+  "category_items_sold": 289,
+  "original_category": "climatizacao",
+  "product_category": "air_conditioning",
+  "category_average_order_value": {
+    "$numberDecimal": "216.76"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.4033"
+  }
+},
+{
+  "_id": "livros_interesse_geral",
+  "category_merchandise_sales": {
+    "$numberDecimal": "45302.15"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "8880.39"
+  },
+  "category_orders": 496,
+  "category_items_sold": 537,
+  "original_category": "livros_interesse_geral",
+  "product_category": "books_general_interest",
+  "category_average_order_value": {
+    "$numberDecimal": "91.33"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.3426"
+  }
+},
+{
+  "_id": "market_place",
+  "category_merchandise_sales": {
+    "$numberDecimal": "27795.77"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "5318.61"
+  },
+  "category_orders": 274,
+  "category_items_sold": 305,
+  "original_category": "market_place",
+  "product_category": "market_place",
+  "category_average_order_value": {
+    "$numberDecimal": "101.44"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.2102"
+  }
+},
+{
+  "_id": "fashion_calcados",
+  "category_merchandise_sales": {
+    "$numberDecimal": "23001.46"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "4813.37"
+  },
+  "category_orders": 235,
+  "category_items_sold": 257,
+  "original_category": "fashion_calcados",
+  "product_category": "fashion_shoes",
+  "category_average_order_value": {
+    "$numberDecimal": "97.88"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1740"
+  }
+},
+{
+  "_id": "livros_tecnicos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "18702.23"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "4198.84"
+  },
+  "category_orders": 256,
+  "category_items_sold": 263,
+  "original_category": "livros_tecnicos",
+  "product_category": "books_technical",
+  "category_average_order_value": {
+    "$numberDecimal": "73.06"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1415"
+  }
+},
+{
+  "_id": "alimentos_bebidas",
+  "category_merchandise_sales": {
+    "$numberDecimal": "14942.88"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "4394.89"
+  },
+  "category_orders": 221,
+  "category_items_sold": 269,
+  "original_category": "alimentos_bebidas",
+  "product_category": "food_drink",
+  "category_average_order_value": {
+    "$numberDecimal": "67.61"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "0.1130"
+  }
+}]
