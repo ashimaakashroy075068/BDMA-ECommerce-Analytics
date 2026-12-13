@@ -1,0 +1,69 @@
+[
+  {
+    "$facet": {
+      "shipping_limit_date_validation": [
+        {
+          "$group": {
+            "_id": null,
+            "total_documents": { "$sum": 1 },
+            "earliest_shipping_limit_date": {
+              "$min": "$shipping_limit_date"
+            },
+            "latest_shipping_limit_date": {
+              "$max": "$shipping_limit_date"
+            },
+            "outside_expected_range": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$or": [
+                      {
+                        "$lt": [
+                          "$shipping_limit_date",
+                          { "$toDate": "2016-01-01T00:00:00Z" }
+                        ]
+                      },
+                      {
+                        "$gte": [
+                          "$shipping_limit_date",
+                          { "$toDate": "2019-01-01T00:00:00Z" }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0
+          }
+        }
+      ],
+      "year_wise_distribution": [
+        {
+          "$group": {
+            "_id": {
+              "$year": "$shipping_limit_date"
+            },
+            "total_items": { "$sum": 1 }
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "year": "$_id",
+            "total_items": 1
+          }
+        },
+        {
+          "$sort": { "year": 1 }
+        }
+      ]
+    }
+  }
+]
