@@ -1,0 +1,38 @@
+[{
+  "_id": "esporte_lazer",
+  "category_merchandise_sales": {
+    "$numberDecimal": "954852.55"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "163404.36"
+  },
+  "category_orders": 7530,
+  "category_items_sold": 8431,
+  "original_category": "esporte_lazer",
+  "product_category": "sports_leisure",
+  "category_average_order_value": {
+    "$numberDecimal": "126.81"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "7.2220"
+  }
+},
+{
+  "_id": "utilidades_domesticas",
+  "category_merchandise_sales": {
+    "$numberDecimal": "615628.69"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "142763.56"
+  },
+  "category_orders": 5743,
+  "category_items_sold": 6795,
+  "original_category": "utilidades_domesticas",
+  "product_category": "housewares",
+  "category_average_order_value": {
+    "$numberDecimal": "107.20"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "4.6563"
+  }
+}]
