@@ -1,1 +1,81 @@
+# MongoDB Atlas Charts and Dashboard Development
 
+## 1. Overview
+
+This directory documents the interactive dashboards developed using MongoDB Atlas Charts for the Olist Brazilian E-Commerce Analytics project.
+
+## 2. Objectives
+
+- Monitor marketplace performance indicators.
+- Analyze merchandise sales and product performance.
+- Evaluate delivery and operational efficiency.
+- Assess customer satisfaction and purchasing behaviour.
+- Support integrated business decision-making.
+
+## 3. Technology Stack
+
+- MongoDB Atlas
+- MongoDB Compass
+- MongoDB Atlas Charts
+- GitHub
+
+## 4. Dashboard Development Status
+
+| Dashboard | Business Problem | Target Charts | Status |
+|---|---|---:|---|
+| BP01 | Sales and Product Performance | 7 | Completed |
+| BP02 | Delivery and Operational Efficiency | 5 | Pending |
+| BP03 | Customer Satisfaction | 5 | Pending |
+| BP04 | Customer Purchasing Behaviour | 4 | Pending |
+| BP05 | Integrated Marketplace Performance | 4 | Pending |
+
+Target chart counts may be revised based on analytical feasibility.
+
+## 5. Dashboard Data Sources
+
+Database: olist_ecommerce
+
+| Collection | Documents | Purpose |
+|---|---:|---|
+| analytics_sales_base | 110197 | Delivered merchandise sales |
+| analytics_category_summary | 74 | Product category analysis |
+| orders | 99441 | Order and delivery analysis |
+| order_reviews | 99224 | Customer satisfaction |
+| customers | 99441 | Customer purchasing behaviour |
+| order_payments | 103886 | Supplementary payment analysis |
+
+## 6. Development Principles
+
+- Use validated analytical data.
+- Maintain consistent KPI definitions.
+- Avoid duplicate counting.
+- Clearly communicate measurement units.
+- Validate chart outputs against aggregation results.
+- Document analytical limitations.
+- Preserve dashboard screenshots for presentation and reproducibility.
+
+## 7. Completed Dashboards
+
+### BP01 - Sales and Product Performance
+
+- Seven charts successfully created and validated.
+- Four KPI cards.
+- One monthly sales trend chart.
+- One product category ranking chart.
+- One product category contribution chart.
+
+[Chart Configurations](BP01-sales-performance/chart-configurations.md)
+
+[Dashboard Screenshot](BP01-sales-performance/screenshots/BP01-Dashboard.webp)
+
+## 8. Current Implementation Status
+
+- [x] MongoDB Atlas Charts initialization
+- [x] BP01 dashboard development
+- [ ] BP02 dashboard development
+- [ ] BP03 dashboard development
+- [ ] BP04 dashboard development
+- [ ] BP05 dashboard development
+- [ ] Consolidated dashboard validation
+
+Phase 7 Status: In Progress
