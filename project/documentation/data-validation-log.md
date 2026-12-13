@@ -3584,3 +3584,101 @@ No corrective actions are required for estimated delivery date consistency. All 
 **Final Validation Status: Passed**
 
 **Milestone 5F.5: Completed**
+
+#### 7.3.6 Orders Collection — Status and Timestamp Consistency
+
+**Validation Details**
+
+- Collection: `orders`
+- Fields Validated: `order_status`, `order_purchase_timestamp`, `order_delivered_customer_date`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+
+**Validation Rules**
+
+- Delivered orders should contain customer delivery timestamps.
+- Orders with statuses other than delivered should not contain customer delivery timestamps under the specified consistency rule.
+- Customer delivery timestamps must be greater than or equal to their corresponding purchase timestamps.
+
+**Aggregation Pipeline:** [orders-status-timestamp-consistency.json](../validation/timestamp-consistency/orders-status-timestamp-consistency.json)
+
+**Aggregation Results:** [orders-status-timestamp-consistency-results.json](../validation/timestamp-consistency/orders-status-timestamp-consistency-results.json)
+
+**A. Status and Timestamp Consistency Results**
+
+| Order Status | Consistent Orders | Inconsistent Orders | Total Orders |
+|---|---:|---:|---:|
+| delivered | 96,470 | 8 | 96,478 |
+| shipped | 1,107 | 0 | 1,107 |
+| canceled | 619 | 6 | 625 |
+| unavailable | 609 | 0 | 609 |
+| invoiced | 314 | 0 | 314 |
+| processing | 301 | 0 | 301 |
+| created | 5 | 0 | 5 |
+| approved | 2 | 0 | 2 |
+| **Total** | **99,427** | **14** | **99,441** |
+
+**B. Purchase-to-Delivery Timestamp Consistency Results**
+
+| Validation Status | Order Count | Percentage |
+|---|---:|---:|
+| Valid Sequence | 96,476 | 97.02% |
+| Invalid Sequence | 0 | 0.00% |
+| Missing Customer Delivery Timestamp | 2,965 | 2.98% |
+| **Total** | **99,441** | **100%** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Status-timestamp consistent orders | 99,427 |
+| Status-timestamp inconsistent orders | 14 |
+| Delivered orders with missing delivery timestamps | 8 |
+| Canceled orders with available delivery timestamps | 6 |
+| Status-timestamp consistency rate | 99.986% |
+| Status-timestamp inconsistency rate | 0.014% |
+| Eligible purchase-to-delivery comparisons | 96,476 |
+| Valid purchase-to-delivery sequences | 96,476 |
+| Invalid purchase-to-delivery sequences | 0 |
+| Validity among eligible chronological comparisons | 100% |
+| Delivered orders with valid purchase and delivery timestamps | 96,470 |
+
+**Data Quality Observations**
+
+- Eight delivered orders contain missing customer delivery timestamps.
+- Six canceled orders contain available customer delivery timestamps.
+- No purchase-to-delivery chronological violations were detected.
+- Missing customer delivery timestamp counts reconcile with previously completed BSON validation.
+- Order status counts reconcile with previously completed categorical value validation.
+- Both independent validation assessments reconcile with the original collection document count.
+
+**Business Implications**
+
+- Status-timestamp eligibility filters are necessary for reliable delivered-order performance analysis.
+- A preliminary population of 96,470 delivered orders satisfies delivery timestamp availability and purchase-to-delivery chronology requirements.
+- Validated timestamps support purchase-to-delivery duration calculations.
+- These findings primarily support BP02, BP03 and BP05.
+
+**Proposed Corrective Actions**
+
+- Preserve all 99,441 original order documents.
+- Exclude the eight delivered orders with missing delivery timestamps from delivery duration and on-time delivery calculations.
+- Exclude the six canceled orders with available delivery timestamps from delivered-order performance metrics.
+- Retain affected orders for other eligible business analyses.
+- Do not automatically modify order statuses or timestamps.
+- Finalize timestamp treatment decisions during Milestone 5F.9.
+
+**Validation Limitations**
+
+- The underlying causes of status-timestamp inconsistencies remain unverified.
+- Status-timestamp inconsistencies represent investigation flags rather than confirmed source data errors.
+- Potential overlap with previously identified chronological anomalies has not been assessed.
+- The preliminary eligible population may require additional metric-specific filters.
+- Actual delivery delays and on-time delivery performance have not yet been calculated.
+
+**Final Validation Status: Completed with documented status-timestamp anomalies**
+
+**Milestone 5F.6: Completed**
