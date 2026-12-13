@@ -4359,3 +4359,86 @@ All monetary values are expressed in Brazilian Reais (BRL). Decimal128 data type
 **Milestone 5I.2: Completed**
 
 **Next Milestone: 5I.3 — Financial Reconciliation and Treatment Decisions**
+
+### 10.4 Aggregate Financial Reconciliation
+
+#### 10.4.1 Reconciliation Methodology
+
+Financial reconciliation was performed by independently aggregating merchandise prices, freight charges and customer payment values.
+
+Financial Discrepancy = Total Customer Payments − (Total Merchandise Value + Total Freight Value)
+
+Relative Discrepancy = (Financial Discrepancy / Combined Merchandise and Freight Value) × 100
+
+#### 10.4.2 Reconciliation Results
+
+| Financial Indicator | Value (BRL) |
+|---|---:|
+| Total merchandise value | 13,591,643.70 |
+| Total freight value | 2,251,909.54 |
+| Total combined value | 15,843,553.24 |
+| Total customer payment value | 16,008,872.12 |
+| Financial discrepancy | 165,318.88 |
+| Relative discrepancy | 1.04% |
+
+#### 10.4.3 Reconciliation Findings
+
+- Customer payments exceed the combined merchandise and freight value by BRL 165,318.88.
+- The relative discrepancy is approximately 1.04% of the combined merchandise and freight value.
+- The underlying cause of the discrepancy has not been established.
+- Exact aggregate financial reconciliation has not been achieved.
+- Individual order-level reconciliation remains deferred.
+
+### 10.5 Financial Treatment Decisions
+
+A non-destructive, metric-specific financial treatment strategy has been adopted.
+
+| Financial Component | Treatment Decision |
+|---|---|
+| Merchandise value | Use price for merchandise sales analysis |
+| Freight value | Analyse independently from merchandise sales |
+| Customer payments | Use payment_value for payment analysis |
+| Zero-value payment records | Retain all nine records |
+| Financial discrepancy | Document without arbitrary adjustment |
+| Order-level reconciliation | Defer due to execution and timeline constraints |
+| Original source documents | Preserve without modification |
+
+Financial metrics must use appropriate order-status eligibility criteria during business analysis. Merchandise and payment values must not be treated as interchangeable metrics.
+
+### 10.6 Consolidated Financial Assessment
+
+| Metric | Result |
+|---|---:|
+| Collections assessed | 2 |
+| Item records assessed | 112,650 |
+| Payment records assessed | 103,886 |
+| Total documents assessed | 216,536 |
+| Document assessment coverage | 100% |
+| Zero-value payment records | 9 |
+| Aggregate financial discrepancy (BRL) | 165,318.88 |
+| Relative discrepancy | 1.04% |
+| Source documents modified | 0 |
+| Source documents deleted | 0 |
+| Assessed documents preserved | 216,536 |
+
+#### 10.6.1 Business Implications
+
+- Merchandise sales and customer payment values must be reported separately.
+- Freight represents an important component of total transaction value.
+- Financial metrics support BP01 and BP05.
+- The documented discrepancy must be acknowledged when interpreting financial findings.
+
+#### 10.6.2 Validation Limitations
+
+- Reconciliation was performed at the aggregate level.
+- Individual order-level discrepancies and unmatched financial records remain unverified.
+- Aggregate differences may conceal offsetting order-level discrepancies.
+- Financial totals include records regardless of order status.
+- No causal explanation for the financial discrepancy has been established.
+- Merchandise and payment values do not represent corporate profit.
+
+**Final Validation Status: Aggregate financial assessment completed with an unresolved monetary discrepancy**
+
+**Milestone 5I — Financial Reconciliation: Completed within revised scope**
+
+**Next Milestone: 5J — Final Data Quality Assessment and Documentation**
