@@ -1,0 +1,114 @@
+[
+  {
+    "$match": {
+      "product_category_name": null
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "product_id": 1,
+      "product_category_name": {
+        "$ifNull": [
+          "$product_category_name",
+          "Unknown Category"
+        ]
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "analytics_sales_base",
+      "localField": "product_id",
+      "foreignField": "product_id",
+      "as": "sales"
+    }
+  },
+  {
+    "$unwind": "$sales"
+  },
+  {
+    "$group": {
+      "_id": {
+        "category": "$product_category_name",
+        "order_id": "$sales.order_id"
+      },
+      "merchandise_sales": {
+        "$sum": "$sales.price"
+      },
+      "freight_value": {
+        "$sum": "$sales.freight_value"
+      },
+      "items_sold": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$_id.category",
+      "category_merchandise_sales": {
+        "$sum": "$merchandise_sales"
+      },
+      "category_freight_value": {
+        "$sum": "$freight_value"
+      },
+      "category_orders": {
+        "$sum": 1
+      },
+      "category_items_sold": {
+        "$sum": "$items_sold"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 1,
+      "original_category": {
+        "$literal": null
+      },
+      "product_category": "$_id",
+      "category_merchandise_sales": 1,
+      "category_freight_value": 1,
+      "category_orders": 1,
+      "category_items_sold": 1,
+      "category_average_order_value": {
+        "$round": [
+          {
+            "$divide": [
+              "$category_merchandise_sales",
+              "$category_orders"
+            ]
+          },
+          2
+        ]
+      },
+      "sales_contribution_percentage": {
+        "$round": [
+          {
+            "$multiply": [
+              {
+                "$divide": [
+                  "$category_merchandise_sales",
+                  {
+                    "$toDecimal": "13221498.11"
+                  }
+                ]
+              },
+              100
+            ]
+          },
+          4
+        ]
+      }
+    }
+  },
+  {
+    "$merge": {
+      "into": "analytics_category_summary",
+      "on": "_id",
+      "whenMatched": "replace",
+      "whenNotMatched": "insert"
+    }
+  }
+]
