@@ -157,7 +157,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Business key uniqueness validated
 - [x] Numerical ranges and categorical values validated
 - [x] Timestamp consistency validated
-- [ ] Collection relationships validated
+- [ ] Collection relationships validated — Deferred
 - [ ] Product category translation coverage assessed
 - [ ] Financial reconciliation performed
 - [ ] Required data-cleaning decisions documented
@@ -168,22 +168,27 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 Comprehensive BSON data type validation, missing value assessment, duplicate detection, business key validation, numerical range validation, categorical value validation and timestamp consistency validation have been completed.
 
-A total of 153,259 missing field occurrences and 29 optional blank string occurrences were identified. No explicit null values were detected.
+| Data Quality Indicator | Result |
+|---|---:|
+| Total collections | 8 |
+| Total source documents | 550,759 |
+| Missing field occurrences | 153,259 |
+| Optional blank string occurrences | 29 |
+| Explicit null values | 0 |
+| Duplicate validated business keys | 0 |
+| Numerical and categorical anomaly occurrences | 18 |
+| Missing timestamp occurrences | 4,908 |
+| Timestamp anomaly occurrences | 1,400 |
+| Source documents preserved | 550,759 |
 
-All validated single-field and composite business keys are unique within their respective collections.
+Missing timestamp occurrences are included in the previously identified missing field occurrences.
 
-The combination of review_id and order_id has been adopted as the logical composite business key of the order_reviews collection.
+Non-destructive, metric-specific treatment decisions have been approved.
 
-Numerical range and categorical value validation covered 22 fields and 1,388,030 field value assessments. All 1,386,192 populated values satisfy the specified validation rules, with 18 documented anomaly occurrences.
+Comprehensive cross-collection relationship validation has been deferred due to aggregation execution time limitations and project timeline constraints.
 
-Timestamp consistency validation covered three applicable collections, 311,315 documents and eight timestamp fields.
-
-Of 808,303 timestamp field occurrences, 803,395 are populated and 4,908 are missing.
-
-A total of 1,400 timestamp-related anomaly occurrences were documented, comprising 1,382 chronological violations, 14 status-timestamp inconsistencies and four shipping deadline range anomalies.
-
-Non-destructive, metric-specific treatment decisions have been approved. All 550,759 original source documents have been preserved.
+Expected logical relationships remain documented but have not been independently validated.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5G — Cross-Collection Relationship Validation** Timestamp Consistency Validation**
+**Next Milestone: 5H — Product Category Translation Coverage**
