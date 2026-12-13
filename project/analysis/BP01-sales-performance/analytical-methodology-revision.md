@@ -104,3 +104,38 @@ Successful execution for one category does not establish execution feasibility f
 Complete financial reconciliation, unmatched product assessment and missing-category treatment remain pending.
 
 The compact category summary collection will be approved only after consolidated validation.
+
+## 10. Workload-Based Category Materialization
+
+### 10.1 Workload Assessment
+
+A product category workload assessment was successfully executed to determine the distribution of product records across categories.
+
+The assessment identified:
+
+- 73 named product categories.
+- One missing-category group containing 610 products.
+- Three previously materialized categories.
+- 70 pending named categories.
+
+### 10.2 Execution Strategy
+
+The remaining categories will be grouped according to their product counts to minimize manual aggregation executions and reduce the likelihood of resource-related failures.
+
+The successful C01 materialization methodology will be reused.
+
+### 10.3 Implementation Principles
+
+- Process each selected category across the complete delivered sales dataset.
+- Preserve distinct order counts within categories.
+- Use the original Portuguese category name as the materialized document identifier.
+- Use $merge to prevent duplicate category summary documents.
+- Preserve untranslated category names where English translations are unavailable.
+- Assess missing categories and unmatched products separately.
+- Reconcile final merchandise sales, freight value and item counts against the validated sales base.
+
+### 10.4 Limitations
+
+Product counts are workload indicators and do not directly represent sales volume, aggregation memory consumption or execution duration.
+
+Successful execution of one category group does not guarantee successful execution of subsequent groups.
