@@ -1,0 +1,29 @@
+[{
+  "purchase_timestamp_validation": [
+    {
+      "_id": null,
+      "total_documents": 99441,
+      "earliest_purchase_timestamp": {
+        "$date": "2016-09-04T15:45:19.000Z"
+      },
+      "latest_purchase_timestamp": {
+        "$date": "2018-10-17T12:00:18.000Z"
+      },
+      "invalid_purchase_timestamps": 0
+    }
+  ],
+  "year_wise_distribution": [
+    {
+      "total_orders": 329,
+      "purchase_year": 2016
+    },
+    {
+      "total_orders": 45102,
+      "purchase_year": 2017
+    },
+    {
+      "total_orders": 54010,
+      "purchase_year": 2018
+    }
+  ]
+}]
