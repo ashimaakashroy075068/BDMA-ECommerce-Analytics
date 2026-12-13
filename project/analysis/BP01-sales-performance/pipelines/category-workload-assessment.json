@@ -1,0 +1,44 @@
+[
+  {
+    "$group": {
+      "_id": {
+        "$ifNull": [
+          "$product_category_name",
+          "Unknown Category"
+        ]
+      },
+      "product_count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "original_category": "$_id",
+      "product_count": 1,
+      "materialization_status": {
+        "$cond": [
+          {
+            "$in": [
+              "$_id",
+              [
+                "beleza_saude",
+                "brinquedos",
+                "perfumaria"
+              ]
+            ]
+          },
+          "Completed",
+          "Pending"
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "product_count": 1,
+      "original_category": 1
+    }
+  }
+]
