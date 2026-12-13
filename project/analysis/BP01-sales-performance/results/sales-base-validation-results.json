@@ -1,0 +1,20 @@
+[{
+  "total_documents": 110197,
+  "distinct_order_items": 110197,
+  "distinct_orders": 96478,
+  "duplicate_records": 0,
+  "total_merchandise_sales": {
+    "$numberDecimal": "13221498.11"
+  },
+  "total_freight_value": {
+    "$numberDecimal": "2198275.64"
+  },
+  "non_delivered_records": 0,
+  "invalid_purchase_timestamps": 0,
+  "combined_merchandise_and_freight": {
+    "$numberDecimal": "15419773.75"
+  },
+  "average_order_value": {
+    "$numberDecimal": "137.04"
+  }
+}]
