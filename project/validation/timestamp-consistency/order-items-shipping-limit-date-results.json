@@ -1,0 +1,32 @@
+[{
+  "shipping_limit_date_validation": [
+    {
+      "total_documents": 112650,
+      "earliest_shipping_limit_date": {
+        "$date": "2016-09-18T18:45:34.000Z"
+      },
+      "latest_shipping_limit_date": {
+        "$date": "2020-04-09T17:05:08.000Z"
+      },
+      "outside_expected_range": 4
+    }
+  ],
+  "year_wise_distribution": [
+    {
+      "total_items": 370,
+      "year": 2016
+    },
+    {
+      "total_items": 49765,
+      "year": 2017
+    },
+    {
+      "total_items": 62511,
+      "year": 2018
+    },
+    {
+      "total_items": 4,
+      "year": 2020
+    }
+  ]
+}]
