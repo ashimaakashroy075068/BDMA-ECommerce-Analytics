@@ -1,0 +1,57 @@
+[{
+  "_id": "beleza_saude",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1233131.72"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "178957.81"
+  },
+  "category_orders": 8647,
+  "category_items_sold": 9465,
+  "original_category": "beleza_saude",
+  "product_category": "health_beauty",
+  "category_average_order_value": {
+    "$numberDecimal": "142.61"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "9.3267"
+  }
+},
+{
+  "_id": "brinquedos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "471286.48"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "75774.58"
+  },
+  "category_orders": 3804,
+  "category_items_sold": 4030,
+  "original_category": "brinquedos",
+  "product_category": "toys",
+  "category_average_order_value": {
+    "$numberDecimal": "123.89"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "3.5645"
+  }
+},
+{
+  "_id": "perfumaria",
+  "category_merchandise_sales": {
+    "$numberDecimal": "390144.65"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "53026.98"
+  },
+  "category_orders": 3086,
+  "category_items_sold": 3340,
+  "original_category": "perfumaria",
+  "product_category": "perfumery",
+  "category_average_order_value": {
+    "$numberDecimal": "126.42"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "2.9508"
+  }
+}]
