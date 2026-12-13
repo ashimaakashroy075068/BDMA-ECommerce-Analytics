@@ -1,0 +1,10 @@
+[{
+  "total_payment_records": 103886,
+  "total_payment_value": {
+    "$numberDecimal": "16008872.12"
+  },
+  "average_payment_value": {
+    "$numberDecimal": "154.1003804169955528175115029936661"
+  },
+  "zero_value_payment_records": 9
+}]
