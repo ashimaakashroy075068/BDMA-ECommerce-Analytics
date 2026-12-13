@@ -3682,3 +3682,81 @@ No corrective actions are required for estimated delivery date consistency. All 
 **Final Validation Status: Completed with documented status-timestamp anomalies**
 
 **Milestone 5F.6: Completed**
+
+#### 7.3.7 Order Items Collection — Shipping Limit Date Validation
+
+**Validation Details**
+
+- Collection: `order_items`
+- Field Validated: `shipping_limit_date`
+- Expected Document Count: 112,650
+- Validated Document Count: 112,650
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Expected Date Range: 2016–2018 (UTC)
+- Validation Rule: Shipping deadlines outside the expected dataset period are flagged for investigation.
+
+**Aggregation Pipeline:** [order-items-shipping-limit-date.json](../validation/timestamp-consistency/order-items-shipping-limit-date.json)
+
+**Aggregation Results:** [order-items-shipping-limit-date-results.json](../validation/timestamp-consistency/order-items-shipping-limit-date-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---|
+| Total documents assessed | 112,650 |
+| Earliest shipping limit date | 2016-09-18T18:45:34.000Z |
+| Latest shipping limit date | 2020-04-09T17:05:08.000Z |
+| Dates within expected range | 112,646 |
+| Dates outside expected range | 4 |
+| Missing timestamps (previously validated) | 0 |
+| Range compliance rate | 99.996% |
+| Out-of-range occurrence rate | 0.004% |
+
+**Year-wise Distribution**
+
+| Calendar Year | Order Items | Percentage |
+|---|---:|---:|
+| 2016 | 370 | 0.328% |
+| 2017 | 49,765 | 44.177% |
+| 2018 | 62,511 | 55.491% |
+| 2019 | 0 | 0.000% |
+| 2020 | 4 | 0.004% |
+| **Total** | **112,650** | **100%** |
+
+**Data Quality Observations**
+
+- Four order item records contain shipping deadlines outside the expected dataset period.
+- All four out-of-range timestamps occur in 2020.
+- No shipping deadlines occur in 2019.
+- All year-wise document counts reconcile with the original collection document count.
+- The underlying causes of the out-of-range timestamps remain unverified.
+
+**Business Implications**
+
+- Unusually distant shipping deadlines may distort shipping lead time and deadline compliance metrics.
+- Appropriate eligibility filters are necessary for reliable shipping performance analysis.
+- Shipping limit dates represent deadlines rather than actual shipment timestamps.
+- These findings primarily support BP02 and BP05.
+
+**Proposed Corrective Actions**
+
+- Preserve all 112,650 original order item documents.
+- Flag the four out-of-range shipping deadlines for investigation.
+- Provisionally exclude affected records from shipping deadline-based performance calculations.
+- Investigate corresponding order timestamps during Milestone 5G.
+- Retain affected records for other eligible business analyses.
+- Finalize timestamp treatment decisions during Milestone 5F.9.
+
+**Validation Limitations**
+
+- The expected 2016–2018 date range is a screening criterion rather than a strict business constraint.
+- Out-of-range timestamps are not automatically classified as confirmed data errors.
+- Four affected order item records do not necessarily represent four distinct orders.
+- Comparisons against purchase, approval and carrier timestamps require cross-collection validation.
+- Actual shipping deadline compliance has not yet been assessed.
+- Year-wise shipping deadline counts do not represent annual sales growth.
+
+**Final Validation Status: Completed with four documented date-range anomalies**
+
+**Milestone 5F.7: Completed**
