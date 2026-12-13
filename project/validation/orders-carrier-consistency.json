@@ -1,0 +1,76 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "validation_status": {
+        "$switch": {
+          "branches": [
+            {
+              "case": {
+                "$and": [
+                  {
+                    "$eq": [
+                      { "$type": "$order_approved_at" },
+                      "missing"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      { "$type": "$order_delivered_carrier_date" },
+                      "missing"
+                    ]
+                  }
+                ]
+              },
+              "then": "Both Timestamps Missing"
+            },
+            {
+              "case": {
+                "$eq": [
+                  { "$type": "$order_approved_at" },
+                  "missing"
+                ]
+              },
+              "then": "Missing Approval Timestamp"
+            },
+            {
+              "case": {
+                "$eq": [
+                  { "$type": "$order_delivered_carrier_date" },
+                  "missing"
+                ]
+              },
+              "then": "Missing Carrier Timestamp"
+            },
+            {
+              "case": {
+                "$lt": [
+                  "$order_delivered_carrier_date",
+                  "$order_approved_at"
+                ]
+              },
+              "then": "Invalid Sequence"
+            }
+          ],
+          "default": "Valid Sequence"
+        }
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$validation_status",
+      "total_orders": { "$sum": 1 }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "validation_status": "$_id",
+      "total_orders": 1
+    }
+  },
+  {
+    "$sort": { "total_orders": -1 }
+  }
+]
