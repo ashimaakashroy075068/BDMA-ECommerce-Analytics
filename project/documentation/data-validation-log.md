@@ -3298,3 +3298,72 @@ No purchase timestamp range corrections are required. All original source docume
 **Final Validation Status: Passed**
 
 **Milestone 5F.1: Completed**
+
+#### 7.3.2 Orders Collection — Purchase and Approval Timestamp Consistency
+
+**Validation Details**
+
+- Collection: `orders`
+- Fields Validated: `order_purchase_timestamp`, `order_approved_at`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Validation Rule: Approval timestamp must be greater than or equal to the purchase timestamp.
+
+**Aggregation Pipeline:** [orders-approval-consistency.json](../validation/timestamp-consistency/orders-approval-consistency.json)
+
+**Aggregation Results:** [orders-approval-consistency-results.json](../validation/timestamp-consistency/orders-approval-consistency-results.json)
+
+**Validation Results**
+
+| Validation Status | Order Count | Percentage |
+|---|---:|---:|
+| Valid Sequence | 99,281 | 99.84% |
+| Invalid Sequence | 0 | 0.00% |
+| Missing Approval Timestamp | 160 | 0.16% |
+| **Total** | **99,441** | **100%** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Eligible timestamp comparisons | 99,281 |
+| Valid chronological sequences | 99,281 |
+| Invalid chronological sequences | 0 |
+| Missing approval timestamps | 160 |
+| Timestamp comparison eligibility | 99.84% |
+| Validity among eligible comparisons | 100% |
+
+**Data Quality Observations**
+
+- All available approval timestamps occur at or after their corresponding purchase timestamps.
+- No chronological violations were detected.
+- The missing approval timestamp count matches the previously completed BSON validation.
+- Missing timestamps are classified separately from invalid chronological sequences.
+- All validation category counts reconcile with the original collection document count.
+
+**Business Implications**
+
+- Eligible timestamps support order approval duration analysis.
+- The validated chronological relationship provides a foundation for order processing efficiency assessment.
+- These findings primarily support BP02 and BP05.
+
+**Corrective Actions**
+
+- Preserve all 99,441 original order documents.
+- Exclude the 160 orders with missing approval timestamps from calculations requiring approval timestamps.
+- Retain affected orders for other eligible business analyses.
+- Formalize timestamp treatment decisions during Milestone 5F.9.
+
+**Validation Limitations**
+
+- The reasons for missing approval timestamps remain unverified.
+- Chronological validity does not establish operational efficiency.
+- Approval duration has not yet been calculated.
+- Consistency with carrier and customer delivery timestamps remains subject to subsequent validation.
+
+**Final Validation Status: Passed with documented missing timestamps**
+
+**Milestone 5F.2: Completed**
