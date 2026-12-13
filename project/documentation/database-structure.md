@@ -150,7 +150,7 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 
 ### Phase 5 — Data Cleaning and Validation
 
-- [x] Initial formal data dictionary prepared
+- [x] Formal data dictionary prepared
 - [x] Comprehensive BSON data type validation completed
 - [x] Missing values assessed
 - [x] Duplicate records assessed
@@ -161,16 +161,17 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Product category translation coverage assessed
 - [x] Aggregate financial reconciliation performed — Discrepancy identified
 - [ ] Order-level financial reconciliation — Deferred
-- [ ] Required data-cleaning decisions consolidated
-- [ ] Data validation log completed
-- [ ] Dataset approved for business analysis
+- [x] Required data-cleaning decisions consolidated
+- [x] Data validation log completed
+- [x] Dataset conditionally approved for business analysis
 
-**Phase 5 Status: In Progress**
+**Phase 5 Status: Completed within revised scope**
 
 | Data Quality Indicator | Result |
 |---|---:|
 | Total collections | 8 |
 | Total source documents | 550,759 |
+| Source fields documented | 47 |
 | Missing field occurrences | 153,259 |
 | Optional blank string occurrences | 29 |
 | Explicit null values | 0 |
@@ -178,26 +179,27 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 | Numerical and categorical anomaly occurrences | 18 |
 | Missing timestamp occurrences | 4,908 |
 | Timestamp anomaly occurrences | 1,400 |
-| Products with available category translations | 32,328 |
-| Products with missing categories | 610 |
-| Products with unavailable translations | 13 |
 | Overall product translation coverage | 98.11% |
 | Category-level translation coverage | 97.26% |
-| Total merchandise value (BRL) | 13,591,643.70 |
-| Total freight value (BRL) | 2,251,909.54 |
-| Total customer payment value (BRL) | 16,008,872.12 |
 | Aggregate financial discrepancy (BRL) | 165,318.88 |
 | Relative financial discrepancy | 1.04% |
 | Source documents preserved | 550,759 |
+| Source document preservation rate | 100% |
 
-Missing timestamp and product category occurrences are included in the previously identified missing field occurrences.
+Non-destructive, metric-specific data treatment decisions have been approved and consolidated.
 
-Comprehensive cross-collection relationship validation and individual order-level financial reconciliation remain deferred due to aggregation execution time limitations and project timeline constraints.
+Comprehensive cross-collection relationship validation and individual order-level financial reconciliation remain deferred. The aggregate financial discrepancy remains unresolved.
 
-Aggregate financial reconciliation has identified an unresolved monetary discrepancy. Non-destructive financial treatment decisions have been adopted.
-
-All original source documents have been preserved.
+The dataset is conditionally approved for business analysis, subject to the documented limitations and analytical eligibility criteria.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5J — Final Data Quality Assessment and Documentation**
+### Phase 6 — Business Problem Analysis
+
+- [ ] BP01 — Sales and Product Performance
+- [ ] BP02 — Delivery and Operational Efficiency
+- [ ] BP03 — Customer Satisfaction and Reviews
+- [ ] BP04 — Customer Purchasing and Retention Behaviour
+- [ ] BP05 — Integrated Marketplace Performance
+
+**Phase 6 Status: Pending**
