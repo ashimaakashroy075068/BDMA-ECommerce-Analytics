@@ -3825,3 +3825,82 @@ No corrective actions are required for review timestamp consistency. All 99,224 
 **Final Validation Status: Passed**
 
 **Milestone 5F.8: Completed**
+
+### 7.4 Timestamp Anomaly Treatment Decisions
+
+#### 7.4.1 Treatment Strategy
+
+A non-destructive, metric-specific data treatment strategy has been adopted to preserve source data integrity while ensuring reliable business analysis.
+
+All original documents and timestamp values will be retained. Analytical eligibility filters will be applied through MongoDB aggregation pipelines wherever necessary.
+
+#### 7.4.2 Approved Treatment Decisions
+
+| Identified Issue | Occurrences | Treatment Decision |
+|---|---:|---|
+| Missing order approval timestamps | 160 | Exclude from metrics requiring approval timestamps |
+| Missing carrier handover timestamps | 1,783 | Exclude from metrics requiring carrier timestamps |
+| Missing customer delivery timestamps | 2,965 | Exclude from metrics requiring actual delivery timestamps |
+| Approval-to-carrier chronological violations | 1,359 | Exclude from approval-to-carrier duration calculations |
+| Carrier-to-customer chronological violations | 23 | Exclude from carrier-to-customer duration calculations |
+| Delivered orders with missing delivery timestamps | 8 | Exclude from delivery duration and on-time delivery calculations |
+| Canceled orders with available delivery timestamps | 6 | Exclude from delivered-order performance metrics |
+| Shipping deadlines outside the expected date range | 4 | Provisionally exclude from shipping deadline-based metrics and investigate during Milestone 5G |
+| Review timestamp chronological violations | 0 | No corrective action required |
+
+#### 7.4.3 Analytical Eligibility Rules
+
+| Business Metric | Eligibility Requirement |
+|---|---|
+| Purchase-to-approval duration | Both timestamps available and chronologically valid |
+| Approval-to-carrier duration | Both timestamps available and chronologically valid |
+| Carrier-to-customer duration | Delivered status, both timestamps available and chronologically valid |
+| Purchase-to-delivery duration | Delivered status, available delivery timestamp and valid chronological sequence |
+| Expected delivery lead time | Valid purchase and estimated delivery calendar dates |
+| On-time delivery rate | Delivered status, valid purchase-to-delivery sequence and available estimated delivery date |
+| Shipping deadline compliance | Valid shipping deadline and corresponding carrier timestamp, subject to cross-collection validation |
+| Review response duration | Valid review creation and answer timestamps |
+
+Actual and estimated delivery dates will be compared at calendar-day granularity using UTC for on-time delivery classification.
+
+#### 7.4.4 Preliminary Analytical Populations
+
+| Metric | Eligible Records |
+|---|---:|
+| Purchase-to-approval chronological comparisons | 99,281 |
+| Valid approval-to-carrier chronological comparisons | 96,285 |
+| Valid carrier-to-customer chronological comparisons | 96,452 |
+| Expected delivery lead time | 99,441 |
+| Delivered orders with valid purchase-to-delivery sequences | 96,470 |
+| Shipping deadlines within expected date range | 112,646 |
+| Review response duration | 99,224 |
+
+These populations represent preliminary timestamp eligibility. Additional status, relationship and business-specific filters may reduce the final analytical populations.
+
+#### 7.4.5 Data Preservation Summary
+
+| Metric | Result |
+|---|---:|
+| Total source documents | 550,759 |
+| Missing timestamp field occurrences | 4,908 |
+| Chronological violation occurrences | 1,382 |
+| Status-timestamp anomaly occurrences | 14 |
+| Shipping deadline range anomaly occurrences | 4 |
+| Total anomaly occurrences excluding missing fields | 1,400 |
+| Documents modified | 0 |
+| Documents deleted | 0 |
+| Documents preserved | 550,759 |
+
+#### 7.4.6 Treatment Limitations
+
+- Anomaly occurrences may overlap across validation rules.
+- Missing timestamp occurrences do not represent distinct affected orders.
+- Status-timestamp inconsistencies and out-of-range shipping deadlines remain investigation flags rather than confirmed source errors.
+- Missing timestamps will not be imputed.
+- The original source timezone remains unverified.
+- Cross-collection timestamp relationships require further validation.
+- Metric-specific exclusions must be documented alongside analytical results.
+
+**Final Treatment Strategy: Non-destructive, metric-specific analytical filtering**
+
+**Milestone 5F.9: Completed**
