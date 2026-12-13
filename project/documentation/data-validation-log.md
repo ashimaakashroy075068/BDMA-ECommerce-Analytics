@@ -3515,3 +3515,72 @@ Percentages are rounded independently.
 **Final Validation Status: Completed with documented chronological anomalies and missing timestamps**
 
 **Milestone 5F.4: Completed**
+
+#### 7.3.5 Orders Collection — Estimated Delivery Date Consistency
+
+**Validation Details**
+
+- Collection: `orders`
+- Fields Validated: `order_purchase_timestamp`, `order_estimated_delivery_date`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Validation Rule: Estimated delivery calendar date must be greater than or equal to the purchase calendar date.
+- Calendar Timezone: UTC
+
+**Aggregation Pipeline:** [orders-estimated-delivery-consistency.json](../validation/timestamp-consistency/orders-estimated-delivery-consistency.json)
+
+**Aggregation Results:** [orders-estimated-delivery-consistency-results.json](../validation/timestamp-consistency/orders-estimated-delivery-consistency-results.json)
+
+**Validation Results**
+
+| Validation Status | Order Count | Percentage |
+|---|---:|---:|
+| Valid Sequence | 99,441 | 100% |
+| Invalid Sequence | 0 | 0% |
+| **Total** | **99,441** | **100%** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Eligible timestamp comparisons | 99,441 |
+| Valid chronological sequences | 99,441 |
+| Invalid chronological sequences | 0 |
+| Missing purchase timestamps (previously validated) | 0 |
+| Missing estimated delivery dates (previously validated) | 0 |
+| Timestamp comparison eligibility | 100% |
+| Validity among eligible comparisons | 100% |
+
+**Data Quality Observations**
+
+- All estimated delivery calendar dates occur on or after their corresponding purchase calendar dates.
+- No chronological violations were detected.
+- Calendar date comparisons were performed using the `$dateTrunc` aggregation operator.
+- Same-day estimated deliveries are considered valid.
+- All validation results reconcile with the original collection document count.
+
+**Business Implications**
+
+- Validated timestamps support expected delivery lead time calculations.
+- The results provide a foundation for subsequent delivery performance analysis.
+- Estimated delivery dates can be used as reference dates when assessing actual delivery performance, subject to actual delivery timestamp eligibility.
+- These findings primarily support BP02 and BP05.
+
+**Corrective Actions**
+
+No corrective actions are required for estimated delivery date consistency. All 99,441 original order documents have been preserved.
+
+**Validation Limitations**
+
+- The original source timezone remains unverified.
+- Calendar date comparisons are based on stored UTC BSON dates.
+- Chronological validity does not establish the accuracy of estimated delivery dates.
+- Actual delivery delays and on-time delivery performance have not yet been assessed.
+- Purchase-to-customer delivery timestamp consistency requires separate validation.
+
+**Final Validation Status: Passed**
+
+**Milestone 5F.5: Completed**
