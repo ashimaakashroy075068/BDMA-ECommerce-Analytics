@@ -1,0 +1,57 @@
+[{
+  "_id": "informatica_acessorios",
+  "category_merchandise_sales": {
+    "$numberDecimal": "888724.61"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "143999.16"
+  },
+  "category_orders": 6530,
+  "category_items_sold": 7644,
+  "original_category": "informatica_acessorios",
+  "product_category": "computers_accessories",
+  "category_average_order_value": {
+    "$numberDecimal": "136.10"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "6.7218"
+  }
+},
+{
+  "_id": "moveis_decoracao",
+  "category_merchandise_sales": {
+    "$numberDecimal": "711927.69"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "168402.23"
+  },
+  "category_orders": 6307,
+  "category_items_sold": 8160,
+  "original_category": "moveis_decoracao",
+  "product_category": "furniture_decor",
+  "category_average_order_value": {
+    "$numberDecimal": "112.88"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "5.3846"
+  }
+},
+{
+  "_id": "automotivo",
+  "category_merchandise_sales": {
+    "$numberDecimal": "578966.65"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "90488.10"
+  },
+  "category_orders": 3810,
+  "category_items_sold": 4140,
+  "original_category": "automotivo",
+  "product_category": "auto",
+  "category_average_order_value": {
+    "$numberDecimal": "151.96"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "4.3790"
+  }
+}]
