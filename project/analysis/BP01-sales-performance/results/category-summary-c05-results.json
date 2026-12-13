@@ -1,0 +1,57 @@
+[{
+  "_id": "relogios_presentes",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1166176.98"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "98156.14"
+  },
+  "category_orders": 5495,
+  "category_items_sold": 5859,
+  "original_category": "relogios_presentes",
+  "product_category": "watches_gifts",
+  "category_average_order_value": {
+    "$numberDecimal": "212.23"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "8.8203"
+  }
+},
+{
+  "_id": "cama_mesa_banho",
+  "category_merchandise_sales": {
+    "$numberDecimal": "1023434.76"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "201774.50"
+  },
+  "category_orders": 9272,
+  "category_items_sold": 10953,
+  "original_category": "cama_mesa_banho",
+  "product_category": "bed_bath_table",
+  "category_average_order_value": {
+    "$numberDecimal": "110.38"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "7.7407"
+  }
+},
+{
+  "_id": "telefonia",
+  "category_merchandise_sales": {
+    "$numberDecimal": "309860.23"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "69342.39"
+  },
+  "category_orders": 4093,
+  "category_items_sold": 4430,
+  "original_category": "telefonia",
+  "product_category": "telephony",
+  "category_average_order_value": {
+    "$numberDecimal": "75.70"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "2.3436"
+  }
+}]
