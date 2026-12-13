@@ -103,3 +103,68 @@ The collection is a materialized analytical snapshot and does not automatically 
 - [ ] Validate enriched sales analytical collection.
 - [ ] Execute consolidated product category analysis.
 - [ ] Document final business findings and recommendations.
+
+## 5. Category Summary Analytical Collection
+
+### 5.1 Collection Overview
+
+| Parameter | Description |
+|---|---|
+| Collection name | analytics_category_summary |
+| Source collections | products, analytics_sales_base, product_category_translation |
+| Granularity | One document per processed product category |
+| Primary identifier | Original Portuguese category name |
+| Materialization operator | $merge |
+| Implementation status | Partially implemented |
+| Initial documents | 3 |
+
+### 5.2 Category Group C01
+
+The initial multi-category materialization was successfully executed for the following categories:
+
+- beleza_saude (health_beauty)
+- brinquedos (toys)
+- perfumaria (perfumery)
+
+### 5.3 Consolidated C01 Results
+
+| Metric | Actual result |
+|---|---:|
+| Categories processed | 3 |
+| Merchandise sales (BRL) | 2,094,562.85 |
+| Freight value (BRL) | 307,759.37 |
+| Items sold | 16,835 |
+| Category-order combinations | 15,537 |
+| Merchandise sales coverage | 15.84% |
+| Item volume coverage | 15.28% |
+
+### 5.4 Control Category Validation
+
+All six numerical metrics for health_beauty matched the previously executed single-category diagnostic.
+
+This establishes reproducibility of the control category results under the multi-category materialization methodology.
+
+### 5.5 Implementation Limitations
+
+- The collection currently contains only three processed categories.
+- Full dataset reconciliation remains pending.
+- Missing categories and unmatched products require separate assessment.
+- Category-order counts are not additive across categories.
+- The proposed analytics_sales_enriched collection has been discontinued due to resource limitations.
+- The category summary represents a materialized analytical snapshot and does not automatically refresh when source records change.
+
+### 5.6 Reproducibility
+
+- Pipeline: [category-summary-c01.json](../analysis/BP01-sales-performance/pipelines/category-summary-c01.json)
+- Results: [category-summary-c01-results.json](../analysis/BP01-sales-performance/results/category-summary-c01-results.json)
+
+### 5.7 Implementation Status
+
+- [x] Single-category diagnostic
+- [x] Multi-category materialization feasibility test
+- [x] Initial category summary collection creation
+- [x] Control category reconciliation
+- [ ] Remaining category materialization
+- [ ] Missing-category and unmatched-product assessment
+- [ ] Consolidated financial and item-count reconciliation
+- [ ] Final analytical collection approval
