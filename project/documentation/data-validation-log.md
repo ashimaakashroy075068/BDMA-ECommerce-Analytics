@@ -4146,3 +4146,74 @@ The validation was performed using a read-only aggregation pipeline in MongoDB C
 **Final Validation Status: Completed with documented missing categories and translation gaps**
 
 **Milestone 5H.1: Completed**
+
+### 9.4 Product Category Translation Treatment Decisions
+
+#### 9.4.1 Approved Treatment Strategy
+
+A non-destructive analytical treatment strategy has been adopted to preserve original product categories while supporting consistent category-level business analysis.
+
+| Translation Status | Products | Treatment Decision |
+|---|---:|---|
+| Translation Available | 32,328 | Use existing English category translations |
+| Missing Category | 610 | Assign Unknown Category as a derived analytical label |
+| Translation Unavailable | 13 | Retain original Portuguese category names |
+| Multiple Translations | 0 | No corrective action required |
+
+#### 9.4.2 Analytical Guidelines
+
+- Preserve all original product documents and category values.
+- Generate analytical category labels dynamically through aggregation pipelines.
+- Include missing categories as a separate analytical group.
+- Retain untranslated categories as distinct categories.
+- Do not exclude products solely because category translations are unavailable.
+- Do not introduce unverified translations into the original translation collection.
+- Apply consistent category labels across business analysis and dashboard visualizations.
+
+### 9.5 Consolidated Product Category Translation Assessment
+
+#### 9.5.1 Consolidated Quality Indicators
+
+| Metric | Result |
+|---|---:|
+| Total products assessed | 32,951 |
+| Products with populated categories | 32,341 |
+| Products with available translations | 32,328 |
+| Products with missing categories | 610 |
+| Products with unavailable translations | 13 |
+| Distinct populated categories | 73 |
+| Translated categories | 71 |
+| Untranslated categories | 2 |
+| Multiple translation matches | 0 |
+| Overall product translation coverage | 98.11% |
+| Category-level translation coverage | 97.26% |
+| Translation coverage among categorized products | 99.96% |
+| Product documents modified | 0 |
+| Product documents deleted | 0 |
+| Product documents preserved | 32,951 |
+| Product document preservation rate | 100% |
+
+#### 9.5.2 Business Implications
+
+The available category translations provide a foundation for English-language category analysis under BP01, BP03 and BP05.
+
+The approved analytical treatment strategy ensures that missing categories and unavailable translations do not independently cause products to be excluded from business analysis.
+
+#### 9.5.3 Validation Limitations
+
+- Translation availability does not establish linguistic accuracy.
+- Product-level coverage does not represent sales-weighted or order-weighted coverage.
+- Other cross-collection relationships remain unverified.
+- Final analytical coverage depends on successful collection joins and business-specific eligibility filters.
+
+#### 9.5.4 Milestone Completion
+
+Product category translation coverage validation has been completed using an optimized MongoDB aggregation pipeline.
+
+All identified missing categories and translation gaps have been documented, and non-destructive treatment decisions have been approved.
+
+**Final Validation Status: Completed with documented missing categories and translation gaps**
+
+**Milestone 5H — Product Category Translation Coverage: Completed**
+
+**Next Milestone: 5I — Financial Reconciliation**
