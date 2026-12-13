@@ -1,0 +1,18 @@
+[{
+  "category_merchandise_sales": {
+    "$numberDecimal": "1233131.72"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "178957.81"
+  },
+  "category_orders": 8647,
+  "category_items_sold": 9465,
+  "original_category": "beleza_saude",
+  "product_category": "health_beauty",
+  "category_average_order_value": {
+    "$numberDecimal": "142.61"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "9.3267"
+  }
+}]
