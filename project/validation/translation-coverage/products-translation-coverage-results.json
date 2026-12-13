@@ -1,0 +1,31 @@
+[{
+  "coverage_summary": [
+    {
+      "_id": "Translation Available",
+      "total_category_groups": 71,
+      "total_products": 32328
+    },
+    {
+      "_id": "Missing Category",
+      "total_category_groups": 1,
+      "total_products": 610
+    },
+    {
+      "_id": "Translation Unavailable",
+      "total_category_groups": 2,
+      "total_products": 13
+    }
+  ],
+  "untranslated_categories": [
+    {
+      "total_products": 10,
+      "category": "portateis_cozinha_e_preparadores_de_alimentos",
+      "translation_status": "Translation Unavailable"
+    },
+    {
+      "total_products": 3,
+      "category": "pc_gamer",
+      "translation_status": "Translation Unavailable"
+    }
+  ]
+}]
