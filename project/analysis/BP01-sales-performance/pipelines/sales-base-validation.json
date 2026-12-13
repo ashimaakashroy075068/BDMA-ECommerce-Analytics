@@ -1,0 +1,129 @@
+[
+  {
+    "$group": {
+      "_id": {
+        "order_id": "$order_id",
+        "order_item_id": "$order_item_id"
+      },
+      "record_count": {
+        "$sum": 1
+      },
+      "merchandise_sales": {
+        "$sum": "$price"
+      },
+      "freight_value": {
+        "$sum": "$freight_value"
+      },
+      "non_delivered_records": {
+        "$sum": {
+          "$cond": [
+            { "$eq": ["$order_status", "delivered"] },
+            0,
+            1
+          ]
+        }
+      },
+      "invalid_purchase_timestamps": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                { "$type": "$order_purchase_timestamp" },
+                "date"
+              ]
+            },
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$_id.order_id",
+      "total_documents": {
+        "$sum": "$record_count"
+      },
+      "distinct_order_items": {
+        "$sum": 1
+      },
+      "duplicate_records": {
+        "$sum": {
+          "$subtract": ["$record_count", 1]
+        }
+      },
+      "merchandise_sales": {
+        "$sum": "$merchandise_sales"
+      },
+      "freight_value": {
+        "$sum": "$freight_value"
+      },
+      "non_delivered_records": {
+        "$sum": "$non_delivered_records"
+      },
+      "invalid_purchase_timestamps": {
+        "$sum": "$invalid_purchase_timestamps"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "total_documents": {
+        "$sum": "$total_documents"
+      },
+      "distinct_order_items": {
+        "$sum": "$distinct_order_items"
+      },
+      "distinct_orders": {
+        "$sum": 1
+      },
+      "duplicate_records": {
+        "$sum": "$duplicate_records"
+      },
+      "total_merchandise_sales": {
+        "$sum": "$merchandise_sales"
+      },
+      "total_freight_value": {
+        "$sum": "$freight_value"
+      },
+      "non_delivered_records": {
+        "$sum": "$non_delivered_records"
+      },
+      "invalid_purchase_timestamps": {
+        "$sum": "$invalid_purchase_timestamps"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "total_documents": 1,
+      "distinct_order_items": 1,
+      "distinct_orders": 1,
+      "duplicate_records": 1,
+      "total_merchandise_sales": 1,
+      "total_freight_value": 1,
+      "combined_merchandise_and_freight": {
+        "$add": [
+          "$total_merchandise_sales",
+          "$total_freight_value"
+        ]
+      },
+      "average_order_value": {
+        "$round": [
+          {
+            "$divide": [
+              "$total_merchandise_sales",
+              "$distinct_orders"
+            ]
+          },
+          2
+        ]
+      },
+      "non_delivered_records": 1,
+      "invalid_purchase_timestamps": 1
+    }
+  }
+]
