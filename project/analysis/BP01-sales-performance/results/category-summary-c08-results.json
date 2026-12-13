@@ -1,0 +1,19 @@
+[{
+  "_id": "Unknown Category",
+  "category_merchandise_sales": {
+    "$numberDecimal": "170726.63"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "26969.06"
+  },
+  "category_orders": 1392,
+  "category_items_sold": 1537,
+  "original_category": null,
+  "product_category": "Unknown Category",
+  "category_average_order_value": {
+    "$numberDecimal": "122.65"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.2913"
+  }
+}]
