@@ -1,0 +1,24 @@
+[{
+  "sales_kpis": [
+    {
+      "total_merchandise_sales": {
+        "$numberDecimal": "13221498.11"
+      },
+      "total_freight_value": {
+        "$numberDecimal": "2198275.64"
+      },
+      "total_completed_orders": 96478,
+      "total_items_sold": 110197,
+      "average_order_value": {
+        "$numberDecimal": "137.04"
+      }
+    }
+  ],
+  "join_coverage": [
+    {
+      "_id": 1,
+      "distinct_orders": 98666,
+      "item_records": 112650
+    }
+  ]
+}]
