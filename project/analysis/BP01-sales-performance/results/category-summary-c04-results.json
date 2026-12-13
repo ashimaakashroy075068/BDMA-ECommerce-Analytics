@@ -1,0 +1,133 @@
+[{
+  "_id": "cool_stuff",
+  "category_merchandise_sales": {
+    "$numberDecimal": "610204.10"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "81476.79"
+  },
+  "category_orders": 3559,
+  "category_items_sold": 3718,
+  "original_category": "cool_stuff",
+  "product_category": "cool_stuff",
+  "category_average_order_value": {
+    "$numberDecimal": "171.45"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "4.6152"
+  }
+},
+{
+  "_id": "ferramentas_jardim",
+  "category_merchandise_sales": {
+    "$numberDecimal": "470495.28"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "96650.40"
+  },
+  "category_orders": 3448,
+  "category_items_sold": 4268,
+  "original_category": "ferramentas_jardim",
+  "product_category": "garden_tools",
+  "category_average_order_value": {
+    "$numberDecimal": "136.45"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "3.5586"
+  }
+},
+{
+  "_id": "bebes",
+  "category_merchandise_sales": {
+    "$numberDecimal": "400421.84"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "66305.81"
+  },
+  "category_orders": 2809,
+  "category_items_sold": 2982,
+  "original_category": "bebes",
+  "product_category": "baby",
+  "category_average_order_value": {
+    "$numberDecimal": "142.55"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "3.0286"
+  }
+},
+{
+  "_id": "papelaria",
+  "category_merchandise_sales": {
+    "$numberDecimal": "223788.69"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "45786.36"
+  },
+  "category_orders": 2264,
+  "category_items_sold": 2466,
+  "original_category": "papelaria",
+  "product_category": "stationery",
+  "category_average_order_value": {
+    "$numberDecimal": "98.85"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.6926"
+  }
+},
+{
+  "_id": "pet_shop",
+  "category_merchandise_sales": {
+    "$numberDecimal": "211695.64"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "38918.56"
+  },
+  "category_orders": 1688,
+  "category_items_sold": 1924,
+  "original_category": "pet_shop",
+  "product_category": "pet_shop",
+  "category_average_order_value": {
+    "$numberDecimal": "125.41"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.6011"
+  }
+},
+{
+  "_id": "eletronicos",
+  "category_merchandise_sales": {
+    "$numberDecimal": "155043.93"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "45679.16"
+  },
+  "category_orders": 2517,
+  "category_items_sold": 2729,
+  "original_category": "eletronicos",
+  "product_category": "electronics",
+  "category_average_order_value": {
+    "$numberDecimal": "61.60"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.1727"
+  }
+},
+{
+  "_id": "fashion_bolsas_e_acessorios",
+  "category_merchandise_sales": {
+    "$numberDecimal": "149329.39"
+  },
+  "category_freight_value": {
+    "$numberDecimal": "30558.90"
+  },
+  "category_orders": 1820,
+  "category_items_sold": 1985,
+  "original_category": "fashion_bolsas_e_acessorios",
+  "product_category": "fashion_bags_accessories",
+  "category_average_order_value": {
+    "$numberDecimal": "82.05"
+  },
+  "sales_contribution_percentage": {
+    "$numberDecimal": "1.1294"
+  }
+}]
