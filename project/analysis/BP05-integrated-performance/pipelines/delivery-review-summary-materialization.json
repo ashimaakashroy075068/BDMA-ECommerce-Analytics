@@ -1,0 +1,193 @@
+[
+  {
+    "$match": {
+      "order_status": "delivered",
+      "order_delivered_customer_date": {
+        "$type": "date"
+      },
+      "order_estimated_delivery_date": {
+        "$type": "date"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "order_id": 1,
+      "delivery_status": {
+        "$cond": [
+          {
+            "$lte": [
+              {
+                "$dateTrunc": {
+                  "date": "$order_delivered_customer_date",
+                  "unit": "day",
+                  "timezone": "UTC"
+                }
+              },
+              {
+                "$dateTrunc": {
+                  "date": "$order_estimated_delivery_date",
+                  "unit": "day",
+                  "timezone": "UTC"
+                }
+              }
+            ]
+          },
+          "On-Time Delivery",
+          "Late Delivery"
+        ]
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "order_reviews",
+      "localField": "order_id",
+      "foreignField": "order_id",
+      "as": "matched_reviews"
+    }
+  },
+  {
+    "$project": {
+      "delivery_status": 1,
+      "review_count": {
+        "$size": "$matched_reviews"
+      },
+      "order_average_review_score": {
+        "$avg": "$matched_reviews.review_score"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$delivery_status",
+      "total_orders": {
+        "$sum": 1
+      },
+      "reviewed_orders": {
+        "$sum": {
+          "$cond": [
+            {
+              "$gt": ["$review_count", 0]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "orders_without_reviews": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": ["$review_count", 0]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "total_review_records": {
+        "$sum": "$review_count"
+      },
+      "multiple_review_orders": {
+        "$sum": {
+          "$cond": [
+            {
+              "$gt": ["$review_count", 1]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "average_review_score": {
+        "$avg": "$order_average_review_score"
+      },
+      "negative_reviewed_orders": {
+        "$sum": {
+          "$cond": [
+            {
+              "$and": [
+                {
+                  "$gt": ["$review_count", 0]
+                },
+                {
+                  "$lte": [
+                    "$order_average_review_score",
+                    2
+                  ]
+                }
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 1,
+      "delivery_status": "$_id",
+      "total_orders": 1,
+      "reviewed_orders": 1,
+      "orders_without_reviews": 1,
+      "total_review_records": 1,
+      "multiple_review_orders": 1,
+      "negative_reviewed_orders": 1,
+      "average_review_score": {
+        "$round": ["$average_review_score", 4]
+      },
+      "review_matching_coverage": {
+        "$round": [
+          {
+            "$multiply": [
+              {
+                "$divide": [
+                  "$reviewed_orders",
+                  "$total_orders"
+                ]
+              },
+              100
+            ]
+          },
+          4
+        ]
+      },
+      "negative_review_rate": {
+        "$cond": [
+          {
+            "$gt": ["$reviewed_orders", 0]
+          },
+          {
+            "$round": [
+              {
+                "$multiply": [
+                  {
+                    "$divide": [
+                      "$negative_reviewed_orders",
+                      "$reviewed_orders"
+                    ]
+                  },
+                  100
+                ]
+              },
+              4
+            ]
+          },
+          null
+        ]
+      }
+    }
+  },
+  {
+    "$merge": {
+      "into": "analytics_delivery_review_summary",
+      "on": "_id",
+      "whenMatched": "replace",
+      "whenNotMatched": "insert"
+    }
+  }
+]
