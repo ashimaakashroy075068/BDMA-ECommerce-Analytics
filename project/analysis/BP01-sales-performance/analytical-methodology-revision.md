@@ -59,3 +59,48 @@ Materialization is expected to reduce repeated computational work but requires a
 - [ ] Create enriched sales analytical collection.
 - [ ] Execute consolidated product category analysis.
 - [ ] Document final findings and recommendations.
+
+## 9. Resource-Constrained Methodology Revision
+
+The sales base analytical collection was successfully created and validated with 110,197 delivered order-item records.
+
+However, subsequent item-level product enrichment encountered execution timeouts. A product-level grouping diagnostic also exceeded the aggregation memory limit.
+
+The Allow Disk Use option was unavailable in the current MongoDB Compass environment.
+
+### 9.1 Revised Architecture
+
+The proposed analytics_sales_enriched collection has been discontinued.
+
+The revised methodology will:
+
+- Retain the validated analytics_sales_base collection.
+- Reverse the lookup direction from products to analytics_sales_base.
+- Use an ascending, non-unique index on analytics_sales_base.product_id.
+- Reduce the scope of memory-intensive grouping operations.
+- Calculate distinct order counts within each product category.
+- Materialize compact category-level analytical summaries.
+- Preserve all original source collections.
+
+### 9.2 Proof of Concept
+
+A category-specific diagnostic was successfully executed for beleza_saude (health_beauty).
+
+The diagnostic returned:
+
+- Merchandise sales: BRL 1,233,131.72
+- Freight value: BRL 178,957.81
+- Distinct category orders: 8,647
+- Items sold: 9,465
+- Category average order value: BRL 142.61
+- Sales contribution: 9.3267%
+
+The calculated average order value and sales contribution were independently verified.
+
+### 9.3 Limitations
+
+Successful execution for one category does not establish execution feasibility for all categories.
+
+Complete financial reconciliation, unmatched product assessment and missing-category treatment remain pending.
+
+The compact category summary collection will be approved only after consolidated validation.
