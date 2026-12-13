@@ -215,7 +215,7 @@ for all contribution percentages.
 
 ## 10. Dashboard Screenshot
 
-![BP01 Sales and Product Performance Dashboard](screenshots/BP01-Dashboard.webp)
+![BP01 Sales and Product Performance Dashboard](screenshots/BP01-Dashboard.png)
 
 ## 11. Completion Status
 
