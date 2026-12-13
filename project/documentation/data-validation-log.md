@@ -3904,3 +3904,104 @@ These populations represent preliminary timestamp eligibility. Additional status
 **Final Treatment Strategy: Non-destructive, metric-specific analytical filtering**
 
 **Milestone 5F.9: Completed**
+
+### 7.5 Consolidated Timestamp Consistency Assessment
+
+#### 7.5.1 Validation Coverage
+
+| Collection | Documents | Timestamp Fields | Field Occurrences | Missing | Populated |
+|---|---:|---:|---:|---:|---:|
+| orders | 99,441 | 5 | 497,205 | 4,908 | 492,297 |
+| order_items | 112,650 | 1 | 112,650 | 0 | 112,650 |
+| order_reviews | 99,224 | 2 | 198,448 | 0 | 198,448 |
+| **Total** | **311,315** | **8** | **808,303** | **4,908** | **803,395** |
+
+All three timestamp-bearing collections have been assessed. The remaining five collections contain no source timestamp fields.
+
+#### 7.5.2 Consolidated Validation Results
+
+| Validation Rule | Eligible Assessments | Valid | Anomalies | Ineligible |
+|---|---:|---:|---:|---:|
+| Purchase timestamp range | 99,441 | 99,441 | 0 | 0 |
+| Purchase-to-approval consistency | 99,281 | 99,281 | 0 | 160 |
+| Approval-to-carrier consistency | 97,644 | 96,285 | 1,359 | 1,797 |
+| Carrier-to-customer consistency | 96,475 | 96,452 | 23 | 2,966 |
+| Estimated delivery date consistency | 99,441 | 99,441 | 0 | 0 |
+| Status-timestamp consistency | 99,441 | 99,427 | 14 | 0 |
+| Purchase-to-delivery consistency | 96,476 | 96,476 | 0 | 2,965 |
+| Shipping limit date range | 112,650 | 112,646 | 4 | 0 |
+| Review timestamp consistency | 99,224 | 99,224 | 0 | 0 |
+| **Total** | **900,073** | **898,673** | **1,400** | **7,888** |
+
+The nine validation rules were executed through eight aggregation pipelines. Assessment counts represent repeated rule-level evaluations rather than distinct documents.
+
+#### 7.5.3 Consolidated Quality Indicators
+
+| Metric | Result |
+|---|---:|
+| Applicable collections validated | 3 of 3 |
+| Documents covered | 311,315 |
+| Timestamp fields covered | 8 of 8 |
+| Timestamp field occurrences | 808,303 |
+| Populated timestamp occurrences | 803,395 |
+| Missing timestamp occurrences | 4,908 |
+| Timestamp completeness rate | 99.39% |
+| Total rule-level assessments | 907,961 |
+| Eligible rule-level assessments | 900,073 |
+| Assessments satisfying validation rules | 898,673 |
+| Anomaly occurrences | 1,400 |
+| Rule compliance among eligible assessments | 99.84% |
+
+#### 7.5.4 Consolidated Anomaly Summary
+
+| Anomaly Category | Occurrences |
+|---|---:|
+| Chronological violations | 1,382 |
+| Status-timestamp inconsistencies | 14 |
+| Shipping deadline range anomalies | 4 |
+| **Total** | **1,400** |
+
+Anomaly occurrences may overlap across validation rules and must not be interpreted as distinct affected documents.
+
+Missing timestamp field occurrences were previously documented during missing value assessment and are not additional missing values.
+
+#### 7.5.5 Approved Treatment Strategy
+
+- Preserve all original source documents and timestamp values.
+- Apply metric-specific eligibility filters during business analysis.
+- Exclude invalid chronological sequences from corresponding duration calculations.
+- Exclude orders without required timestamps from applicable delivery performance metrics.
+- Provisionally exclude four out-of-range shipping deadlines from deadline-based metrics.
+- Investigate cross-collection timestamp relationships during Milestone 5G.
+- Avoid arbitrary timestamp imputation or modification.
+
+#### 7.5.6 Data Preservation Summary
+
+| Metric | Result |
+|---|---:|
+| Original dataset documents | 550,759 |
+| Documents modified | 0 |
+| Documents deleted | 0 |
+| Documents preserved | 550,759 |
+| Source document preservation rate | 100% |
+
+#### 7.5.7 Validation Limitations
+
+- Timestamp consistency does not establish absolute timestamp accuracy.
+- The original source timezone remains unverified.
+- Anomaly counts may overlap across validation rules.
+- Rule-level compliance is not equivalent to document-level validity.
+- Cross-collection timestamp relationships remain subject to validation.
+- Final analytical populations depend on metric-specific eligibility requirements.
+
+#### 7.5.8 Milestone Completion
+
+Timestamp consistency validation has been completed across all three applicable collections using MongoDB Compass.
+
+All identified missing timestamps, chronological violations, status-timestamp inconsistencies and date-range anomalies have been documented. Non-destructive treatment decisions have been approved.
+
+**Final Validation Status: Completed with documented missing timestamps and anomalies**
+
+**Milestone 5F — Timestamp Consistency Validation: Completed**
+
+**Next Milestone: 5G — Cross-Collection Relationship Validation**
