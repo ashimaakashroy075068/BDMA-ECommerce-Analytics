@@ -1,0 +1,82 @@
+[
+  {
+    "$group": {
+      "_id": "$order_id",
+      "merchandise_value": { "$sum": "$price" },
+      "freight_value": { "$sum": "$freight_value" },
+      "item_count": { "$sum": 1 }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "orders",
+      "localField": "_id",
+      "foreignField": "order_id",
+      "as": "matched_order"
+    }
+  },
+  {
+    "$set": {
+      "match_count": { "$size": "$matched_order" },
+      "order_status": {
+        "$arrayElemAt": ["$matched_order.order_status", 0]
+      },
+      "purchase_timestamp": {
+        "$arrayElemAt": [
+          "$matched_order.order_purchase_timestamp",
+          0
+        ]
+      }
+    }
+  },
+  {
+    "$match": {
+      "match_count": 1,
+      "order_status": "delivered",
+      "purchase_timestamp": { "$type": "date" }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "$dateToString": {
+          "format": "%Y-%m",
+          "date": "$purchase_timestamp",
+          "timezone": "UTC"
+        }
+      },
+      "monthly_merchandise_sales": {
+        "$sum": "$merchandise_value"
+      },
+      "monthly_freight_value": {
+        "$sum": "$freight_value"
+      },
+      "monthly_completed_orders": { "$sum": 1 },
+      "monthly_items_sold": { "$sum": "$item_count" }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "month": "$_id",
+      "monthly_merchandise_sales": 1,
+      "monthly_freight_value": 1,
+      "monthly_completed_orders": 1,
+      "monthly_items_sold": 1,
+      "monthly_average_order_value": {
+        "$round": [
+          {
+            "$divide": [
+              "$monthly_merchandise_sales",
+              "$monthly_completed_orders"
+            ]
+          },
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$sort": { "month": 1 }
+  }
+]
