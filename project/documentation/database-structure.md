@@ -159,8 +159,9 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 - [x] Timestamp consistency validated
 - [ ] Collection relationships validated — Deferred
 - [x] Product category translation coverage assessed
-- [ ] Financial reconciliation performed
-- [ ] Required data-cleaning decisions documented
+- [x] Aggregate financial reconciliation performed — Discrepancy identified
+- [ ] Order-level financial reconciliation — Deferred
+- [ ] Required data-cleaning decisions consolidated
 - [ ] Data validation log completed
 - [ ] Dataset approved for business analysis
 
@@ -182,16 +183,21 @@ MongoDB Atlas credentials, database passwords and connection strings will not be
 | Products with unavailable translations | 13 |
 | Overall product translation coverage | 98.11% |
 | Category-level translation coverage | 97.26% |
+| Total merchandise value (BRL) | 13,591,643.70 |
+| Total freight value (BRL) | 2,251,909.54 |
+| Total customer payment value (BRL) | 16,008,872.12 |
+| Aggregate financial discrepancy (BRL) | 165,318.88 |
+| Relative financial discrepancy | 1.04% |
 | Source documents preserved | 550,759 |
 
 Missing timestamp and product category occurrences are included in the previously identified missing field occurrences.
 
-Comprehensive cross-collection relationship validation remains deferred due to aggregation execution time limitations and project timeline constraints.
+Comprehensive cross-collection relationship validation and individual order-level financial reconciliation remain deferred due to aggregation execution time limitations and project timeline constraints.
 
-Product category translation coverage has been successfully validated using an optimized aggregation pipeline.
+Aggregate financial reconciliation has identified an unresolved monetary discrepancy. Non-destructive financial treatment decisions have been adopted.
 
-Non-destructive, metric-specific treatment decisions have been approved. All original source documents have been preserved.
+All original source documents have been preserved.
 
 Refer to the [Data Dictionary](data-dictionary.md) and [Data Validation Log](data-validation-log.md) for detailed findings.
 
-**Next Milestone: 5I — Financial Reconciliation**
+**Next Milestone: 5J — Final Data Quality Assessment and Documentation**
