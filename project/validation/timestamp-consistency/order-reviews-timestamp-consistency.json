@@ -1,0 +1,35 @@
+[
+  {
+    "$project": {
+      "_id": 0,
+      "validation_status": {
+        "$cond": [
+          {
+            "$lt": [
+              "$review_answer_timestamp",
+              "$review_creation_date"
+            ]
+          },
+          "Invalid Sequence",
+          "Valid Sequence"
+        ]
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$validation_status",
+      "total_reviews": { "$sum": 1 }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "validation_status": "$_id",
+      "total_reviews": 1
+    }
+  },
+  {
+    "$sort": { "total_reviews": -1 }
+  }
+]
