@@ -4293,3 +4293,69 @@ All monetary values are expressed in Brazilian Reais (BRL). Decimal128 data type
 **Final Validation Status: Merchandise and freight value assessment completed successfully**
 
 **Milestone 5I.1: Completed**
+
+#### 10.3.2 Order Payments Collection — Customer Payment Value Assessment
+
+**Validation Details**
+
+- Collection: `order_payments`
+- Field Assessed: `payment_value`
+- Expected Document Count: 103,886
+- Validated Document Count: 103,886
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Monetary Data Type: Decimal128
+- Currency: BRL
+
+**Aggregation Pipeline:** [order-payments-financial-summary.json](../validation/financial-reconciliation/order-payments-financial-summary.json)
+
+**Aggregation Results:** [order-payments-financial-summary-results.json](../validation/financial-reconciliation/order-payments-financial-summary-results.json)
+
+**Validation Results**
+
+| Metric | Result |
+|---|---:|
+| Total payment records | 103,886 |
+| Total payment value (BRL) | 16,008,872.12 |
+| Average payment value (BRL) | 154.10 |
+| Zero-value payment records | 9 |
+| Non-zero payment records | 103,877 |
+| Zero-value payment percentage | 0.0087% |
+
+**Data Quality Observations**
+
+- All 103,886 payment records were accounted for.
+- Monetary precision was preserved using Decimal128.
+- Nine zero-value payment records were identified, consistent with the previous numerical range validation.
+- No source documents were modified or deleted.
+
+**Preliminary Financial Comparison**
+
+| Financial Indicator | Value (BRL) |
+|---|---:|
+| Total merchandise value | 13,591,643.70 |
+| Total freight value | 2,251,909.54 |
+| Total combined merchandise and freight value | 15,843,553.24 |
+| Total customer payment value | 16,008,872.12 |
+| Preliminary financial discrepancy | 165,318.88 |
+| Relative discrepancy against combined value | 1.04% |
+
+**Business Implications**
+
+- The calculated payment totals establish a financial baseline for business analysis.
+- Customer payment values exceed the combined merchandise and freight value.
+- The identified discrepancy requires documentation and appropriate analytical treatment.
+
+**Validation Limitations**
+
+- Payment records do not represent distinct orders.
+- Average payment value does not represent average order value.
+- Payment totals include all records regardless of associated order status.
+- Individual order-level financial consistency remains unverified.
+- The underlying cause of the aggregate financial discrepancy has not been established.
+
+**Final Validation Status: Customer payment value assessment completed with documented zero-value payment records**
+
+**Milestone 5I.2: Completed**
+
+**Next Milestone: 5I.3 — Financial Reconciliation and Treatment Decisions**
