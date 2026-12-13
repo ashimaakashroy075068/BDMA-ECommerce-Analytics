@@ -3442,3 +3442,76 @@ Percentages are rounded independently.
 **Final Validation Status: Completed with documented chronological anomalies and missing timestamps**
 
 **Milestone 5F.3: Completed**
+
+#### 7.3.4 Orders Collection — Carrier and Customer Delivery Timestamp Consistency
+
+**Validation Details**
+
+- Collection: `orders`
+- Fields Validated: `order_delivered_carrier_date`, `order_delivered_customer_date`
+- Expected Document Count: 99,441
+- Validated Document Count: 99,441
+- Validation Coverage: 100%
+- Execution Tool: MongoDB Compass
+- Validation Rule: Customer delivery timestamp must be greater than or equal to the carrier handover timestamp.
+
+**Aggregation Pipeline:** [orders-delivery-consistency.json](../validation/timestamp-consistency/orders-delivery-consistency.json)
+
+**Aggregation Results:** [orders-delivery-consistency-results.json](../validation/timestamp-consistency/orders-delivery-consistency-results.json)
+
+**Validation Results**
+
+| Validation Status | Order Count | Percentage |
+|---|---:|---:|
+| Valid Sequence | 96,452 | 96.994% |
+| Invalid Sequence | 23 | 0.023% |
+| Both Timestamps Missing | 1,782 | 1.792% |
+| Missing Customer Delivery Timestamp | 1,183 | 1.190% |
+| Missing Carrier Timestamp | 1 | 0.001% |
+| **Total** | **99,441** | **100%** |
+
+**Consolidated Validation Summary**
+
+| Metric | Result |
+|---|---:|
+| Total documents assessed | 99,441 |
+| Eligible timestamp comparisons | 96,475 |
+| Valid chronological sequences | 96,452 |
+| Invalid chronological sequences | 23 |
+| Orders with at least one missing timestamp | 2,966 |
+| Validity among eligible comparisons | 99.98% |
+| Violation rate among eligible comparisons | 0.02% |
+
+**Data Quality Observations**
+
+- A total of 23 orders contain customer delivery timestamps preceding their corresponding carrier handover timestamps.
+- All missing timestamp counts reconcile with the previously completed BSON validation.
+- Missing timestamp categories are mutually exclusive.
+- All validation category counts reconcile with the original collection document count.
+- The underlying causes of chronological inconsistencies remain unverified.
+
+**Business Implications**
+
+- Invalid chronological sequences may produce negative carrier-to-customer delivery durations.
+- Including invalid sequences could distort logistics performance metrics.
+- Appropriate timestamp eligibility filters are necessary for reliable delivery duration analysis.
+- These findings primarily support BP02 and BP05.
+
+**Proposed Corrective Actions**
+
+- Preserve all 99,441 original order documents.
+- Exclude the 23 invalid sequences from carrier-to-customer delivery duration calculations.
+- Exclude the 2,966 orders with missing timestamps from calculations requiring both timestamps.
+- Retain affected orders for other eligible business analyses.
+- Finalize timestamp treatment decisions during Milestone 5F.9.
+
+**Validation Limitations**
+
+- The underlying causes and magnitude of chronological violations remain unverified.
+- Potential overlap with anomalies identified during Milestone 5F.3 has not been assessed.
+- Chronological validity does not establish delivery efficiency or on-time delivery performance.
+- Purchase-to-customer delivery consistency requires separate validation.
+
+**Final Validation Status: Completed with documented chronological anomalies and missing timestamps**
+
+**Milestone 5F.4: Completed**
