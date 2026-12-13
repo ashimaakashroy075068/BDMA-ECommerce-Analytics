@@ -1,0 +1,48 @@
+[
+  {
+    "$lookup": {
+      "from": "orders",
+      "localField": "order_id",
+      "foreignField": "order_id",
+      "as": "matched_order"
+    }
+  },
+  {
+    "$match": {
+      "matched_order": {
+        "$size": 1
+      },
+      "matched_order.order_status": "delivered"
+    }
+  },
+  {
+    "$unwind": "$matched_order"
+  },
+  {
+    "$project": {
+      "_id": 1,
+      "order_id": 1,
+      "order_item_id": 1,
+      "product_id": 1,
+      "seller_id": 1,
+      "price": 1,
+      "freight_value": 1,
+      "shipping_limit_date": 1,
+      "customer_id": "$matched_order.customer_id",
+      "order_status": "$matched_order.order_status",
+      "order_purchase_timestamp": "$matched_order.order_purchase_timestamp",
+      "order_approved_at": "$matched_order.order_approved_at",
+      "order_delivered_carrier_date": "$matched_order.order_delivered_carrier_date",
+      "order_delivered_customer_date": "$matched_order.order_delivered_customer_date",
+      "order_estimated_delivery_date": "$matched_order.order_estimated_delivery_date"
+    }
+  },
+  {
+    "$merge": {
+      "into": "analytics_sales_base",
+      "on": "_id",
+      "whenMatched": "replace",
+      "whenNotMatched": "insert"
+    }
+  }
+]
